@@ -667,6 +667,7 @@ def translate_team_name(team):
         "Wisc Milwaukee": "Milwaukee",
         "Binghampton": "Binghamton",
         "UMASS Lowell": "UMass-Lowell",
+        "Cal Baptist": "California-Baptist",
     }
     if team in ad_hoc_dict:
         return ad_hoc_dict[team]

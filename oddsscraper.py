@@ -303,7 +303,7 @@ def scrape_betmgm_main_list(oddsfile):
     found_team = False
     found_odds = False
     for line in odds_tables.split("\n"):
-        if "name ng-star-inserted" in line:
+        if 'class="name"' in line:
             found_team = True
             continue
         if found_team:
@@ -353,7 +353,7 @@ def scrape_betmgm_conference():
                 conference = "Conference USA"
             results[conference] = dict()
             continue
-        if "name ng-star-inserted" in line:
+        if 'class="name"' in line:
             found_team = True
             continue
         if found_team:

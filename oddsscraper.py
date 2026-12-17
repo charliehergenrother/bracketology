@@ -322,6 +322,44 @@ def scrape_betmgm_main_list(oddsfile):
             break
     return results
 
+def scrape_betmgm_tournament():
+    oddsfile = ODDS_PATH + "bm all"
+    f = open(oddsfile, "r")
+    for line in f.read().split("\n"):
+        if "To Make the 202" in line:
+            break
+    odds_tables = line.replace(">", ">\n")
+    results = dict()
+    found_bet_type = False
+    table_start = False
+    found_odds = False
+    for line in odds_tables.split("\n"):
+        if not table_start:
+            if "To Make the 202" in line:
+                table_start = True
+            else:
+                continue
+        if "To Make the 202" in line:
+            team = line[:line.find(" To Make")].strip()
+            results[team] = dict()
+            continue
+        if 'class="name"' in line:
+            found_bet_type = True
+            continue
+        if found_bet_type:
+            bet_type = line[0]
+            found_bet_type = False
+            continue
+        if "fr-custom-style" in line:
+            found_odds = True
+            continue
+        if found_odds:
+            odds = int(line[:line.find("</ms-font-resizer>")])
+            results[team][bet_type] = odds
+            found_odds = False
+            continue
+    return results
+
 def scrape_betmgm_conference():
     oddsfile = ODDS_PATH + "bm all"
     f = open(oddsfile, "r")
@@ -376,6 +414,7 @@ def scrape_betmgm_conference():
 def scrape_betmgm():
     results = dict()
     results['championship'] = scrape_betmgm_main_list(ODDS_PATH + "bm all")
+    results['tournament'] = scrape_betmgm_tournament()
     results['conference'] = scrape_betmgm_conference()
     return results
 
@@ -389,11 +428,11 @@ def scrape_bet365_main_list(oddsfile):
     found_team = False
     found_odds = False
     for line in odds_tables.split("\n"):
-        if 'rgl-8b6a52' in line:
+        if 'rgl-816be9' in line:
             found_team = True
             continue
         if found_team:
-            team = line[:line.find("</div>")].rstrip()
+            team = line[:line.find("</span>")].rstrip()
             found_team = False
             continue
         if 'rgl-f8e95e' in line:
@@ -421,11 +460,11 @@ def scrape_bet365_conference():
             conference = line[:line.find(" Regular Season 2026")]
             results[conference] = dict()
             continue
-        if 'rgl-8b6a52' in line:
+        if 'rgl-816be9' in line:
             found_team = True
             continue
         if found_team:
-            team = line[:line.find("</div>")].rstrip()
+            team = line[:line.find("</span>")].rstrip()
             found_team = False
             continue
         if 'rgl-f8e95e' in line:

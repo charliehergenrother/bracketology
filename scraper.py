@@ -16,8 +16,8 @@ import subprocess
 import numpy
 
 SCRAPE_DATE_FILE = "scrapedate.txt"
-TEAM_MEN_URL_START = "https://www.warrennolan.com/basketball/2027/team-clubhouse?team="
-TEAM_WOMEN_URL_START = "https://www.warrennolan.com/basketballw/2027/team-clubhouse?team="
+TEAM_MEN_URL_START = "https://www.warrennolan.com/mens-college-basketball/d1/2027/team/schedule/"
+TEAM_WOMEN_URL_START = "https://www.warrennolan.com/womens-college-basketball/d1/2027/team/schedule/"
 
 reverse_team_dict = dict()
 
@@ -258,9 +258,9 @@ class Scraper:
     #team: string indicating which team's data should be scraped
     def scrape_team_data(self, team):
         if self.mens:
-            TEAM_NITTY_URL_START = "https://www.warrennolan.com/basketball/" + self.year + "/team-net-sheet?team="
+            TEAM_NITTY_URL_START = "https://www.warrennolan.com/mens-college-basketball/d1/" + self.year + "/team/team-sheet-net/"
         else:
-            TEAM_NITTY_URL_START = "https://www.warrennolan.com/basketballw/" + self.year + "/team-net-sheet?team="
+            TEAM_NITTY_URL_START = "https://www.warrennolan.com/womens-college-basketball/d1/" + self.year + "/team/team-sheet-net/"
         team_url = TEAM_NITTY_URL_START + team
         self.teams[team] = Team()
         self.teams[team].scrape_data(team, team_url, self.year, self.mens)
@@ -270,9 +270,9 @@ class Scraper:
     #param today_date: MM-DD representation of today's date. written to file to record that scraping took place
     def do_scrape(self, today_date):
         if self.mens:
-            net_url = "https://www.warrennolan.com/basketball/" + self.year + "/net"
+            net_url = "https://www.warrennolan.com/mens-college-basketball/d1/" + self.year + "/net/rankings"
         else:
-            net_url = "https://www.warrennolan.com/basketballw/" + self.year + "/net"
+            net_url = "https://www.warrennolan.com/womens-college-basketball/d1/" + self.year + "/net/rankings"
         net_page = requests.get(net_url)
         if net_page.status_code != 200:
             print('scraper problem!')
@@ -284,7 +284,7 @@ class Scraper:
                 if "tbody" in line:
                     table_start = True
                 continue
-            if "blue-black" in line:
+            if "schedule/" in line:
                 team_start_index = line.find("schedule/")+9
                 team = line[team_start_index:line.find('">', team_start_index)]
                 self.scrape_team_data(team)
@@ -336,53 +336,54 @@ class Scraper:
             table_start = False
             schedule_games = list()
             found_game = False
-            found_result = False
-            found_location = False
             conf_game_line_tracker = 0
             for line in schedule_page.text.split("\n"):
                 if not table_start:
                     if 'team-schedule' in line:
                         table_start = True
                     continue
-                if "team-schedule__game-date--month" in line:
-                    game = dict()
-                    month = line[line.find("month")+7:line.find("</span>")]
-                    game["date"] = month_translations[month]
-                elif "team-schedule__game-date--day" in line:
-                    game["date"] += "-" + line[line.find("day")+5:line.find("</span>")]
-                elif "team-schedule__location" in line:
-                    found_location = True
-                elif found_location:
+                if 'game-date"' in line:
+                    game = {"non-d1": False, "channel": ""}
+                    month = line[line.find("date")+6:line.find("<br>")]
+                    day = line[line.find("px;'")+5:line.find("</span>")]
+                    game["date"] = month_translations[month] + "-" + day
+                elif "game-site" in line:
                     if "VS" in line:
                         game["location"] = "N"
                     elif "AT" in line:
                         game["location"] = "A"
                     else:
                         game["location"] = "H"
-                    found_location = False
-                elif "images" in line and "TBD" not in line and "conf-logo" not in line and "NA3" not in line:
+                elif "Non Div I" in line:
+                    game["non-d1"] = True
+                elif "opponent-name" in line:
                     found_game = True
-                    opp_name = line[line.find("80x80")+6:line.find(".png")]
-                    game["opponent"] = opp_name
-                elif " <div class=\"team-schedule__conf-logo\">" in line:
-                    conf_game_line_tracker = 1
-                elif conf_game_line_tracker == 1:
-                    conf_game_line_tracker += 1
-                elif conf_game_line_tracker == 2:
-                    if "team-schedule__conf-logo" in line:
+                    if "schedule" in line:
+                        opp_name = line[line.find("schedule")+9:line.find('">', 60)]
+                        game["opponent"] = opp_name
+                    else:
+                        game["opponent"] = "Who-Cares"
+                        game["non-d1"] = True
+                elif "game-conference" in line:
+                    if "Conference Game" in line:
                         game["conference_game"] = True
                     else:
                         game["conference_game"] = False
-                    conf_game_line_tracker = 0
-                elif "team-schedule__info-tv" in line:
+                elif "team-schedule__info-tv" in line: #TODO: dead for now
                     if "TV: " in line:
                         game["channel"] = line[line.find("TV: ")+4:line.find("</span>")]
                     else:
                         game["channel"] = ""
                 elif found_game:
-                    if found_result:
-                        if "team-schedule__result" not in line:     # game is in the future
-                            game["time"] = line[line.find('>')+1:line.find("</span>")]
+                    if "game-status2" in line:
+                        if "team-schedule__result" in line:           # game is in the past
+                            continue
+                        elif "Half" in line or "Qtr" in line:                        # game is in progress
+                            game["time"] = "0:00"
+                            if game["opponent"] != "" and not game["non-d1"]:  # This seems to happen with non div 1 games sometimes
+                                schedule_games.append(game)
+                        else:     # game is in the future
+                            game["time"] = line[line.find('span>')+5:line.find("</span>")]
                             if ":" in game["time"]:
                                 game["time"] = str(int(game["time"].split(":")[0])-1) + ":" + game["time"].split(":")[1]
                                 if game["time"][0] == "0":
@@ -391,17 +392,9 @@ class Scraper:
                                     game["time"] = game["time"].replace("PM", "AM")
                             else:   #game time TBA
                                 game["time"] = "0:00"
-                            if game["opponent"] != "":  # This seems to happen with non div 1 games sometimes
+                            if game["opponent"] != "" and not game["non-d1"]:  # This seems to happen with non div 1 games sometimes
                                 schedule_games.append(game)
-                        elif "team-schedule__result--in-progress" in line:
-                            game["time"] = "0:00"
-                            if game["opponent"] != "":  # This seems to happen with non div 1 games sometimes
-                                schedule_games.append(game)
-                        found_result = False
                         found_game = False
-                    elif "team-schedule__result" in line:           # game is in the past
-                        found_result = True
-                        continue
             f = open(schedule_datadir + team + ".json", "w+")
             f.write(json.dumps(schedule_games))
             f.close()

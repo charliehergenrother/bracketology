@@ -59,6 +59,7 @@ class Team:
         game_line = 0
         self.games = set()
         non_di = False
+        found_team = False
         #TODO fix when LSU NO's page is filled out
         if not mens:
             if team == "LSU-New-Orleans":
@@ -75,92 +76,71 @@ class Team:
             if "Non-Division I Games" in line:
                 non_di = True
                 continue
-            if "team-menu__image\"" in line and not os.path.exists("./assets/" + team + ".png"):
-                image_url = "http://www.warrennolan.com" + line[line.find("src=")+5:line.find(" />")-1]
+            if "logos" in line and not os.path.exists("./assets/" + team + ".webp"):
+                image_url = "http://www.warrennolan.com" + line[line.find("src=")+5:line.find("webp")+4]
                 team_image = requests.get(image_url, stream=True)
-                with open("./assets/" + team + ".png", "xb") as f:
+                with open("./assets/" + team + ".webp", "xb") as f:
                     for chunk in team_image:
                         f.write(chunk)
-            if "team-menu__name\"" in line:
-                self.team_out = line[line.find(">")+1:line.find(" <span")]
-            if "team-menu__conference" in line:
-                self.conference = line[line.find('">', line.find("/conference/"))+2:line.find("</a>")]
+            if "team-info\"" in line:
+                found_team = True
+                continue
+            if found_team:
+                self.team_out = line[line.find(">")+1:line.find(" </span")]
+                found_team = False
+                continue
+            if '<span class="conf-name' in line:
+                self.conference = line[line.find('">')+2:line.find("</span>")]
                 continue
             if "font-weight: bold; font-size: 16px;" in line:
                 self.NET = int(line[line.find("16px")+7:line.find("</span>")])
                 continue
             if not SOS_line:
-                if ("NET SOS") in line:
+                if "NET SOS" in line:
                     SOS_line += 1
-                continue
-            elif SOS_line < 4:
-                SOS_line += 1
-                continue
-            elif SOS_line == 4:
+                    continue
+            if SOS_line:
                 if line.strip()[:line.strip().find("<")] == "N/A":
                     self.NET_SOS = 150
-                else:
-                    self.NET_SOS = int(line.strip()[:line.strip().find("<")])
-                SOS_line += 1
-                continue
-            elif SOS_line == 5:
-                if line.strip() == "N/A":   #2020-21 was crazy
                     self.noncon_SOS = 150
                 else:
-                    self.noncon_SOS = int(line.strip())
-                SOS_line += 1
+                    self.NET_SOS = int(line[line.find(">")+1:line.find("<br>")])
+                    self.noncon_SOS = int(line[line.find("<br>")+4:line.find("</div>")])
+                SOS_line = 0
                 continue
             
             if mens:
                 if not KPI_line:
-                    if ("KPI") in line:
+                    if "KPI" in line and "SOR" in line:
                         KPI_line += 1
                         continue
-                elif KPI_line < 5:
-                    KPI_line += 1
+                if KPI_line:
+                    vals = line.split("<br>")
+                    self.KPI = int(vals[0][vals[0].find(">")+1:])
+                    self.SOR = int(vals[1])
+                    self.WAB = int(vals[2][:vals[2].find("</div>")])
+                    KPI_line = 0
                     continue
-                elif KPI_line == 5:
-                    self.KPI = int(line.strip()[:line.strip().find("<")])
-                    KPI_line += 1
-                    continue
-                elif KPI_line == 6:
-                    self.SOR = int(line.strip()[:line.strip().find("<")])
-                    KPI_line += 1
-                    continue
-                elif KPI_line == 7:
-                    self.WAB = int(line.strip())
-                    KPI_line += 1
-                    continue
-            
                 if not BPI_line:
-                    if ("BPI") in line:
+                    if "BPI" in line and "POM" in line:
                         BPI_line += 1
                         continue
-                elif BPI_line < 6:
-                    BPI_line += 1
-                    continue
-                elif BPI_line == 6:
-                    self.BPI = int(line.strip()[:line.strip().find("<")])
-                    BPI_line += 1
-                    continue
-                elif BPI_line == 7:
-                    self.KenPom = int(line.strip()[:line.strip().find("<")])
-                    BPI_line += 1
+                if BPI_line:
+                    vals = line.split("<br>")
+                    self.BPI = int(vals[0][vals[0].find(">")+1:])
+                    self.KenPom = int(vals[1])
+                    self.Sagarin = int(vals[2][:vals[2].find("</div>")])
+                    BPI_line = 0
                     continue
                 #TODO i'm just putting T-rank in sagarin rn cause i'm lazy. gotta fix & stay compatible with old years
-                elif BPI_line == 8:
-                    self.Sagarin = int(line.strip())
-                    if self.Sagarin == 0:
-                        raise "DataNotAllCollected"
-                    BPI_line += 1
-                    continue
-
             if "ts-nitty-row" in line:
                 game_line = 1
                 continue
             if game_line == 1 and "NET" in line:
                 header_line = True
                 game_line += 1
+                continue
+            if game_line == 1 and line.strip() == "":
                 continue
             if header_line and game_line < 6:
                 game_line += 1

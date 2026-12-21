@@ -1,0 +1,2534 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>UMass Schedule & Results for d1 Men's College Basketball 2027 || WarrenNolan.com</title>
+    <meta name="description" content="UMass Minutemen Schedule for d1 Men's College Basketball 2027 including line and box scores plus records, streaks, and rankings.">
+    <meta name="robots" content="index,follow">
+
+    <link rel="canonical" href="https://www.warrennolan.com/mens-college-basketball/d1/2027/team/schedule/UMass/">
+
+    <link rel="stylesheet" href="/assets/css/core/main.css?v=114">
+    <link rel="stylesheet" href="/assets/css/mens-college-basketball/scorebox.css?v=114">
+    <link rel="stylesheet" href="/assets/vendor/fontawesome/css/fontawesome.css?v=114">
+    <link rel="stylesheet" href="/assets/vendor/fontawesome/css/solid.css?v=114">
+
+    <link rel="icon" href="/favicon5.ico" type="image/x-icon">
+
+    <script src="/assets/js/core/cmp-tag.js?v=114" async></script>
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-SDDLKV38NW"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-SDDLKV38NW');
+    </script>
+
+    <script src="/assets/js/core/freestar-recovered.js?v=114" data-cfasync="false" async></script>
+
+    <link rel="stylesheet" href="https://a.pub.network/warrennolan-com/cls.css">
+    <script data-cfasync="false" type="text/javascript">
+    var freestar = freestar || {};
+    freestar.queue = freestar.queue || [];
+    freestar.config = freestar.config || {};
+    freestar.config.enabled_slots = [];
+    freestar.initCallback = function () { (freestar.config.enabled_slots.length === 0) ? freestar.initCallbackCalled = false : freestar.newAdSlots(freestar.config.enabled_slots) }
+    </script>
+    <script src="https://a.pub.network/warrennolan-com/pubfig.min.js" async></script>
+    
+    <script src="https://cdn.plot.ly/plotly-3.3.0.min.js" charset="utf-8"></script>
+
+    <script src="/jquery/jquery-1.11.2.min.js"></script>
+    <script src="/jquery/jquery-ui.min.js"></script>
+    <script src="/jquery/url.min.js"></script>
+
+    <link href="/jquery/jquery-ui.css?v=114" rel="stylesheet" type="text/css">
+    <link href="/css/jquery-ui-customization.css?v=114" rel="stylesheet" type="text/css">
+
+    <!-- season calendar data -->
+    <script>
+        const SEASON_START  = "2026-11-02";
+        const SEASON_END    = "2027-04-05";
+        const NCAA_START    = "2027-03-16";
+
+        const DATES_REGULAR = [];
+        const DATES_NCAA    = [];
+
+        const URL_SPORT     = "mens-college-basketball";
+        const URL_DIV       = "d1";
+        const URL_PATH      = "team/schedule";
+        const URL_SEASON    = "2027";
+        const URL_TYPE      = "all";
+        const URL_DATE      = "2026-12-21";
+    </script>
+    <script src="/assets/js/core/season-calendar.js?v=114"></script>
+    <script src="/assets/js/core/sticky-header.js?v=114"></script>
+    <script src="/assets/js/core/modals.js?v=114"></script>
+    <script src="/assets/js/core/sport-menu.js?v=114"></script>
+
+    <script src="/assets/js/mens-college-basketball/live-scores.js?v=114"></script> 
+    <script src="/assets/js/mens-college-basketball/live-info.js?v=114"></script> 
+
+    
+
+    <script src="/assets/js/core/tablesort.js?v=114" defer></script>
+    <script src="/assets/js/core/back-to-top.js?v=114" defer></script>
+    <script src="/assets/js/core/toggle-visibility.js?v=114" defer></script>
+
+    <script src="/assets/js/core/redirect.js?v=114"></script>
+    
+</head>
+<body>
+    <div class="sticky-nav__wrap"> 
+    
+    <div class="main-menu__container"> 
+        <div class="main-menu__wrap">
+            <nav class="main-menu__nav">
+                <ul class="menu">
+                    <li class="logo-item">
+                        <a class="logo-main-large" href="/">
+                            <img alt="WarrenNolan.com" id="main-logo" src="/images/warren_nolan_blue-103x54.png" />
+                        </a>
+                    </li>
+
+                    <li class="item">
+                        <a class="current" href="/basketball/2027/index">
+                            <span class="label-full">Men's <br class="desktop-br">Basketball</span>
+                            <span class="label-short">MBB</span>
+                        </a>
+                    </li>
+
+                    <li class="item">
+                        <a class="" href="/womens-college-basketball/d1/2027/home">
+                            <span class="label-full">Women's <br class="desktop-br">Basketball</span>
+                            <span class="label-short">WBB</span>
+                        </a>
+                    </li>
+
+                    <li class="item">
+                        <a class="" href="/college-baseball/d1/2026/home">
+                            <span class="label-full">College <br class="desktop-br">Baseball</span>
+                            <span class="label-short">BSB</span>
+                        </a>
+                    </li>
+
+                    <li class="item">
+                        <a class="" href="/college-football/fbs/2026/home">
+                            <span class="label-full">FBS <br class="desktop-br">Football</span>
+                            <span class="label-short">FBS</span>
+                        </a>
+                    </li>
+
+                    <li class="item">
+                        <a class="" href="/college-football/fcs/2026/home">
+                            <span class="label-full">FCS <br class="desktop-br">Football</span>
+                            <span class="label-short">FCS</span>
+                        </a>
+                    </li>
+
+                    <li class="item item--social">
+                        <a class="social-twitter" target="_blank" rel="noopener noreferrer" href="https://x.com/WarrenNolan1">
+                            <img alt="X" src="/images/social/x-white-26x26.png">
+                        </a>
+                    </li>
+
+                    <li class="toggle"><a><i class="fas fa-bars"></i></a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+    
+        
+    <style>
+        /* OVERRIDE LEGACY CSS (Fixes screen overflow) */
+        nav.sub-menu__nav {
+            min-width: 320px !important; 
+            width: 100%;
+        }
+
+        /* ANTI-SQUISH (Fixes the Triple Line!) */
+        nav.sub-menu__nav ul li.item {
+            flex-shrink: 0 !important;
+        }
+        nav.sub-menu__nav ul li.item a {
+            white-space: nowrap !important;
+        }
+
+        /* EXPANDING STICKY LOGO */
+        li.sticky-logo-slot {
+            width: 0px;
+            padding: 0;
+            margin: 0;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: width 0.3s ease-in-out;
+            flex-shrink: 0 !important; 
+        }
+
+        img.sport-sticky-logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            opacity: 0;
+            transform: scale(0.5) rotate(-15deg);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .sub-menu__container.is-sticky li.sticky-logo-slot { width: 45px; }
+        .sub-menu__container.is-sticky img.sport-sticky-logo {
+            opacity: 1;
+            transform: scale(1) rotate(0deg);
+        }
+
+        /* Generic base class */
+        .always-hide { display: none !important; }
+    
+        .bp-main-420 { display: none !important; }
+        .bp-more-420 { display: block; }
+        @media only screen and (min-width: 420px) {
+            .bp-main-420 { display: block !important; }
+            .bp-more-420 { display: none !important; }
+        }
+        
+        .bp-main-480 { display: none !important; }
+        .bp-more-480 { display: block; }
+        @media only screen and (min-width: 480px) {
+            .bp-main-480 { display: block !important; }
+            .bp-more-480 { display: none !important; }
+        }
+        
+        .bp-main-600 { display: none !important; }
+        .bp-more-600 { display: block; }
+        @media only screen and (min-width: 600px) {
+            .bp-main-600 { display: block !important; }
+            .bp-more-600 { display: none !important; }
+        }
+        
+        .bp-main-660 { display: none !important; }
+        .bp-more-660 { display: block; }
+        @media only screen and (min-width: 660px) {
+            .bp-main-660 { display: block !important; }
+            .bp-more-660 { display: none !important; }
+        }
+        
+        .bp-main-770 { display: none !important; }
+        .bp-more-770 { display: block; }
+        @media only screen and (min-width: 770px) {
+            .bp-main-770 { display: block !important; }
+            .bp-more-770 { display: none !important; }
+        }
+        
+        .bp-main-840 { display: none !important; }
+        .bp-more-840 { display: block; }
+        @media only screen and (min-width: 840px) {
+            .bp-main-840 { display: block !important; }
+            .bp-more-840 { display: none !important; }
+        }
+        
+        .bp-main-930 { display: none !important; }
+        .bp-more-930 { display: block; }
+        @media only screen and (min-width: 930px) {
+            .bp-main-930 { display: block !important; }
+            .bp-more-930 { display: none !important; }
+        }
+        </style>
+
+        <div class="sub-menu__container">
+           <div class="sub-menu__wrap">
+              <nav class="sub-menu__nav">
+                 <ul class="menu">
+                 
+                    <li class="sticky-logo-slot">
+                       <a href="/"><img src="/images/wn-blue-96x96.png" class="sport-sticky-logo" alt="WN Sports"></a>
+                    </li>
+
+                    <li class="item season season-pill combo-menu-wrapper always-show" data-matrix='{"d1":[2027,2026,2025,2024,2023,2022,2021]}' data-sportpath="mens-college-basketball" data-current-season="2027"><div class="pill-content" role="button" tabindex="0"><span class="sport-title">mbb &bull; D1</span><a class="season-link">2027 <i class="fas fa-chevron-down fa-sm"></i></a></div><div class="drop-menu left combo-dropdown" onclick="event.stopPropagation();"><div class="combo-div-bar"><button type="button" class="combo-div-btn active" onclick="update_wheel(this, 'd1')">D1</button></div><div class="combo-season-list"><a href="/mens-college-basketball/d1/2027/home" class="combo-season-item active"><span>2027</span><i class="fas fa-check fa-xs"></i></a><a href="/mens-college-basketball/d1/2026/home" class="combo-season-item"><span>2026</span></a><a href="/mens-college-basketball/d1/2025/home" class="combo-season-item"><span>2025</span></a><a href="/mens-college-basketball/d1/2024/home" class="combo-season-item"><span>2024</span></a><a href="/mens-college-basketball/d1/2023/home" class="combo-season-item"><span>2023</span></a><a href="/mens-college-basketball/d1/2022/home" class="combo-season-item"><span>2022</span></a><a href="/mens-college-basketball/d1/2021/home" class="combo-season-item"><span>2021</span></a></div></div></li>
+<li class="item regular always-show"><a href="/mens-college-basketball/d1/2027/home" class="" target="_self">Home</a></li>
+<li class="item regular always-show"><a href="/mens-college-basketball/d1/2027/scores/daily" class="" target="_self">Scores</a></li>
+<li class="item regular bp-main-420"><a class="drop-down" tabindex="0">Rankings <i class="fas fa-chevron-down fa-sm"></i></a><ul class="drop-menu centered"><li class="menu-heading">Team</li><li><a href="/mens-college-basketball/d1/2027/polls/top-25">Top 25 Polls</a></li><li><a href="/mens-college-basketball/d1/2027/net/rankings">NET</a></li><li><a href="/mens-college-basketball/d1/2027/elo/rankings">ELO</a></li><li><a href="/mens-college-basketball/d1/2027/rpi/rankings">RPI</a></li><li class="menu-heading">Conference</li><li><a href="/mens-college-basketball/d1/2027/net/conference-rankings">NET</a></li><li><a href="/mens-college-basketball/d1/2027/elo/conference-rankings">ELO</a></li><li><a href="/mens-college-basketball/d1/2027/rpi/conference-rankings">RPI</a></li><li class="menu-heading"></li><li><a href="/mens-college-basketball/d1/2027/rankings/comparison">Ranking Comparison</a></li></ul></li>
+<li class="item regular bp-main-480"><a href="/mens-college-basketball/d1/2027/team/menu" class="active" target="_self">Teams</a></li>
+<li class="item regular bp-main-600"><a class="drop-down" tabindex="0">Conferences <i class="fas fa-chevron-down fa-sm"></i></a><ul class="drop-menu centered conferences"><li class="conferences"><a class="conferences" href="/mens-college-basketball/d1/2027/conference/standings-all">All Conferences</a></li><li class="conferences"><a class="conferences" href="/mens-college-basketball/d1/2027/conference/standings/ACC">ACC</a></li><li class="conferences"><a class="conferences" href="/mens-college-basketball/d1/2027/conference/standings/America-East">America East</a></li><li class="conferences"><a class="conferences" href="/mens-college-basketball/d1/2027/conference/standings/American">American</a></li><li class="conferences"><a class="conferences" href="/mens-college-basketball/d1/2027/conference/standings/ASUN">ASUN</a></li><li class="conferences"><a class="conferences" href="/mens-college-basketball/d1/2027/conference/standings/Atlantic-10">Atlantic 10</a></li><li class="conferences"><a class="conferences" href="/mens-college-basketball/d1/2027/conference/standings/Big-12">Big 12</a></li><li class="conferences"><a class="conferences" href="/mens-college-basketball/d1/2027/conference/standings/Big-East">Big East</a></li><li class="conferences"><a class="conferences" href="/mens-college-basketball/d1/2027/conference/standings/Big-Sky">Big Sky</a></li><li class="conferences"><a class="conferences" href="/mens-college-basketball/d1/2027/conference/standings/Big-South">Big South</a></li><li class="conferences"><a class="conferences" href="/mens-college-basketball/d1/2027/conference/standings/Big-Ten">Big Ten</a></li><li class="conferences"><a class="conferences" href="/mens-college-basketball/d1/2027/conference/standings/Big-West">Big West</a></li><li class="conferences"><a class="conferences" href="/mens-college-basketball/d1/2027/conference/standings/Coastal-Athletic">Coastal Athletic</a></li><li class="conferences"><a class="conferences" href="/mens-college-basketball/d1/2027/conference/standings/Conference-USA">Conference USA</a></li><li class="conferences"><a class="conferences" href="/mens-college-basketball/d1/2027/conference/standings/Horizon-League">Horizon League</a></li><li class="conferences"><a class="conferences" href="/mens-college-basketball/d1/2027/conference/standings/Ivy-League">Ivy League</a></li><li class="conferences"><a class="conferences" href="/mens-college-basketball/d1/2027/conference/standings/MEAC">MEAC</a></li><li class="conferences"><a class="conferences" href="/mens-college-basketball/d1/2027/conference/standings/Metro">Metro</a></li><li class="conferences"><a class="conferences" href="/mens-college-basketball/d1/2027/conference/standings/Mid-American">Mid-American</a></li><li class="conferences"><a class="conferences" href="/mens-college-basketball/d1/2027/conference/standings/Missouri-Valley">Missouri Valley</a></li><li class="conferences"><a class="conferences" href="/mens-college-basketball/d1/2027/conference/standings/Mountain-West">Mountain West</a></li><li class="conferences"><a class="conferences" href="/mens-college-basketball/d1/2027/conference/standings/NEC">NEC</a></li><li class="conferences"><a class="conferences" href="/mens-college-basketball/d1/2027/conference/standings/Ohio-Valley">Ohio Valley</a></li><li class="conferences"><a class="conferences" href="/mens-college-basketball/d1/2027/conference/standings/Pac-12">Pac-12</a></li><li class="conferences"><a class="conferences" href="/mens-college-basketball/d1/2027/conference/standings/Patriot-League">Patriot League</a></li><li class="conferences"><a class="conferences" href="/mens-college-basketball/d1/2027/conference/standings/SEC">SEC</a></li><li class="conferences"><a class="conferences" href="/mens-college-basketball/d1/2027/conference/standings/Southern">Southern</a></li><li class="conferences"><a class="conferences" href="/mens-college-basketball/d1/2027/conference/standings/Southland">Southland</a></li><li class="conferences"><a class="conferences" href="/mens-college-basketball/d1/2027/conference/standings/Sun-Belt">Sun Belt</a></li><li class="conferences"><a class="conferences" href="/mens-college-basketball/d1/2027/conference/standings/SWAC">SWAC</a></li><li class="conferences"><a class="conferences" href="/mens-college-basketball/d1/2027/conference/standings/The-Summit-League">The Summit League</a></li><li class="conferences"><a class="conferences" href="/mens-college-basketball/d1/2027/conference/standings/United-Athletic">United Athletic</a></li><li class="conferences"><a class="conferences" href="/mens-college-basketball/d1/2027/conference/standings/West-Coast">West Coast</a></li></ul></li>
+<li class="item regular bp-main-660"><a href="/mens-college-basketball/d1/2027/stats/team" class="" target="_self">Stats</a></li>
+<li class="item regular bp-main-770"><a class="drop-down" tabindex="0">Predictions <i class="fas fa-chevron-down fa-sm"></i></a><ul class="drop-menu centered"><li><a href="/mens-college-basketball/d1/2027/predict/winners">Game Winners</a></li><li class="menu-heading">Team</li><li><a href="/mens-college-basketball/d1/2027/elo/predicted-rankings">ELO</a></li><li><a href="/mens-college-basketball/d1/2027/rpi/predicted-rankings">RPI</a></li><li><a href="/mens-college-basketball/d1/2027/strength-of-schedule/predicted-rankings-owp">SOS (OWP-Based)</a></li><li class="menu-heading">Conference</li><li><a href="/mens-college-basketball/d1/2027/conference/predicted-standings-all">Standings</a></li></ul></li>
+<li class="item regular bp-main-840"><a class="drop-down" tabindex="0">SOS <i class="fas fa-chevron-down fa-sm"></i></a><ul class="drop-menu centered"><li class="menu-heading">NET-Based</li><li><a href="/mens-college-basketball/d1/2027/strength-of-schedule/rankings-net">Current SOS</a></li><li class="menu-heading">RPI-Based</li><li><a href="/mens-college-basketball/d1/2027/strength-of-schedule/rankings-rpi">Current SOS</a></li><li><a href="/mens-college-basketball/d1/2027/strength-of-schedule/predicted-rankings-rpi">Predicted SOS</a></li></ul></li>
+<li class="item regular bp-main-930"><a href="/champions-basketball.cgi" class="" target="_self">Champions</a></li>
+
+            <li class="item regular more-menu-wrapper bp-more-930">
+                <a class="drop-down more-dots-btn" tabindex="0" aria-label="More menu" title="More">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="display:block;">
+                        <circle cx="5" cy="12" r="2.2"/>
+                        <circle cx="12" cy="12" r="2.2"/>
+                        <circle cx="19" cy="12" r="2.2"/>
+                    </svg>
+                </a>
+                <ul class="drop-menu right">
+                    <li class="drop-menu-item bp-more-420"><a class="drop-third-menu" tabindex="0">Rankings <i class="fas fa-chevron-down fa-sm"></i></a><ul class="third-menu"><li class="menu-heading">Team</li><li><a href="/mens-college-basketball/d1/2027/polls/top-25">Top 25 Polls</a></li><li><a href="/mens-college-basketball/d1/2027/net/rankings">NET</a></li><li><a href="/mens-college-basketball/d1/2027/elo/rankings">ELO</a></li><li><a href="/mens-college-basketball/d1/2027/rpi/rankings">RPI</a></li><li class="menu-heading">Conference</li><li><a href="/mens-college-basketball/d1/2027/net/conference-rankings">NET</a></li><li><a href="/mens-college-basketball/d1/2027/elo/conference-rankings">ELO</a></li><li><a href="/mens-college-basketball/d1/2027/rpi/conference-rankings">RPI</a></li><li class="menu-heading"></li><li><a href="/mens-college-basketball/d1/2027/rankings/comparison">Ranking Comparison</a></li></ul></li>
+<li class="item regular bp-more-480"><a href="/mens-college-basketball/d1/2027/team/menu" class="active" target="_self">Teams</a></li>
+<li class="drop-menu-item bp-more-600"><a href="/mens-college-basketball/d1/2027/conference/menu" class="">Conferences</a></li>
+<li class="item regular bp-more-660"><a href="/mens-college-basketball/d1/2027/stats/team" class="" target="_self">Stats</a></li>
+<li class="drop-menu-item bp-more-770"><a class="drop-third-menu" tabindex="0">Predictions <i class="fas fa-chevron-down fa-sm"></i></a><ul class="third-menu"><li><a href="/mens-college-basketball/d1/2027/predict/winners">Game Winners</a></li><li class="menu-heading">Team</li><li><a href="/mens-college-basketball/d1/2027/elo/predicted-rankings">ELO</a></li><li><a href="/mens-college-basketball/d1/2027/rpi/predicted-rankings">RPI</a></li><li><a href="/mens-college-basketball/d1/2027/strength-of-schedule/predicted-rankings-owp">SOS (OWP-Based)</a></li><li class="menu-heading">Conference</li><li><a href="/mens-college-basketball/d1/2027/conference/predicted-standings-all">Standings</a></li></ul></li>
+<li class="drop-menu-item bp-more-840"><a class="drop-third-menu" tabindex="0">SOS <i class="fas fa-chevron-down fa-sm"></i></a><ul class="third-menu"><li class="menu-heading">NET-Based</li><li><a href="/mens-college-basketball/d1/2027/strength-of-schedule/rankings-net">Current SOS</a></li><li class="menu-heading">RPI-Based</li><li><a href="/mens-college-basketball/d1/2027/strength-of-schedule/rankings-rpi">Current SOS</a></li><li><a href="/mens-college-basketball/d1/2027/strength-of-schedule/predicted-rankings-rpi">Predicted SOS</a></li></ul></li>
+<li class="item regular bp-more-930"><a href="/champions-basketball.cgi" class="" target="_self">Champions</a></li>
+
+                </ul>
+            </li>
+        
+
+                 </ul>
+              </nav>
+           </div>
+        </div>
+    
+    </div>
+    <div class="sticky-nav__main-sub-menu-spacer"></div>
+    
+    <div id="top-ad"> 
+        <!-- Tag ID: warrennolan_leaderboard_atf -->
+        <div align="center" data-freestar-ad="__970x250 __970x250" id="warrennolan_leaderboard_atf">
+            <script data-cfasync="false" type="text/javascript">
+            freestar.config.enabled_slots.push({ placementName: "warrennolan_leaderboard_atf", slotId: "warrennolan_leaderboard_atf" });
+            </script>
+        </div>
+    </div>
+    
+    <div id="container-x">
+        <button onclick="topFunction()" id="btn-JumpToTop" title="Back to Top">
+            <i class="fas fa-chevron-up"></i>
+        </button>
+        <div class="main-body-x" id="main-body-content">  
+    
+    <div class="team-page-title__grid-container">
+        <div class="season">
+            <div class="container__forms">
+        <div class="form">
+        <form>
+            <label for="seasons-list" class="select-label">Season: </label>
+            <select id="seasons-list" name="select-season" onchange="redirectURL('seasons-list')">
+    
+                <option value="/mens-college-basketball/d1/2021/team/schedule/UMass" >2021</option>
+                <option value="/mens-college-basketball/d1/2022/team/schedule/UMass" >2022</option>
+                <option value="/mens-college-basketball/d1/2023/team/schedule/UMass" >2023</option>
+                <option value="/mens-college-basketball/d1/2024/team/schedule/UMass" >2024</option>
+                <option value="/mens-college-basketball/d1/2025/team/schedule/UMass" >2025</option>
+                <option value="/mens-college-basketball/d1/2026/team/schedule/UMass" >2026</option>
+                <option value="/mens-college-basketball/d1/2027/team/schedule/UMass"  selected>2027</option>
+            </select>
+        </form>
+        </div>
+    </div>
+        </div>
+
+        <div class="team-logo">
+            <img src="/assets/images/logos/teams/270/2021.webp" class="team-logo-ui logo-80" alt="UMass" >
+        </div>
+        <div class="team-info">
+            <span class="line">UMass </span>
+            <span class="line">Minutemen <span class="record">(6-5)</span></span>
+        </div>        
+        <div class="conference-info">
+            <a class="team-link-175 line" href="/mens-college-basketball/d1/2027/conference/standings/Mid-American">
+                <span class="conf-name">Mid-American</span>
+            </a>
+            <span class="record"> (1-2)</span>
+        </div>
+        <div class="rank-info">
+           <span class="rank">RPI: 170</span>
+           <span class="rank">ELO: 180</span>
+        </div>
+        <div class="page-name">Schedule</div>
+    </div>
+
+    
+<div class="main-body-row">
+    
+    <div class="in-page-menu-2">
+        <ul>
+            <li class="current"><a class="current" href="/mens-college-basketball/d1/2027/team/schedule/UMass">Schedule</a></li>
+            <li><a href="/mens-college-basketball/d1/2027/team/elo/UMass">ELO Ranking</a></li>
+            <li><a href="/mens-college-basketball/d1/2027/team/rankings-by-week/UMass">Rankings by Week</a></li>
+            <li><a href="/mens-college-basketball/d1/2027/team/impact-games-elo/UMass">ELO Impact Games</a></li>
+            <li><a href="/mens-college-basketball/d1/2027/team/team-sheet-net/UMass">NET Team Sheet</a></li>
+            <li><a href="/mens-college-basketball/d1/2027/team/team-sheet-rpi/UMass">RPI Team Sheet</a></li></ul></div></div>
+<div class="main-body-row">
+    <div class="menu-micro-header">Predicted</div>
+    <div class="in-page-menu-2">
+        <ul>
+            <li><a href="/mens-college-basketball/d1/2027/team/predicted-results/UMass">Schedule & Results</a></li>
+            <li><a href="/mens-college-basketball/d1/2027/team/predicted-team-sheet-rpi/UMass">RPI Team Sheet</a></li></ul></div></div>
+    <div class="context-info-bar">
+        <div class="info-text-group">
+            <div class="subtitle">Records include games against <b>Division I</b> opponents only.</div>
+<div class="subtitle">Streaks include games against <b>all</b> opponents.</div>
+<div class="subtitle">All times are <b>Eastern</b></div>
+
+        </div>
+        
+    </div>
+    
+    <div id="conf-selector-modal" class="custom-modal-overlay" style="display:none;">
+        <div class="custom-modal-content">
+            <div class="custom-modal-header">
+                <h2>Select Conference</h2>
+                <button class="custom-modal-close" data-dismiss="modal" aria-label="Close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="custom-modal-grid">
+    
+                <a href="/mens-college-basketball/d1/2027/conference/menu" class="conf-grid-tile" data-slug="All">
+                    
+                <div class="conf-logo-sprite logo-30 conf-logo all-conf-icon" style="display:flex; align-items:center; justify-content:center; color: #555;">
+                    <i class="fas fa-list"></i>
+                </div>
+            
+                    <div class="conf-name">All Conferences</div>
+                </a>
+        
+                <a href="/mens-college-basketball/d1/2027/conference/standings/ACC" class="conf-grid-tile" data-slug="ACC">
+                    
+                <img src="" alt="ACC" class="conf-logo-ui logo-30 conf-logo" loading="lazy">
+            
+                    <div class="conf-name">ACC</div>
+                </a>
+        
+                <a href="/mens-college-basketball/d1/2027/conference/standings/America-East" class="conf-grid-tile" data-slug="America-East">
+                    
+                <img src="" alt="America East" class="conf-logo-ui logo-30 conf-logo" loading="lazy">
+            
+                    <div class="conf-name">America East</div>
+                </a>
+        
+                <a href="/mens-college-basketball/d1/2027/conference/standings/American" class="conf-grid-tile" data-slug="American">
+                    
+                <img src="" alt="American" class="conf-logo-ui logo-30 conf-logo" loading="lazy">
+            
+                    <div class="conf-name">American</div>
+                </a>
+        
+                <a href="/mens-college-basketball/d1/2027/conference/standings/ASUN" class="conf-grid-tile" data-slug="ASUN">
+                    
+                <img src="" alt="ASUN" class="conf-logo-ui logo-30 conf-logo" loading="lazy">
+            
+                    <div class="conf-name">ASUN</div>
+                </a>
+        
+                <a href="/mens-college-basketball/d1/2027/conference/standings/Atlantic-10" class="conf-grid-tile" data-slug="Atlantic-10">
+                    
+                <img src="" alt="Atlantic 10" class="conf-logo-ui logo-30 conf-logo" loading="lazy">
+            
+                    <div class="conf-name">Atlantic 10</div>
+                </a>
+        
+                <a href="/mens-college-basketball/d1/2027/conference/standings/Big-12" class="conf-grid-tile" data-slug="Big-12">
+                    
+                <img src="" alt="Big 12" class="conf-logo-ui logo-30 conf-logo" loading="lazy">
+            
+                    <div class="conf-name">Big 12</div>
+                </a>
+        
+                <a href="/mens-college-basketball/d1/2027/conference/standings/Big-East" class="conf-grid-tile" data-slug="Big-East">
+                    
+                <img src="" alt="Big East" class="conf-logo-ui logo-30 conf-logo" loading="lazy">
+            
+                    <div class="conf-name">Big East</div>
+                </a>
+        
+                <a href="/mens-college-basketball/d1/2027/conference/standings/Big-Sky" class="conf-grid-tile" data-slug="Big-Sky">
+                    
+                <img src="" alt="Big Sky" class="conf-logo-ui logo-30 conf-logo" loading="lazy">
+            
+                    <div class="conf-name">Big Sky</div>
+                </a>
+        
+                <a href="/mens-college-basketball/d1/2027/conference/standings/Big-South" class="conf-grid-tile" data-slug="Big-South">
+                    
+                <img src="" alt="Big South" class="conf-logo-ui logo-30 conf-logo" loading="lazy">
+            
+                    <div class="conf-name">Big South</div>
+                </a>
+        
+                <a href="/mens-college-basketball/d1/2027/conference/standings/Big-Ten" class="conf-grid-tile" data-slug="Big-Ten">
+                    
+                <img src="" alt="Big Ten" class="conf-logo-ui logo-30 conf-logo" loading="lazy">
+            
+                    <div class="conf-name">Big Ten</div>
+                </a>
+        
+                <a href="/mens-college-basketball/d1/2027/conference/standings/Big-West" class="conf-grid-tile" data-slug="Big-West">
+                    
+                <img src="" alt="Big West" class="conf-logo-ui logo-30 conf-logo" loading="lazy">
+            
+                    <div class="conf-name">Big West</div>
+                </a>
+        
+                <a href="/mens-college-basketball/d1/2027/conference/standings/Coastal-Athletic" class="conf-grid-tile" data-slug="Coastal-Athletic">
+                    
+                <img src="" alt="Coastal Athletic" class="conf-logo-ui logo-30 conf-logo" loading="lazy">
+            
+                    <div class="conf-name">Coastal Athletic</div>
+                </a>
+        
+                <a href="/mens-college-basketball/d1/2027/conference/standings/Conference-USA" class="conf-grid-tile" data-slug="Conference-USA">
+                    
+                <img src="" alt="Conference USA" class="conf-logo-ui logo-30 conf-logo" loading="lazy">
+            
+                    <div class="conf-name">Conference USA</div>
+                </a>
+        
+                <a href="/mens-college-basketball/d1/2027/conference/standings/Horizon-League" class="conf-grid-tile" data-slug="Horizon-League">
+                    
+                <img src="" alt="Horizon League" class="conf-logo-ui logo-30 conf-logo" loading="lazy">
+            
+                    <div class="conf-name">Horizon League</div>
+                </a>
+        
+                <a href="/mens-college-basketball/d1/2027/conference/standings/Ivy-League" class="conf-grid-tile" data-slug="Ivy-League">
+                    
+                <img src="" alt="Ivy League" class="conf-logo-ui logo-30 conf-logo" loading="lazy">
+            
+                    <div class="conf-name">Ivy League</div>
+                </a>
+        
+                <a href="/mens-college-basketball/d1/2027/conference/standings/MEAC" class="conf-grid-tile" data-slug="MEAC">
+                    
+                <img src="" alt="MEAC" class="conf-logo-ui logo-30 conf-logo" loading="lazy">
+            
+                    <div class="conf-name">MEAC</div>
+                </a>
+        
+                <a href="/mens-college-basketball/d1/2027/conference/standings/Metro" class="conf-grid-tile" data-slug="Metro">
+                    
+                <img src="" alt="Metro" class="conf-logo-ui logo-30 conf-logo" loading="lazy">
+            
+                    <div class="conf-name">Metro</div>
+                </a>
+        
+                <a href="/mens-college-basketball/d1/2027/conference/standings/Mid-American" class="conf-grid-tile" data-slug="Mid-American">
+                    
+                <img src="" alt="Mid-American" class="conf-logo-ui logo-30 conf-logo" loading="lazy">
+            
+                    <div class="conf-name">Mid-American</div>
+                </a>
+        
+                <a href="/mens-college-basketball/d1/2027/conference/standings/Missouri-Valley" class="conf-grid-tile" data-slug="Missouri-Valley">
+                    
+                <img src="" alt="Missouri Valley" class="conf-logo-ui logo-30 conf-logo" loading="lazy">
+            
+                    <div class="conf-name">Missouri Valley</div>
+                </a>
+        
+                <a href="/mens-college-basketball/d1/2027/conference/standings/Mountain-West" class="conf-grid-tile" data-slug="Mountain-West">
+                    
+                <img src="" alt="Mountain West" class="conf-logo-ui logo-30 conf-logo" loading="lazy">
+            
+                    <div class="conf-name">Mountain West</div>
+                </a>
+        
+                <a href="/mens-college-basketball/d1/2027/conference/standings/NEC" class="conf-grid-tile" data-slug="NEC">
+                    
+                <img src="" alt="NEC" class="conf-logo-ui logo-30 conf-logo" loading="lazy">
+            
+                    <div class="conf-name">NEC</div>
+                </a>
+        
+                <a href="/mens-college-basketball/d1/2027/conference/standings/Ohio-Valley" class="conf-grid-tile" data-slug="Ohio-Valley">
+                    
+                <img src="" alt="Ohio Valley" class="conf-logo-ui logo-30 conf-logo" loading="lazy">
+            
+                    <div class="conf-name">Ohio Valley</div>
+                </a>
+        
+                <a href="/mens-college-basketball/d1/2027/conference/standings/Pac-12" class="conf-grid-tile" data-slug="Pac-12">
+                    
+                <img src="" alt="Pac-12" class="conf-logo-ui logo-30 conf-logo" loading="lazy">
+            
+                    <div class="conf-name">Pac-12</div>
+                </a>
+        
+                <a href="/mens-college-basketball/d1/2027/conference/standings/Patriot-League" class="conf-grid-tile" data-slug="Patriot-League">
+                    
+                <img src="" alt="Patriot League" class="conf-logo-ui logo-30 conf-logo" loading="lazy">
+            
+                    <div class="conf-name">Patriot League</div>
+                </a>
+        
+                <a href="/mens-college-basketball/d1/2027/conference/standings/SEC" class="conf-grid-tile" data-slug="SEC">
+                    
+                <img src="" alt="SEC" class="conf-logo-ui logo-30 conf-logo" loading="lazy">
+            
+                    <div class="conf-name">SEC</div>
+                </a>
+        
+                <a href="/mens-college-basketball/d1/2027/conference/standings/Southern" class="conf-grid-tile" data-slug="Southern">
+                    
+                <img src="" alt="Southern" class="conf-logo-ui logo-30 conf-logo" loading="lazy">
+            
+                    <div class="conf-name">Southern</div>
+                </a>
+        
+                <a href="/mens-college-basketball/d1/2027/conference/standings/Southland" class="conf-grid-tile" data-slug="Southland">
+                    
+                <img src="" alt="Southland" class="conf-logo-ui logo-30 conf-logo" loading="lazy">
+            
+                    <div class="conf-name">Southland</div>
+                </a>
+        
+                <a href="/mens-college-basketball/d1/2027/conference/standings/Sun-Belt" class="conf-grid-tile" data-slug="Sun-Belt">
+                    
+                <img src="" alt="Sun Belt" class="conf-logo-ui logo-30 conf-logo" loading="lazy">
+            
+                    <div class="conf-name">Sun Belt</div>
+                </a>
+        
+                <a href="/mens-college-basketball/d1/2027/conference/standings/SWAC" class="conf-grid-tile" data-slug="SWAC">
+                    
+                <img src="" alt="SWAC" class="conf-logo-ui logo-30 conf-logo" loading="lazy">
+            
+                    <div class="conf-name">SWAC</div>
+                </a>
+        
+                <a href="/mens-college-basketball/d1/2027/conference/standings/The-Summit-League" class="conf-grid-tile" data-slug="The-Summit-League">
+                    
+                <img src="" alt="The Summit League" class="conf-logo-ui logo-30 conf-logo" loading="lazy">
+            
+                    <div class="conf-name">The Summit League</div>
+                </a>
+        
+                <a href="/mens-college-basketball/d1/2027/conference/standings/United-Athletic" class="conf-grid-tile" data-slug="United-Athletic">
+                    
+                <img src="" alt="United Athletic" class="conf-logo-ui logo-30 conf-logo" loading="lazy">
+            
+                    <div class="conf-name">United Athletic</div>
+                </a>
+        
+                <a href="/mens-college-basketball/d1/2027/conference/standings/West-Coast" class="conf-grid-tile" data-slug="West-Coast">
+                    
+                <img src="" alt="West Coast" class="conf-logo-ui logo-30 conf-logo" loading="lazy">
+            
+                    <div class="conf-name">West Coast</div>
+                </a>
+        
+            </div>
+        </div>
+    </div>
+    
+    <div id="season-selector-modal" class="custom-modal-overlay" style="display:none;">
+        <div class="custom-modal-content" style="max-width: 500px;">
+            <div class="custom-modal-header">
+                <h2>Select Season</h2>
+                <button class="custom-modal-close" data-dismiss="modal" aria-label="Close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="custom-modal-grid" style="grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));">
+    
+                <a href="/mens-college-basketball/d1/2027/index" class="conf-grid-tile" style="background-color: #0b3d91; border-color: #0b3d91;">
+                    <div style="font-size: 18px; font-weight: 900; color: #ffffff;">2027</div>
+                </a>
+        
+                <a href="/mens-college-basketball/d1/2026/index" class="conf-grid-tile" style="">
+                    <div style="font-size: 18px; font-weight: 900; ">2026</div>
+                </a>
+        
+                <a href="/mens-college-basketball/d1/2025/index" class="conf-grid-tile" style="">
+                    <div style="font-size: 18px; font-weight: 900; ">2025</div>
+                </a>
+        
+                <a href="/mens-college-basketball/d1/2024/index" class="conf-grid-tile" style="">
+                    <div style="font-size: 18px; font-weight: 900; ">2024</div>
+                </a>
+        
+                <a href="/mens-college-basketball/d1/2023/index" class="conf-grid-tile" style="">
+                    <div style="font-size: 18px; font-weight: 900; ">2023</div>
+                </a>
+        
+                <a href="/mens-college-basketball/d1/2022/index" class="conf-grid-tile" style="">
+                    <div style="font-size: 18px; font-weight: 900; ">2022</div>
+                </a>
+        
+                <a href="/mens-college-basketball/d1/2021/index" class="conf-grid-tile" style="">
+                    <div style="font-size: 18px; font-weight: 900; ">2021</div>
+                </a>
+        
+            </div>
+        </div>
+    </div>
+    
+        <div class="main-body-row-flex-left-wrap">
+            <div class="team-records__grid-container">
+                <div class="record nested-grid">
+                    <div class="title"><br>Overall</div><div class="value">6-5</div><div class="value2"></div>
+                </div>
+                <div class="home nested-grid">
+                    <div class="title"><br>Home</div><div class="value">5-2</div><div class="value2"></div>
+                </div>
+                <div class="road nested-grid">
+                    <div class="title"><br>Road</div><div class="value">1-3</div><div class="value2"></div>
+                </div>
+                <div class="neutral nested-grid">
+                    <div class="title"><br>Neutral</div><div class="value">0-0</div><div class="value2"></div>
+                </div>
+                <div class="conf nested-grid">
+                    <div class="title"><br>Conference</div><div class="value">1-2</div><div class="value2"></div>
+                </div>
+                <div class="nonconf nested-grid">
+                    <div class="title"><br>Non-Conf</div><div class="value">5-3</div><div class="value2"></div>
+                </div>
+                <div class="postseason nested-grid">
+                    <div class="title">Post<br>Season</div><div class="value">0-0</div><div class="value2"></div>
+                </div>
+            </div> 
+            <div class="team-streaks__grid-container">
+                <div class="last10 nested-grid">
+                    <div class="title"><br>Last 10</div><div class="value">5-5</div><div class="value2"></div>
+                </div>
+                <div class="streak nested-grid">
+                    <div class="title"><br>Streak</div><div class="value">1 Win</div><div class="value2"></div>
+                </div>
+                <div class="home nested-grid">
+                    <div class="title">Home<br>Streak</div><div class="value">2 Wins</div><div class="value2"></div>
+                </div>
+                <div class="road nested-grid">
+                    <div class="title">Road<br>Streak</div><div class="value">3 Losses</div><div class="value2"></div>
+                </div>
+            </div> 
+        </div>
+
+        <div class="main-body-row__flex-scroll-column">
+            <ul class="team-schedule">
+    <li class="team-schedule special--start">MAC-SBC Challenge</li>
+<li class="id-410 team-schedule special-game">
+            <div class="team-schedule__top-wrapper" onclick="toggle_boxes('box-410', 'btn-410', 'tri-410');">
+                <div id="btn-410" class="team-schedule__toggle">+</div>
+                <div id="tri-410" class="team-schedule__triangle-bottomright"></div>
+            
+                <div class="team-schedule__grid-container">
+                    <div class="game-date">NOV<br><span style='font-weight:bold; font-size: 20px;'>2</span><br>MON</div>
+                    <div class="game-date-sm">NOV<br><span style='font-weight:bold; font-size: 16px;'>2</span><br>MON</div>
+                    <div class="game-site">AT</div>
+                    <div class="opponent-logo"><img src="/assets/images/logos/teams/258/2016.webp" class="team-logo-ui logo-responsive" alt="Troy" loading="lazy"></div>
+                    <div class="opponent-poll-nond1"></div>
+                    <div class="opponent-name"><a class="opponent-name-link" href="/mens-college-basketball/d1/2027/team/schedule/Troy">Troy</a></div>
+                    <div class="opponent-record">(4-8)</div>
+                    <div class="opponent-rank2">NET: 284</div>
+                    <div class="game-conference"></div>
+                    <div class="game-location">Trojan Arena<br>Troy, AL</div>
+                    <div class="game-info"></div>
+                    <div class="game-status1 ">&nbsp;</div>
+                    <div class="game-status2 "><span class="team-schedule__result--win">W</span>&nbsp;&nbsp;71 - 60</div>
+                    <div class="game-status3 ">&nbsp;</div>
+                    <div class="game-status3-small ">&nbsp;</div>
+                </div>
+            </div>
+        
+    <div id="box-410" class="team-schedule__bottom-wrapper">
+        <div class="team-schedule-bottom__row1">
+            <div class="team-schedule-bottom__box-score--100-width">
+                
+        <table class="team-schedule-bottom__box-score">
+            <thead>
+                <tr>
+                    <th class="team-schedule-bottom__box-score"></th>
+                    <th class="team-schedule-bottom__box-score">1</th>
+                    <th class="team-schedule-bottom__box-score">2</th>
+                    <th class="team-schedule-bottom__box-score--big">Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="team-schedule-bottom__box-score">UMass</td>
+                    <td class="team-schedule-bottom__box-score">38</td>
+                    <td class="team-schedule-bottom__box-score">33</td>
+                    <td class="team-schedule-bottom__box-score--totals">71</td>
+                </tr>
+                <tr>
+                    <td class="team-schedule-bottom__box-score">Troy</td>
+                    <td class="team-schedule-bottom__box-score">28</td>
+                    <td class="team-schedule-bottom__box-score">32</td>
+                    <td class="team-schedule-bottom__box-score--totals">60</td>
+                </tr>
+            </tbody>
+        </table>
+            </div>
+        </div>
+
+        <div class="team-schedule-bottom__row2">
+            <div class="team-schedule-bottom__addtional-info">
+                <b>Arena:</b> Trojan Arena<br>
+                <b>Location:</b> Troy, AL
+            </div>
+            <div class="team-schedule-bottom__addtional-info">
+                <b>Opponent NET:</b> 284
+            </div>
+        </div>
+        <div class="team-schedule-bottom__row3">
+            <div class="team-schedule-bottom__stat-scroll">
+                
+        <table class="team-schedule-bottom__stat" id="-410-table-2">
+            <thead>
+                <tr>
+                    <th class="team-schedule-bottom__stat"></th>
+                    <th class="team-schedule-bottom__stat">FG</th>
+                    <th class="team-schedule-bottom__stat">2P</th>
+                    <th class="team-schedule-bottom__stat">3P</th>
+                    <th class="team-schedule-bottom__stat">eFG%</th>
+                    <th class="team-schedule-bottom__stat">FT</th>
+                    <th class="team-schedule-bottom__stat">ORB</th>
+                    <th class="team-schedule-bottom__stat">DRB</th>
+                    <th class="team-schedule-bottom__stat">AST</th>
+                    <th class="team-schedule-bottom__stat">STL</th>
+                    <th class="team-schedule-bottom__stat">BLK</th>
+                    <th class="team-schedule-bottom__stat">TOV</th>
+                    <th class="team-schedule-bottom__stat">PF</th>
+                    <th class="team-schedule-bottom__stat">PTS</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="team-schedule-bottom__stat">UMass</td>
+                    <td class="team-schedule-bottom__stat">28-65<br><b>43.1%</b></td>
+                    <td class="team-schedule-bottom__stat">21-41<br><b>51.2%</b></td>
+                    <td class="team-schedule-bottom__stat">7-24<br><b>29.2%</b></td>
+                    <td class="team-schedule-bottom__stat"><b>48.5%</b></td>
+                    <td class="team-schedule-bottom__stat">8-15<br><b>53.3%</b></td>
+                    <td class="team-schedule-bottom__stat">16</td>
+                    <td class="team-schedule-bottom__stat">31</td>
+                    <td class="team-schedule-bottom__stat">16</td>
+                    <td class="team-schedule-bottom__stat">5</td>
+                    <td class="team-schedule-bottom__stat">10</td>
+                    <td class="team-schedule-bottom__stat">13</td>
+                    <td class="team-schedule-bottom__stat">14</td>
+                    <td class="team-schedule-bottom__stat">71</td>
+                </tr>
+                <tr>
+                    <td class="team-schedule-bottom__stat">Troy</td>
+                    <td class="team-schedule-bottom__stat">22-64<br><b>34.4%</b></td>
+                    <td class="team-schedule-bottom__stat">15-36<br><b>41.7%</b></td>
+                    <td class="team-schedule-bottom__stat">7-28<br><b>25.0%</b></td>
+                    <td class="team-schedule-bottom__stat"><b>39.8%</b></td>
+                    <td class="team-schedule-bottom__stat">9-14<br><b>64.3%</b></td>
+                    <td class="team-schedule-bottom__stat">12</td>
+                    <td class="team-schedule-bottom__stat">28</td>
+                    <td class="team-schedule-bottom__stat">10</td>
+                    <td class="team-schedule-bottom__stat">10</td>
+                    <td class="team-schedule-bottom__stat">1</td>
+                    <td class="team-schedule-bottom__stat">9</td>
+                    <td class="team-schedule-bottom__stat">17</td>
+                    <td class="team-schedule-bottom__stat">60</td>
+                </tr>
+            </tbody>
+        </table>
+            </div>
+        </div>
+    </div></li>
+<li class="team-schedule special--end">&nbsp;</li>
+<li class="team-schedule special--start">Hall of Fame Series - Boston</li>
+<li class="id-1590 team-schedule special-game">
+            <div class="team-schedule__top-wrapper" onclick="toggle_boxes('box-1590', 'btn-1590', 'tri-1590');">
+                <div id="btn-1590" class="team-schedule__toggle">+</div>
+                <div id="tri-1590" class="team-schedule__triangle-bottomright"></div>
+            
+                <div class="team-schedule__grid-container">
+                    <div class="game-date">NOV<br><span style='font-weight:bold; font-size: 20px;'>6</span><br>FRI</div>
+                    <div class="game-date-sm">NOV<br><span style='font-weight:bold; font-size: 16px;'>6</span><br>FRI</div>
+                    <div class="game-site">AT</div>
+                    <div class="opponent-logo"><img src="/assets/images/logos/teams/24/2016.webp" class="team-logo-ui logo-responsive" alt="Boston College" loading="lazy"></div>
+                    <div class="opponent-poll-nond1"></div>
+                    <div class="opponent-name"><a class="opponent-name-link" href="/mens-college-basketball/d1/2027/team/schedule/Boston-College">Boston College</a></div>
+                    <div class="opponent-record">(10-3)</div>
+                    <div class="opponent-rank2">NET: 88</div>
+                    <div class="game-conference"></div>
+                    <div class="game-location">TD Garden<br>Boston, MA</div>
+                    <div class="game-info"></div>
+                    <div class="game-status1 ">&nbsp;</div>
+                    <div class="game-status2 "><span class="team-schedule__result--loss">L</span>&nbsp;&nbsp;55 - 71</div>
+                    <div class="game-status3 ">&nbsp;</div>
+                    <div class="game-status3-small ">&nbsp;</div>
+                </div>
+            </div>
+        
+    <div id="box-1590" class="team-schedule__bottom-wrapper">
+        <div class="team-schedule-bottom__row1">
+            <div class="team-schedule-bottom__box-score--100-width">
+                
+        <table class="team-schedule-bottom__box-score">
+            <thead>
+                <tr>
+                    <th class="team-schedule-bottom__box-score"></th>
+                    <th class="team-schedule-bottom__box-score">1</th>
+                    <th class="team-schedule-bottom__box-score">2</th>
+                    <th class="team-schedule-bottom__box-score--big">Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="team-schedule-bottom__box-score">UMass</td>
+                    <td class="team-schedule-bottom__box-score">35</td>
+                    <td class="team-schedule-bottom__box-score">20</td>
+                    <td class="team-schedule-bottom__box-score--totals">55</td>
+                </tr>
+                <tr>
+                    <td class="team-schedule-bottom__box-score">Boston College</td>
+                    <td class="team-schedule-bottom__box-score">37</td>
+                    <td class="team-schedule-bottom__box-score">34</td>
+                    <td class="team-schedule-bottom__box-score--totals">71</td>
+                </tr>
+            </tbody>
+        </table>
+            </div>
+        </div>
+
+        <div class="team-schedule-bottom__row2">
+            <div class="team-schedule-bottom__addtional-info">
+                <b>Arena:</b> TD Garden<br>
+                <b>Location:</b> Boston, MA
+            </div>
+            <div class="team-schedule-bottom__addtional-info">
+                <b>Opponent NET:</b> 88
+            </div>
+        </div>
+        <div class="team-schedule-bottom__row3">
+            <div class="team-schedule-bottom__stat-scroll">
+                
+        <table class="team-schedule-bottom__stat" id="-1590-table-2">
+            <thead>
+                <tr>
+                    <th class="team-schedule-bottom__stat"></th>
+                    <th class="team-schedule-bottom__stat">FG</th>
+                    <th class="team-schedule-bottom__stat">2P</th>
+                    <th class="team-schedule-bottom__stat">3P</th>
+                    <th class="team-schedule-bottom__stat">eFG%</th>
+                    <th class="team-schedule-bottom__stat">FT</th>
+                    <th class="team-schedule-bottom__stat">ORB</th>
+                    <th class="team-schedule-bottom__stat">DRB</th>
+                    <th class="team-schedule-bottom__stat">AST</th>
+                    <th class="team-schedule-bottom__stat">STL</th>
+                    <th class="team-schedule-bottom__stat">BLK</th>
+                    <th class="team-schedule-bottom__stat">TOV</th>
+                    <th class="team-schedule-bottom__stat">PF</th>
+                    <th class="team-schedule-bottom__stat">PTS</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="team-schedule-bottom__stat">UMass</td>
+                    <td class="team-schedule-bottom__stat">21-54<br><b>38.9%</b></td>
+                    <td class="team-schedule-bottom__stat">16-36<br><b>44.4%</b></td>
+                    <td class="team-schedule-bottom__stat">5-18<br><b>27.8%</b></td>
+                    <td class="team-schedule-bottom__stat"><b>43.5%</b></td>
+                    <td class="team-schedule-bottom__stat">8-14<br><b>57.1%</b></td>
+                    <td class="team-schedule-bottom__stat">18</td>
+                    <td class="team-schedule-bottom__stat">21</td>
+                    <td class="team-schedule-bottom__stat">11</td>
+                    <td class="team-schedule-bottom__stat">0</td>
+                    <td class="team-schedule-bottom__stat">3</td>
+                    <td class="team-schedule-bottom__stat">14</td>
+                    <td class="team-schedule-bottom__stat">21</td>
+                    <td class="team-schedule-bottom__stat">55</td>
+                </tr>
+                <tr>
+                    <td class="team-schedule-bottom__stat">Boston College</td>
+                    <td class="team-schedule-bottom__stat">22-59<br><b>37.3%</b></td>
+                    <td class="team-schedule-bottom__stat">19-32<br><b>59.4%</b></td>
+                    <td class="team-schedule-bottom__stat">3-27<br><b>11.1%</b></td>
+                    <td class="team-schedule-bottom__stat"><b>39.8%</b></td>
+                    <td class="team-schedule-bottom__stat">24-26<br><b>92.3%</b></td>
+                    <td class="team-schedule-bottom__stat">17</td>
+                    <td class="team-schedule-bottom__stat">19</td>
+                    <td class="team-schedule-bottom__stat">10</td>
+                    <td class="team-schedule-bottom__stat">8</td>
+                    <td class="team-schedule-bottom__stat">3</td>
+                    <td class="team-schedule-bottom__stat">4</td>
+                    <td class="team-schedule-bottom__stat">16</td>
+                    <td class="team-schedule-bottom__stat">71</td>
+                </tr>
+            </tbody>
+        </table>
+            </div>
+        </div>
+    </div></li>
+<li class="team-schedule special--end">&nbsp;</li>
+<li class="id-3205 team-schedule ">
+            <div class="team-schedule__top-wrapper" onclick="toggle_boxes('box-3205', 'btn-3205', 'tri-3205');">
+                <div id="btn-3205" class="team-schedule__toggle">+</div>
+                <div id="tri-3205" class="team-schedule__triangle-bottomright"></div>
+            
+                <div class="team-schedule__grid-container">
+                    <div class="game-date">NOV<br><span style='font-weight:bold; font-size: 20px;'>11</span><br>WED</div>
+                    <div class="game-date-sm">NOV<br><span style='font-weight:bold; font-size: 16px;'>11</span><br>WED</div>
+                    <div class="game-site"></div>
+                    <div class="opponent-logo"><img src="/assets/images/logos/teams/271/2016.webp" class="team-logo-ui logo-responsive" alt="UMass-Lowell" loading="lazy"></div>
+                    <div class="opponent-poll-nond1"></div>
+                    <div class="opponent-name"><a class="opponent-name-link" href="/mens-college-basketball/d1/2027/team/schedule/UMass-Lowell">UMass-Lowell</a></div>
+                    <div class="opponent-record">(6-7)</div>
+                    <div class="opponent-rank2">NET: 218</div>
+                    <div class="game-conference"></div>
+                    <div class="game-location">Mullins Center<br>Amherst, MA</div>
+                    <div class="game-info"></div>
+                    <div class="game-status1 ">&nbsp;</div>
+                    <div class="game-status2 "><span class="team-schedule__result--win">W</span>&nbsp;&nbsp;72 - 62</div>
+                    <div class="game-status3 ">&nbsp;</div>
+                    <div class="game-status3-small ">&nbsp;</div>
+                </div>
+            </div>
+        
+    <div id="box-3205" class="team-schedule__bottom-wrapper">
+        <div class="team-schedule-bottom__row1">
+            <div class="team-schedule-bottom__box-score--100-width">
+                
+        <table class="team-schedule-bottom__box-score">
+            <thead>
+                <tr>
+                    <th class="team-schedule-bottom__box-score"></th>
+                    <th class="team-schedule-bottom__box-score">1</th>
+                    <th class="team-schedule-bottom__box-score">2</th>
+                    <th class="team-schedule-bottom__box-score--big">Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="team-schedule-bottom__box-score">UMass-Lowell</td>
+                    <td class="team-schedule-bottom__box-score">37</td>
+                    <td class="team-schedule-bottom__box-score">25</td>
+                    <td class="team-schedule-bottom__box-score--totals">62</td>
+                </tr>
+                <tr>
+                    <td class="team-schedule-bottom__box-score">UMass</td>
+                    <td class="team-schedule-bottom__box-score">31</td>
+                    <td class="team-schedule-bottom__box-score">41</td>
+                    <td class="team-schedule-bottom__box-score--totals">72</td>
+                </tr>
+            </tbody>
+        </table>
+            </div>
+        </div>
+
+        <div class="team-schedule-bottom__row2">
+            <div class="team-schedule-bottom__addtional-info">
+                <b>Arena:</b> Mullins Center<br>
+                <b>Location:</b> Amherst, MA
+            </div>
+            <div class="team-schedule-bottom__addtional-info">
+                <b>Opponent NET:</b> 218
+            </div>
+        </div>
+        <div class="team-schedule-bottom__row3">
+            <div class="team-schedule-bottom__stat-scroll">
+                
+        <table class="team-schedule-bottom__stat" id="-3205-table-2">
+            <thead>
+                <tr>
+                    <th class="team-schedule-bottom__stat"></th>
+                    <th class="team-schedule-bottom__stat">FG</th>
+                    <th class="team-schedule-bottom__stat">2P</th>
+                    <th class="team-schedule-bottom__stat">3P</th>
+                    <th class="team-schedule-bottom__stat">eFG%</th>
+                    <th class="team-schedule-bottom__stat">FT</th>
+                    <th class="team-schedule-bottom__stat">ORB</th>
+                    <th class="team-schedule-bottom__stat">DRB</th>
+                    <th class="team-schedule-bottom__stat">AST</th>
+                    <th class="team-schedule-bottom__stat">STL</th>
+                    <th class="team-schedule-bottom__stat">BLK</th>
+                    <th class="team-schedule-bottom__stat">TOV</th>
+                    <th class="team-schedule-bottom__stat">PF</th>
+                    <th class="team-schedule-bottom__stat">PTS</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="team-schedule-bottom__stat">UMass-Lowell</td>
+                    <td class="team-schedule-bottom__stat">20-60<br><b>33.3%</b></td>
+                    <td class="team-schedule-bottom__stat">11-29<br><b>37.9%</b></td>
+                    <td class="team-schedule-bottom__stat">9-31<br><b>29.0%</b></td>
+                    <td class="team-schedule-bottom__stat"><b>40.8%</b></td>
+                    <td class="team-schedule-bottom__stat">13-26<br><b>50.0%</b></td>
+                    <td class="team-schedule-bottom__stat">6</td>
+                    <td class="team-schedule-bottom__stat">29</td>
+                    <td class="team-schedule-bottom__stat">11</td>
+                    <td class="team-schedule-bottom__stat">9</td>
+                    <td class="team-schedule-bottom__stat">6</td>
+                    <td class="team-schedule-bottom__stat">8</td>
+                    <td class="team-schedule-bottom__stat">18</td>
+                    <td class="team-schedule-bottom__stat">62</td>
+                </tr>
+                <tr>
+                    <td class="team-schedule-bottom__stat">UMass</td>
+                    <td class="team-schedule-bottom__stat">28-66<br><b>42.4%</b></td>
+                    <td class="team-schedule-bottom__stat">22-43<br><b>51.2%</b></td>
+                    <td class="team-schedule-bottom__stat">6-23<br><b>26.1%</b></td>
+                    <td class="team-schedule-bottom__stat"><b>47.0%</b></td>
+                    <td class="team-schedule-bottom__stat">10-18<br><b>55.6%</b></td>
+                    <td class="team-schedule-bottom__stat">13</td>
+                    <td class="team-schedule-bottom__stat">42</td>
+                    <td class="team-schedule-bottom__stat">16</td>
+                    <td class="team-schedule-bottom__stat">5</td>
+                    <td class="team-schedule-bottom__stat">6</td>
+                    <td class="team-schedule-bottom__stat">15</td>
+                    <td class="team-schedule-bottom__stat">22</td>
+                    <td class="team-schedule-bottom__stat">72</td>
+                </tr>
+            </tbody>
+        </table>
+            </div>
+        </div>
+    </div></li>
+<li class="id-4725 team-schedule ">
+            <div class="team-schedule__top-wrapper" onclick="toggle_boxes('box-4725', 'btn-4725', 'tri-4725');">
+                <div id="btn-4725" class="team-schedule__toggle">+</div>
+                <div id="tri-4725" class="team-schedule__triangle-bottomright"></div>
+            
+                <div class="team-schedule__grid-container">
+                    <div class="game-date">NOV<br><span style='font-weight:bold; font-size: 20px;'>17</span><br>TUE</div>
+                    <div class="game-date-sm">NOV<br><span style='font-weight:bold; font-size: 16px;'>17</span><br>TUE</div>
+                    <div class="game-site"></div>
+                    <div class="opponent-logo"><img src="/assets/images/logos/teams/28/2004.webp" class="team-logo-ui logo-responsive" alt="Bryant" loading="lazy"></div>
+                    <div class="opponent-poll-nond1"></div>
+                    <div class="opponent-name"><a class="opponent-name-link" href="/mens-college-basketball/d1/2027/team/schedule/Bryant">Bryant</a></div>
+                    <div class="opponent-record">(4-8)</div>
+                    <div class="opponent-rank2">NET: 265</div>
+                    <div class="game-conference"></div>
+                    <div class="game-location">Mullins Center<br>Amherst, MA</div>
+                    <div class="game-info"></div>
+                    <div class="game-status1 ">&nbsp;</div>
+                    <div class="game-status2 "><span class="team-schedule__result--loss">L</span>&nbsp;&nbsp;79 - 83</div>
+                    <div class="game-status3 ">1 OT</div>
+                    <div class="game-status3-small ">1 OT</div>
+                </div>
+            </div>
+        
+    <div id="box-4725" class="team-schedule__bottom-wrapper">
+        <div class="team-schedule-bottom__row1">
+            <div class="team-schedule-bottom__box-score--100-width">
+                
+        <table class="team-schedule-bottom__box-score">
+            <thead>
+                <tr>
+                    <th class="team-schedule-bottom__box-score"></th>
+                    <th class="team-schedule-bottom__box-score">1</th>
+                    <th class="team-schedule-bottom__box-score">2</th><th class="team-schedule-bottom__box-score">OT</th>
+                    <th class="team-schedule-bottom__box-score--big">Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="team-schedule-bottom__box-score">Bryant</td>
+                    <td class="team-schedule-bottom__box-score">21</td>
+                    <td class="team-schedule-bottom__box-score">50</td><td class="team-schedule-bottom__box-score">12</td>
+                    <td class="team-schedule-bottom__box-score--totals">83</td>
+                </tr>
+                <tr>
+                    <td class="team-schedule-bottom__box-score">UMass</td>
+                    <td class="team-schedule-bottom__box-score">28</td>
+                    <td class="team-schedule-bottom__box-score">43</td><td class="team-schedule-bottom__box-score">8</td>
+                    <td class="team-schedule-bottom__box-score--totals">79</td>
+                </tr>
+            </tbody>
+        </table>
+            </div>
+        </div>
+
+        <div class="team-schedule-bottom__row2">
+            <div class="team-schedule-bottom__addtional-info">
+                <b>Arena:</b> Mullins Center<br>
+                <b>Location:</b> Amherst, MA
+            </div>
+            <div class="team-schedule-bottom__addtional-info">
+                <b>Opponent NET:</b> 265
+            </div>
+        </div>
+        <div class="team-schedule-bottom__row3">
+            <div class="team-schedule-bottom__stat-scroll">
+                
+        <table class="team-schedule-bottom__stat" id="-4725-table-2">
+            <thead>
+                <tr>
+                    <th class="team-schedule-bottom__stat"></th>
+                    <th class="team-schedule-bottom__stat">FG</th>
+                    <th class="team-schedule-bottom__stat">2P</th>
+                    <th class="team-schedule-bottom__stat">3P</th>
+                    <th class="team-schedule-bottom__stat">eFG%</th>
+                    <th class="team-schedule-bottom__stat">FT</th>
+                    <th class="team-schedule-bottom__stat">ORB</th>
+                    <th class="team-schedule-bottom__stat">DRB</th>
+                    <th class="team-schedule-bottom__stat">AST</th>
+                    <th class="team-schedule-bottom__stat">STL</th>
+                    <th class="team-schedule-bottom__stat">BLK</th>
+                    <th class="team-schedule-bottom__stat">TOV</th>
+                    <th class="team-schedule-bottom__stat">PF</th>
+                    <th class="team-schedule-bottom__stat">PTS</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="team-schedule-bottom__stat">Bryant</td>
+                    <td class="team-schedule-bottom__stat">26-64<br><b>40.6%</b></td>
+                    <td class="team-schedule-bottom__stat">13-25<br><b>52.0%</b></td>
+                    <td class="team-schedule-bottom__stat">13-39<br><b>33.3%</b></td>
+                    <td class="team-schedule-bottom__stat"><b>50.8%</b></td>
+                    <td class="team-schedule-bottom__stat">18-26<br><b>69.2%</b></td>
+                    <td class="team-schedule-bottom__stat">12</td>
+                    <td class="team-schedule-bottom__stat">26</td>
+                    <td class="team-schedule-bottom__stat">18</td>
+                    <td class="team-schedule-bottom__stat">7</td>
+                    <td class="team-schedule-bottom__stat">0</td>
+                    <td class="team-schedule-bottom__stat">11</td>
+                    <td class="team-schedule-bottom__stat">30</td>
+                    <td class="team-schedule-bottom__stat">83</td>
+                </tr>
+                <tr>
+                    <td class="team-schedule-bottom__stat">UMass</td>
+                    <td class="team-schedule-bottom__stat">29-61<br><b>47.5%</b></td>
+                    <td class="team-schedule-bottom__stat">26-47<br><b>55.3%</b></td>
+                    <td class="team-schedule-bottom__stat">3-14<br><b>21.4%</b></td>
+                    <td class="team-schedule-bottom__stat"><b>50.0%</b></td>
+                    <td class="team-schedule-bottom__stat">18-38<br><b>47.4%</b></td>
+                    <td class="team-schedule-bottom__stat">17</td>
+                    <td class="team-schedule-bottom__stat">30</td>
+                    <td class="team-schedule-bottom__stat">10</td>
+                    <td class="team-schedule-bottom__stat">4</td>
+                    <td class="team-schedule-bottom__stat">1</td>
+                    <td class="team-schedule-bottom__stat">17</td>
+                    <td class="team-schedule-bottom__stat">22</td>
+                    <td class="team-schedule-bottom__stat">79</td>
+                </tr>
+            </tbody>
+        </table>
+            </div>
+        </div>
+    </div></li>
+<li class="id-5815 team-schedule ">
+            <div class="team-schedule__top-wrapper" onclick="toggle_boxes('box-5815', 'btn-5815', 'tri-5815');">
+                <div id="btn-5815" class="team-schedule__toggle">+</div>
+                <div id="tri-5815" class="team-schedule__triangle-bottomright"></div>
+            
+                <div class="team-schedule__grid-container">
+                    <div class="game-date">NOV<br><span style='font-weight:bold; font-size: 20px;'>21</span><br>SAT</div>
+                    <div class="game-date-sm">NOV<br><span style='font-weight:bold; font-size: 16px;'>21</span><br>SAT</div>
+                    <div class="game-site"></div>
+                    <div class="opponent-logo"><img src="/assets/images/logos/teams/129/1999.webp" class="team-logo-ui logo-responsive" alt="Maine" loading="lazy"></div>
+                    <div class="opponent-poll-nond1"></div>
+                    <div class="opponent-name"><a class="opponent-name-link" href="/mens-college-basketball/d1/2027/team/schedule/Maine">Maine</a></div>
+                    <div class="opponent-record">(4-9)</div>
+                    <div class="opponent-rank2">NET: 317</div>
+                    <div class="game-conference"></div>
+                    <div class="game-location">Mullins Center<br>Amherst, MA</div>
+                    <div class="game-info"></div>
+                    <div class="game-status1 ">&nbsp;</div>
+                    <div class="game-status2 "><span class="team-schedule__result--win">W</span>&nbsp;&nbsp;76 - 44</div>
+                    <div class="game-status3 ">&nbsp;</div>
+                    <div class="game-status3-small ">&nbsp;</div>
+                </div>
+            </div>
+        
+    <div id="box-5815" class="team-schedule__bottom-wrapper">
+        <div class="team-schedule-bottom__row1">
+            <div class="team-schedule-bottom__box-score--100-width">
+                
+        <table class="team-schedule-bottom__box-score">
+            <thead>
+                <tr>
+                    <th class="team-schedule-bottom__box-score"></th>
+                    <th class="team-schedule-bottom__box-score">1</th>
+                    <th class="team-schedule-bottom__box-score">2</th>
+                    <th class="team-schedule-bottom__box-score--big">Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="team-schedule-bottom__box-score">Maine</td>
+                    <td class="team-schedule-bottom__box-score">13</td>
+                    <td class="team-schedule-bottom__box-score">31</td>
+                    <td class="team-schedule-bottom__box-score--totals">44</td>
+                </tr>
+                <tr>
+                    <td class="team-schedule-bottom__box-score">UMass</td>
+                    <td class="team-schedule-bottom__box-score">31</td>
+                    <td class="team-schedule-bottom__box-score">45</td>
+                    <td class="team-schedule-bottom__box-score--totals">76</td>
+                </tr>
+            </tbody>
+        </table>
+            </div>
+        </div>
+
+        <div class="team-schedule-bottom__row2">
+            <div class="team-schedule-bottom__addtional-info">
+                <b>Arena:</b> Mullins Center<br>
+                <b>Location:</b> Amherst, MA
+            </div>
+            <div class="team-schedule-bottom__addtional-info">
+                <b>Opponent NET:</b> 317
+            </div>
+        </div>
+        <div class="team-schedule-bottom__row3">
+            <div class="team-schedule-bottom__stat-scroll">
+                
+        <table class="team-schedule-bottom__stat" id="-5815-table-2">
+            <thead>
+                <tr>
+                    <th class="team-schedule-bottom__stat"></th>
+                    <th class="team-schedule-bottom__stat">FG</th>
+                    <th class="team-schedule-bottom__stat">2P</th>
+                    <th class="team-schedule-bottom__stat">3P</th>
+                    <th class="team-schedule-bottom__stat">eFG%</th>
+                    <th class="team-schedule-bottom__stat">FT</th>
+                    <th class="team-schedule-bottom__stat">ORB</th>
+                    <th class="team-schedule-bottom__stat">DRB</th>
+                    <th class="team-schedule-bottom__stat">AST</th>
+                    <th class="team-schedule-bottom__stat">STL</th>
+                    <th class="team-schedule-bottom__stat">BLK</th>
+                    <th class="team-schedule-bottom__stat">TOV</th>
+                    <th class="team-schedule-bottom__stat">PF</th>
+                    <th class="team-schedule-bottom__stat">PTS</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="team-schedule-bottom__stat">Maine</td>
+                    <td class="team-schedule-bottom__stat">16-57<br><b>28.1%</b></td>
+                    <td class="team-schedule-bottom__stat">14-37<br><b>37.8%</b></td>
+                    <td class="team-schedule-bottom__stat">2-20<br><b>10.0%</b></td>
+                    <td class="team-schedule-bottom__stat"><b>29.8%</b></td>
+                    <td class="team-schedule-bottom__stat">10-19<br><b>52.6%</b></td>
+                    <td class="team-schedule-bottom__stat">9</td>
+                    <td class="team-schedule-bottom__stat">23</td>
+                    <td class="team-schedule-bottom__stat">8</td>
+                    <td class="team-schedule-bottom__stat">7</td>
+                    <td class="team-schedule-bottom__stat">4</td>
+                    <td class="team-schedule-bottom__stat">12</td>
+                    <td class="team-schedule-bottom__stat">16</td>
+                    <td class="team-schedule-bottom__stat">44</td>
+                </tr>
+                <tr>
+                    <td class="team-schedule-bottom__stat">UMass</td>
+                    <td class="team-schedule-bottom__stat">28-67<br><b>41.8%</b></td>
+                    <td class="team-schedule-bottom__stat">19-38<br><b>50.0%</b></td>
+                    <td class="team-schedule-bottom__stat">9-29<br><b>31.0%</b></td>
+                    <td class="team-schedule-bottom__stat"><b>48.5%</b></td>
+                    <td class="team-schedule-bottom__stat">11-15<br><b>73.3%</b></td>
+                    <td class="team-schedule-bottom__stat">18</td>
+                    <td class="team-schedule-bottom__stat">34</td>
+                    <td class="team-schedule-bottom__stat">18</td>
+                    <td class="team-schedule-bottom__stat">7</td>
+                    <td class="team-schedule-bottom__stat">2</td>
+                    <td class="team-schedule-bottom__stat">13</td>
+                    <td class="team-schedule-bottom__stat">18</td>
+                    <td class="team-schedule-bottom__stat">76</td>
+                </tr>
+            </tbody>
+        </table>
+            </div>
+        </div>
+    </div></li>
+<li class="id-7755 team-schedule ">
+            <div class="team-schedule__top-wrapper" onclick="toggle_boxes('box-7755', 'btn-7755', 'tri-7755');">
+                <div id="btn-7755" class="team-schedule__toggle">+</div>
+                <div id="tri-7755" class="team-schedule__triangle-bottomright"></div>
+            
+                <div class="team-schedule__grid-container">
+                    <div class="game-date">NOV<br><span style='font-weight:bold; font-size: 20px;'>29</span><br>SUN</div>
+                    <div class="game-date-sm">NOV<br><span style='font-weight:bold; font-size: 16px;'>29</span><br>SUN</div>
+                    <div class="game-site"></div>
+                    <div class="opponent-logo"><img src="/assets/images/logos/teams/375/2019.webp" class="team-logo-ui logo-responsive" alt="Loyola-Chicago" loading="lazy"></div>
+                    <div class="opponent-poll-nond1"></div>
+                    <div class="opponent-name"><a class="opponent-name-link" href="/mens-college-basketball/d1/2027/team/schedule/Loyola-Chicago">Loyola-Chicago</a></div>
+                    <div class="opponent-record">(6-5)</div>
+                    <div class="opponent-rank2">NET: 99</div>
+                    <div class="game-conference"></div>
+                    <div class="game-location">Mullins Center<br>Amherst, MA</div>
+                    <div class="game-info"></div>
+                    <div class="game-status1 ">&nbsp;</div>
+                    <div class="game-status2 "><span class="team-schedule__result--win">W</span>&nbsp;&nbsp;66 - 62</div>
+                    <div class="game-status3 ">&nbsp;</div>
+                    <div class="game-status3-small ">&nbsp;</div>
+                </div>
+            </div>
+        
+    <div id="box-7755" class="team-schedule__bottom-wrapper">
+        <div class="team-schedule-bottom__row1">
+            <div class="team-schedule-bottom__box-score--100-width">
+                
+        <table class="team-schedule-bottom__box-score">
+            <thead>
+                <tr>
+                    <th class="team-schedule-bottom__box-score"></th>
+                    <th class="team-schedule-bottom__box-score">1</th>
+                    <th class="team-schedule-bottom__box-score">2</th>
+                    <th class="team-schedule-bottom__box-score--big">Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="team-schedule-bottom__box-score">Loyola-Chicago</td>
+                    <td class="team-schedule-bottom__box-score">28</td>
+                    <td class="team-schedule-bottom__box-score">34</td>
+                    <td class="team-schedule-bottom__box-score--totals">62</td>
+                </tr>
+                <tr>
+                    <td class="team-schedule-bottom__box-score">UMass</td>
+                    <td class="team-schedule-bottom__box-score">24</td>
+                    <td class="team-schedule-bottom__box-score">42</td>
+                    <td class="team-schedule-bottom__box-score--totals">66</td>
+                </tr>
+            </tbody>
+        </table>
+            </div>
+        </div>
+
+        <div class="team-schedule-bottom__row2">
+            <div class="team-schedule-bottom__addtional-info">
+                <b>Arena:</b> Mullins Center<br>
+                <b>Location:</b> Amherst, MA
+            </div>
+            <div class="team-schedule-bottom__addtional-info">
+                <b>Opponent NET:</b> 99
+            </div>
+        </div>
+        <div class="team-schedule-bottom__row3">
+            <div class="team-schedule-bottom__stat-scroll">
+                
+        <table class="team-schedule-bottom__stat" id="-7755-table-2">
+            <thead>
+                <tr>
+                    <th class="team-schedule-bottom__stat"></th>
+                    <th class="team-schedule-bottom__stat">FG</th>
+                    <th class="team-schedule-bottom__stat">2P</th>
+                    <th class="team-schedule-bottom__stat">3P</th>
+                    <th class="team-schedule-bottom__stat">eFG%</th>
+                    <th class="team-schedule-bottom__stat">FT</th>
+                    <th class="team-schedule-bottom__stat">ORB</th>
+                    <th class="team-schedule-bottom__stat">DRB</th>
+                    <th class="team-schedule-bottom__stat">AST</th>
+                    <th class="team-schedule-bottom__stat">STL</th>
+                    <th class="team-schedule-bottom__stat">BLK</th>
+                    <th class="team-schedule-bottom__stat">TOV</th>
+                    <th class="team-schedule-bottom__stat">PF</th>
+                    <th class="team-schedule-bottom__stat">PTS</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="team-schedule-bottom__stat">Loyola-Chicago</td>
+                    <td class="team-schedule-bottom__stat">22-59<br><b>37.3%</b></td>
+                    <td class="team-schedule-bottom__stat">15-35<br><b>42.9%</b></td>
+                    <td class="team-schedule-bottom__stat">7-24<br><b>29.2%</b></td>
+                    <td class="team-schedule-bottom__stat"><b>43.2%</b></td>
+                    <td class="team-schedule-bottom__stat">11-16<br><b>68.8%</b></td>
+                    <td class="team-schedule-bottom__stat">12</td>
+                    <td class="team-schedule-bottom__stat">24</td>
+                    <td class="team-schedule-bottom__stat">10</td>
+                    <td class="team-schedule-bottom__stat">8</td>
+                    <td class="team-schedule-bottom__stat">3</td>
+                    <td class="team-schedule-bottom__stat">15</td>
+                    <td class="team-schedule-bottom__stat">21</td>
+                    <td class="team-schedule-bottom__stat">62</td>
+                </tr>
+                <tr>
+                    <td class="team-schedule-bottom__stat">UMass</td>
+                    <td class="team-schedule-bottom__stat">21-60<br><b>35.0%</b></td>
+                    <td class="team-schedule-bottom__stat">12-32<br><b>37.5%</b></td>
+                    <td class="team-schedule-bottom__stat">9-28<br><b>32.1%</b></td>
+                    <td class="team-schedule-bottom__stat"><b>42.5%</b></td>
+                    <td class="team-schedule-bottom__stat">15-21<br><b>71.4%</b></td>
+                    <td class="team-schedule-bottom__stat">16</td>
+                    <td class="team-schedule-bottom__stat">26</td>
+                    <td class="team-schedule-bottom__stat">15</td>
+                    <td class="team-schedule-bottom__stat">8</td>
+                    <td class="team-schedule-bottom__stat">8</td>
+                    <td class="team-schedule-bottom__stat">18</td>
+                    <td class="team-schedule-bottom__stat">17</td>
+                    <td class="team-schedule-bottom__stat">66</td>
+                </tr>
+            </tbody>
+        </table>
+            </div>
+        </div>
+    </div></li>
+<li class="id-8440 team-schedule ">
+            <div class="team-schedule__top-wrapper" onclick="toggle_boxes('box-8440', 'btn-8440', 'tri-8440');">
+                <div id="btn-8440" class="team-schedule__toggle">+</div>
+                <div id="tri-8440" class="team-schedule__triangle-bottomright"></div>
+            
+                <div class="team-schedule__grid-container">
+                    <div class="game-date">DEC<br><span style='font-weight:bold; font-size: 20px;'>2</span><br>WED</div>
+                    <div class="game-date-sm">DEC<br><span style='font-weight:bold; font-size: 16px;'>2</span><br>WED</div>
+                    <div class="game-site">AT</div>
+                    <div class="opponent-logo"><img src="/assets/images/logos/teams/65/2013.webp" class="team-logo-ui logo-responsive" alt="Eastern Michigan" loading="lazy"></div>
+                    <div class="opponent-poll-nond1"></div>
+                    <div class="opponent-name"><a class="opponent-name-link" href="/mens-college-basketball/d1/2027/team/schedule/Eastern-Michigan">Eastern Michigan</a></div>
+                    <div class="opponent-record">(6-5)</div>
+                    <div class="opponent-rank2">NET: 163</div>
+                    <div class="game-conference"><img src="/assets/images/logos/conferences/17/2008.webp" class="conf-logo-ui logo-25" alt="Conference Game" loading="lazy"></div>
+                    <div class="game-location">Gervin GameAbove Center<br>Ypsilanti, MI</div>
+                    <div class="game-info"></div>
+                    <div class="game-status1 ">&nbsp;</div>
+                    <div class="game-status2 "><span class="team-schedule__result--loss">L</span>&nbsp;&nbsp;64 - 68</div>
+                    <div class="game-status3 ">&nbsp;</div>
+                    <div class="game-status3-small ">&nbsp;</div>
+                </div>
+            </div>
+        
+    <div id="box-8440" class="team-schedule__bottom-wrapper">
+        <div class="team-schedule-bottom__row1">
+            <div class="team-schedule-bottom__box-score--100-width">
+                
+        <table class="team-schedule-bottom__box-score">
+            <thead>
+                <tr>
+                    <th class="team-schedule-bottom__box-score"></th>
+                    <th class="team-schedule-bottom__box-score">1</th>
+                    <th class="team-schedule-bottom__box-score">2</th>
+                    <th class="team-schedule-bottom__box-score--big">Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="team-schedule-bottom__box-score">UMass</td>
+                    <td class="team-schedule-bottom__box-score">29</td>
+                    <td class="team-schedule-bottom__box-score">35</td>
+                    <td class="team-schedule-bottom__box-score--totals">64</td>
+                </tr>
+                <tr>
+                    <td class="team-schedule-bottom__box-score">Eastern Michigan</td>
+                    <td class="team-schedule-bottom__box-score">25</td>
+                    <td class="team-schedule-bottom__box-score">43</td>
+                    <td class="team-schedule-bottom__box-score--totals">68</td>
+                </tr>
+            </tbody>
+        </table>
+            </div>
+        </div>
+
+        <div class="team-schedule-bottom__row2">
+            <div class="team-schedule-bottom__addtional-info">
+                <b>Arena:</b> Gervin GameAbove Center<br>
+                <b>Location:</b> Ypsilanti, MI
+            </div>
+            <div class="team-schedule-bottom__addtional-info">
+                <b>Opponent NET:</b> 163
+            </div>
+        </div>
+        <div class="team-schedule-bottom__row3">
+            <div class="team-schedule-bottom__stat-scroll">
+                
+        <table class="team-schedule-bottom__stat" id="-8440-table-2">
+            <thead>
+                <tr>
+                    <th class="team-schedule-bottom__stat"></th>
+                    <th class="team-schedule-bottom__stat">FG</th>
+                    <th class="team-schedule-bottom__stat">2P</th>
+                    <th class="team-schedule-bottom__stat">3P</th>
+                    <th class="team-schedule-bottom__stat">eFG%</th>
+                    <th class="team-schedule-bottom__stat">FT</th>
+                    <th class="team-schedule-bottom__stat">ORB</th>
+                    <th class="team-schedule-bottom__stat">DRB</th>
+                    <th class="team-schedule-bottom__stat">AST</th>
+                    <th class="team-schedule-bottom__stat">STL</th>
+                    <th class="team-schedule-bottom__stat">BLK</th>
+                    <th class="team-schedule-bottom__stat">TOV</th>
+                    <th class="team-schedule-bottom__stat">PF</th>
+                    <th class="team-schedule-bottom__stat">PTS</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="team-schedule-bottom__stat">UMass</td>
+                    <td class="team-schedule-bottom__stat">24-60<br><b>40.0%</b></td>
+                    <td class="team-schedule-bottom__stat">18-37<br><b>48.6%</b></td>
+                    <td class="team-schedule-bottom__stat">6-23<br><b>26.1%</b></td>
+                    <td class="team-schedule-bottom__stat"><b>45.0%</b></td>
+                    <td class="team-schedule-bottom__stat">10-16<br><b>62.5%</b></td>
+                    <td class="team-schedule-bottom__stat">12</td>
+                    <td class="team-schedule-bottom__stat">21</td>
+                    <td class="team-schedule-bottom__stat">13</td>
+                    <td class="team-schedule-bottom__stat">3</td>
+                    <td class="team-schedule-bottom__stat">3</td>
+                    <td class="team-schedule-bottom__stat">12</td>
+                    <td class="team-schedule-bottom__stat">21</td>
+                    <td class="team-schedule-bottom__stat">64</td>
+                </tr>
+                <tr>
+                    <td class="team-schedule-bottom__stat">Eastern Michigan</td>
+                    <td class="team-schedule-bottom__stat">23-49<br><b>46.9%</b></td>
+                    <td class="team-schedule-bottom__stat">19-36<br><b>52.8%</b></td>
+                    <td class="team-schedule-bottom__stat">4-13<br><b>30.8%</b></td>
+                    <td class="team-schedule-bottom__stat"><b>51.0%</b></td>
+                    <td class="team-schedule-bottom__stat">18-25<br><b>72.0%</b></td>
+                    <td class="team-schedule-bottom__stat">6</td>
+                    <td class="team-schedule-bottom__stat">24</td>
+                    <td class="team-schedule-bottom__stat">9</td>
+                    <td class="team-schedule-bottom__stat">6</td>
+                    <td class="team-schedule-bottom__stat">0</td>
+                    <td class="team-schedule-bottom__stat">10</td>
+                    <td class="team-schedule-bottom__stat">19</td>
+                    <td class="team-schedule-bottom__stat">68</td>
+                </tr>
+            </tbody>
+        </table>
+            </div>
+        </div>
+    </div></li>
+<li class="team-schedule special--start">Basketball Hall of Fame Classic</li>
+<li class="id-9605 team-schedule special-game">
+            <div class="team-schedule__top-wrapper" onclick="toggle_boxes('box-9605', 'btn-9605', 'tri-9605');">
+                <div id="btn-9605" class="team-schedule__toggle">+</div>
+                <div id="tri-9605" class="team-schedule__triangle-bottomright"></div>
+            
+                <div class="team-schedule__grid-container">
+                    <div class="game-date">DEC<br><span style='font-weight:bold; font-size: 20px;'>6</span><br>SUN</div>
+                    <div class="game-date-sm">DEC<br><span style='font-weight:bold; font-size: 16px;'>6</span><br>SUN</div>
+                    <div class="game-site"></div>
+                    <div class="opponent-logo"><img src="/assets/images/logos/teams/292/2019.webp" class="team-logo-ui logo-responsive" alt="Wake Forest" loading="lazy"></div>
+                    <div class="opponent-poll-nond1"></div>
+                    <div class="opponent-name"><a class="opponent-name-link" href="/mens-college-basketball/d1/2027/team/schedule/Wake-Forest">Wake Forest</a></div>
+                    <div class="opponent-record">(9-4)</div>
+                    <div class="opponent-rank2">NET: 67</div>
+                    <div class="game-conference"></div>
+                    <div class="game-location">MassMutual Center<br>Springfield, MA</div>
+                    <div class="game-info"></div>
+                    <div class="game-status1 ">&nbsp;</div>
+                    <div class="game-status2 "><span class="team-schedule__result--loss">L</span>&nbsp;&nbsp;59 - 88</div>
+                    <div class="game-status3 ">&nbsp;</div>
+                    <div class="game-status3-small ">&nbsp;</div>
+                </div>
+            </div>
+        
+    <div id="box-9605" class="team-schedule__bottom-wrapper">
+        <div class="team-schedule-bottom__row1">
+            <div class="team-schedule-bottom__box-score--100-width">
+                
+        <table class="team-schedule-bottom__box-score">
+            <thead>
+                <tr>
+                    <th class="team-schedule-bottom__box-score"></th>
+                    <th class="team-schedule-bottom__box-score">1</th>
+                    <th class="team-schedule-bottom__box-score">2</th>
+                    <th class="team-schedule-bottom__box-score--big">Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="team-schedule-bottom__box-score">Wake Forest</td>
+                    <td class="team-schedule-bottom__box-score">53</td>
+                    <td class="team-schedule-bottom__box-score">35</td>
+                    <td class="team-schedule-bottom__box-score--totals">88</td>
+                </tr>
+                <tr>
+                    <td class="team-schedule-bottom__box-score">UMass</td>
+                    <td class="team-schedule-bottom__box-score">28</td>
+                    <td class="team-schedule-bottom__box-score">31</td>
+                    <td class="team-schedule-bottom__box-score--totals">59</td>
+                </tr>
+            </tbody>
+        </table>
+            </div>
+        </div>
+
+        <div class="team-schedule-bottom__row2">
+            <div class="team-schedule-bottom__addtional-info">
+                <b>Arena:</b> MassMutual Center<br>
+                <b>Location:</b> Springfield, MA
+            </div>
+            <div class="team-schedule-bottom__addtional-info">
+                <b>Opponent NET:</b> 67
+            </div>
+        </div>
+        <div class="team-schedule-bottom__row3">
+            <div class="team-schedule-bottom__stat-scroll">
+                
+        <table class="team-schedule-bottom__stat" id="-9605-table-2">
+            <thead>
+                <tr>
+                    <th class="team-schedule-bottom__stat"></th>
+                    <th class="team-schedule-bottom__stat">FG</th>
+                    <th class="team-schedule-bottom__stat">2P</th>
+                    <th class="team-schedule-bottom__stat">3P</th>
+                    <th class="team-schedule-bottom__stat">eFG%</th>
+                    <th class="team-schedule-bottom__stat">FT</th>
+                    <th class="team-schedule-bottom__stat">ORB</th>
+                    <th class="team-schedule-bottom__stat">DRB</th>
+                    <th class="team-schedule-bottom__stat">AST</th>
+                    <th class="team-schedule-bottom__stat">STL</th>
+                    <th class="team-schedule-bottom__stat">BLK</th>
+                    <th class="team-schedule-bottom__stat">TOV</th>
+                    <th class="team-schedule-bottom__stat">PF</th>
+                    <th class="team-schedule-bottom__stat">PTS</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="team-schedule-bottom__stat">Wake Forest</td>
+                    <td class="team-schedule-bottom__stat">31-66<br><b>47.0%</b></td>
+                    <td class="team-schedule-bottom__stat">18-35<br><b>51.4%</b></td>
+                    <td class="team-schedule-bottom__stat">13-31<br><b>41.9%</b></td>
+                    <td class="team-schedule-bottom__stat"><b>56.8%</b></td>
+                    <td class="team-schedule-bottom__stat">13-17<br><b>76.5%</b></td>
+                    <td class="team-schedule-bottom__stat">6</td>
+                    <td class="team-schedule-bottom__stat">25</td>
+                    <td class="team-schedule-bottom__stat">19</td>
+                    <td class="team-schedule-bottom__stat">15</td>
+                    <td class="team-schedule-bottom__stat">3</td>
+                    <td class="team-schedule-bottom__stat">11</td>
+                    <td class="team-schedule-bottom__stat">24</td>
+                    <td class="team-schedule-bottom__stat">88</td>
+                </tr>
+                <tr>
+                    <td class="team-schedule-bottom__stat">UMass</td>
+                    <td class="team-schedule-bottom__stat">18-63<br><b>28.6%</b></td>
+                    <td class="team-schedule-bottom__stat">14-37<br><b>37.8%</b></td>
+                    <td class="team-schedule-bottom__stat">4-26<br><b>15.4%</b></td>
+                    <td class="team-schedule-bottom__stat"><b>31.7%</b></td>
+                    <td class="team-schedule-bottom__stat">19-28<br><b>67.9%</b></td>
+                    <td class="team-schedule-bottom__stat">24</td>
+                    <td class="team-schedule-bottom__stat">32</td>
+                    <td class="team-schedule-bottom__stat">6</td>
+                    <td class="team-schedule-bottom__stat">8</td>
+                    <td class="team-schedule-bottom__stat">5</td>
+                    <td class="team-schedule-bottom__stat">26</td>
+                    <td class="team-schedule-bottom__stat">20</td>
+                    <td class="team-schedule-bottom__stat">59</td>
+                </tr>
+            </tbody>
+        </table>
+            </div>
+        </div>
+    </div></li>
+<li class="team-schedule special--end">&nbsp;</li>
+<li class="id-10275 team-schedule ">
+            <div class="team-schedule__top-wrapper" onclick="toggle_boxes('box-10275', 'btn-10275', 'tri-10275');">
+                <div id="btn-10275" class="team-schedule__toggle">+</div>
+                <div id="tri-10275" class="team-schedule__triangle-bottomright"></div>
+            
+                <div class="team-schedule__grid-container">
+                    <div class="game-date">DEC<br><span style='font-weight:bold; font-size: 20px;'>9</span><br>WED</div>
+                    <div class="game-date-sm">DEC<br><span style='font-weight:bold; font-size: 16px;'>9</span><br>WED</div>
+                    <div class="game-site"></div>
+                    <div class="opponent-logo"><img src="/assets/images/logos/teams/300/2021.webp" class="team-logo-ui logo-responsive" alt="Western Michigan" loading="lazy"></div>
+                    <div class="opponent-poll-nond1"></div>
+                    <div class="opponent-name"><a class="opponent-name-link" href="/mens-college-basketball/d1/2027/team/schedule/Western-Michigan">Western Michigan</a></div>
+                    <div class="opponent-record">(6-3)</div>
+                    <div class="opponent-rank2">NET: 142</div>
+                    <div class="game-conference"><img src="/assets/images/logos/conferences/17/2008.webp" class="conf-logo-ui logo-25" alt="Conference Game" loading="lazy"></div>
+                    <div class="game-location">Mullins Center<br>Amherst, MA</div>
+                    <div class="game-info"></div>
+                    <div class="game-status1 ">&nbsp;</div>
+                    <div class="game-status2 "><span class="team-schedule__result--win">W</span>&nbsp;&nbsp;77 - 74</div>
+                    <div class="game-status3 ">&nbsp;</div>
+                    <div class="game-status3-small ">&nbsp;</div>
+                </div>
+            </div>
+        
+    <div id="box-10275" class="team-schedule__bottom-wrapper">
+        <div class="team-schedule-bottom__row1">
+            <div class="team-schedule-bottom__box-score--100-width">
+                
+        <table class="team-schedule-bottom__box-score">
+            <thead>
+                <tr>
+                    <th class="team-schedule-bottom__box-score"></th>
+                    <th class="team-schedule-bottom__box-score">1</th>
+                    <th class="team-schedule-bottom__box-score">2</th>
+                    <th class="team-schedule-bottom__box-score--big">Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="team-schedule-bottom__box-score">Western Michigan</td>
+                    <td class="team-schedule-bottom__box-score">28</td>
+                    <td class="team-schedule-bottom__box-score">46</td>
+                    <td class="team-schedule-bottom__box-score--totals">74</td>
+                </tr>
+                <tr>
+                    <td class="team-schedule-bottom__box-score">UMass</td>
+                    <td class="team-schedule-bottom__box-score">31</td>
+                    <td class="team-schedule-bottom__box-score">46</td>
+                    <td class="team-schedule-bottom__box-score--totals">77</td>
+                </tr>
+            </tbody>
+        </table>
+            </div>
+        </div>
+
+        <div class="team-schedule-bottom__row2">
+            <div class="team-schedule-bottom__addtional-info">
+                <b>Arena:</b> Mullins Center<br>
+                <b>Location:</b> Amherst, MA
+            </div>
+            <div class="team-schedule-bottom__addtional-info">
+                <b>Opponent NET:</b> 142
+            </div>
+        </div>
+        <div class="team-schedule-bottom__row3">
+            <div class="team-schedule-bottom__stat-scroll">
+                
+        <table class="team-schedule-bottom__stat" id="-10275-table-2">
+            <thead>
+                <tr>
+                    <th class="team-schedule-bottom__stat"></th>
+                    <th class="team-schedule-bottom__stat">FG</th>
+                    <th class="team-schedule-bottom__stat">2P</th>
+                    <th class="team-schedule-bottom__stat">3P</th>
+                    <th class="team-schedule-bottom__stat">eFG%</th>
+                    <th class="team-schedule-bottom__stat">FT</th>
+                    <th class="team-schedule-bottom__stat">ORB</th>
+                    <th class="team-schedule-bottom__stat">DRB</th>
+                    <th class="team-schedule-bottom__stat">AST</th>
+                    <th class="team-schedule-bottom__stat">STL</th>
+                    <th class="team-schedule-bottom__stat">BLK</th>
+                    <th class="team-schedule-bottom__stat">TOV</th>
+                    <th class="team-schedule-bottom__stat">PF</th>
+                    <th class="team-schedule-bottom__stat">PTS</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="team-schedule-bottom__stat">Western Michigan</td>
+                    <td class="team-schedule-bottom__stat">25-53<br><b>47.2%</b></td>
+                    <td class="team-schedule-bottom__stat">15-27<br><b>55.6%</b></td>
+                    <td class="team-schedule-bottom__stat">10-26<br><b>38.5%</b></td>
+                    <td class="team-schedule-bottom__stat"><b>56.6%</b></td>
+                    <td class="team-schedule-bottom__stat">14-22<br><b>63.6%</b></td>
+                    <td class="team-schedule-bottom__stat">9</td>
+                    <td class="team-schedule-bottom__stat">21</td>
+                    <td class="team-schedule-bottom__stat">17</td>
+                    <td class="team-schedule-bottom__stat">2</td>
+                    <td class="team-schedule-bottom__stat">2</td>
+                    <td class="team-schedule-bottom__stat">20</td>
+                    <td class="team-schedule-bottom__stat">23</td>
+                    <td class="team-schedule-bottom__stat">74</td>
+                </tr>
+                <tr>
+                    <td class="team-schedule-bottom__stat">UMass</td>
+                    <td class="team-schedule-bottom__stat">24-52<br><b>46.2%</b></td>
+                    <td class="team-schedule-bottom__stat">18-34<br><b>52.9%</b></td>
+                    <td class="team-schedule-bottom__stat">6-18<br><b>33.3%</b></td>
+                    <td class="team-schedule-bottom__stat"><b>51.9%</b></td>
+                    <td class="team-schedule-bottom__stat">23-34<br><b>67.6%</b></td>
+                    <td class="team-schedule-bottom__stat">8</td>
+                    <td class="team-schedule-bottom__stat">20</td>
+                    <td class="team-schedule-bottom__stat">12</td>
+                    <td class="team-schedule-bottom__stat">7</td>
+                    <td class="team-schedule-bottom__stat">2</td>
+                    <td class="team-schedule-bottom__stat">14</td>
+                    <td class="team-schedule-bottom__stat">21</td>
+                    <td class="team-schedule-bottom__stat">77</td>
+                </tr>
+            </tbody>
+        </table>
+            </div>
+        </div>
+    </div></li>
+<li class="id-10990 team-schedule ">
+            <div class="team-schedule__top-wrapper" onclick="toggle_boxes('box-10990', 'btn-10990', 'tri-10990');">
+                <div id="btn-10990" class="team-schedule__toggle">+</div>
+                <div id="tri-10990" class="team-schedule__triangle-bottomright"></div>
+            
+                <div class="team-schedule__grid-container">
+                    <div class="game-date">DEC<br><span style='font-weight:bold; font-size: 20px;'>12</span><br>SAT</div>
+                    <div class="game-date-sm">DEC<br><span style='font-weight:bold; font-size: 16px;'>12</span><br>SAT</div>
+                    <div class="game-site">AT</div>
+                    <div class="opponent-logo"><img src="/assets/images/logos/teams/110/2017.webp" class="team-logo-ui logo-responsive" alt="Kent State" loading="lazy"></div>
+                    <div class="opponent-poll-nond1"></div>
+                    <div class="opponent-name"><a class="opponent-name-link" href="/mens-college-basketball/d1/2027/team/schedule/Kent-State">Kent State</a></div>
+                    <div class="opponent-record">(7-3)</div>
+                    <div class="opponent-rank2">NET: 147</div>
+                    <div class="game-conference"><img src="/assets/images/logos/conferences/17/2008.webp" class="conf-logo-ui logo-25" alt="Conference Game" loading="lazy"></div>
+                    <div class="game-location">M.A.C. Center<br>Kent, OH</div>
+                    <div class="game-info"></div>
+                    <div class="game-status1 ">&nbsp;</div>
+                    <div class="game-status2 "><span class="team-schedule__result--loss">L</span>&nbsp;&nbsp;71 - 75</div>
+                    <div class="game-status3 ">&nbsp;</div>
+                    <div class="game-status3-small ">&nbsp;</div>
+                </div>
+            </div>
+        
+    <div id="box-10990" class="team-schedule__bottom-wrapper">
+        <div class="team-schedule-bottom__row1">
+            <div class="team-schedule-bottom__box-score--100-width">
+                
+        <table class="team-schedule-bottom__box-score">
+            <thead>
+                <tr>
+                    <th class="team-schedule-bottom__box-score"></th>
+                    <th class="team-schedule-bottom__box-score">1</th>
+                    <th class="team-schedule-bottom__box-score">2</th>
+                    <th class="team-schedule-bottom__box-score--big">Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="team-schedule-bottom__box-score">UMass</td>
+                    <td class="team-schedule-bottom__box-score">27</td>
+                    <td class="team-schedule-bottom__box-score">44</td>
+                    <td class="team-schedule-bottom__box-score--totals">71</td>
+                </tr>
+                <tr>
+                    <td class="team-schedule-bottom__box-score">Kent State</td>
+                    <td class="team-schedule-bottom__box-score">37</td>
+                    <td class="team-schedule-bottom__box-score">38</td>
+                    <td class="team-schedule-bottom__box-score--totals">75</td>
+                </tr>
+            </tbody>
+        </table>
+            </div>
+        </div>
+
+        <div class="team-schedule-bottom__row2">
+            <div class="team-schedule-bottom__addtional-info">
+                <b>Arena:</b> M.A.C. Center<br>
+                <b>Location:</b> Kent, OH
+            </div>
+            <div class="team-schedule-bottom__addtional-info">
+                <b>Opponent NET:</b> 147
+            </div>
+        </div>
+        <div class="team-schedule-bottom__row3">
+            <div class="team-schedule-bottom__stat-scroll">
+                
+        <table class="team-schedule-bottom__stat" id="-10990-table-2">
+            <thead>
+                <tr>
+                    <th class="team-schedule-bottom__stat"></th>
+                    <th class="team-schedule-bottom__stat">FG</th>
+                    <th class="team-schedule-bottom__stat">2P</th>
+                    <th class="team-schedule-bottom__stat">3P</th>
+                    <th class="team-schedule-bottom__stat">eFG%</th>
+                    <th class="team-schedule-bottom__stat">FT</th>
+                    <th class="team-schedule-bottom__stat">ORB</th>
+                    <th class="team-schedule-bottom__stat">DRB</th>
+                    <th class="team-schedule-bottom__stat">AST</th>
+                    <th class="team-schedule-bottom__stat">STL</th>
+                    <th class="team-schedule-bottom__stat">BLK</th>
+                    <th class="team-schedule-bottom__stat">TOV</th>
+                    <th class="team-schedule-bottom__stat">PF</th>
+                    <th class="team-schedule-bottom__stat">PTS</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="team-schedule-bottom__stat">UMass</td>
+                    <td class="team-schedule-bottom__stat">23-63<br><b>36.5%</b></td>
+                    <td class="team-schedule-bottom__stat">18-34<br><b>52.9%</b></td>
+                    <td class="team-schedule-bottom__stat">5-29<br><b>17.2%</b></td>
+                    <td class="team-schedule-bottom__stat"><b>40.5%</b></td>
+                    <td class="team-schedule-bottom__stat">20-29<br><b>69.0%</b></td>
+                    <td class="team-schedule-bottom__stat">17</td>
+                    <td class="team-schedule-bottom__stat">30</td>
+                    <td class="team-schedule-bottom__stat">13</td>
+                    <td class="team-schedule-bottom__stat">5</td>
+                    <td class="team-schedule-bottom__stat">5</td>
+                    <td class="team-schedule-bottom__stat">9</td>
+                    <td class="team-schedule-bottom__stat">24</td>
+                    <td class="team-schedule-bottom__stat">71</td>
+                </tr>
+                <tr>
+                    <td class="team-schedule-bottom__stat">Kent State</td>
+                    <td class="team-schedule-bottom__stat">21-65<br><b>32.3%</b></td>
+                    <td class="team-schedule-bottom__stat">18-47<br><b>38.3%</b></td>
+                    <td class="team-schedule-bottom__stat">3-18<br><b>16.7%</b></td>
+                    <td class="team-schedule-bottom__stat"><b>34.6%</b></td>
+                    <td class="team-schedule-bottom__stat">30-37<br><b>81.1%</b></td>
+                    <td class="team-schedule-bottom__stat">19</td>
+                    <td class="team-schedule-bottom__stat">28</td>
+                    <td class="team-schedule-bottom__stat">14</td>
+                    <td class="team-schedule-bottom__stat">6</td>
+                    <td class="team-schedule-bottom__stat">4</td>
+                    <td class="team-schedule-bottom__stat">7</td>
+                    <td class="team-schedule-bottom__stat">21</td>
+                    <td class="team-schedule-bottom__stat">75</td>
+                </tr>
+            </tbody>
+        </table>
+            </div>
+        </div>
+    </div></li>
+<li class="id-12255 team-schedule ">
+            <div class="team-schedule__top-wrapper" onclick="toggle_boxes('box-12255', 'btn-12255', 'tri-12255');">
+                <div id="btn-12255" class="team-schedule__toggle">+</div>
+                <div id="tri-12255" class="team-schedule__triangle-bottomright"></div>
+            
+                <div class="team-schedule__grid-container">
+                    <div class="game-date">DEC<br><span style='font-weight:bold; font-size: 20px;'>19</span><br>SAT</div>
+                    <div class="game-date-sm">DEC<br><span style='font-weight:bold; font-size: 16px;'>19</span><br>SAT</div>
+                    <div class="game-site"></div>
+                    <div class="opponent-logo"><img src="/assets/images/logos/teams/242/2017.webp" class="team-logo-ui logo-responsive" alt="Stonehill" loading="lazy"></div>
+                    <div class="opponent-poll-nond1"></div>
+                    <div class="opponent-name"><a class="opponent-name-link" href="/mens-college-basketball/d1/2027/team/schedule/Stonehill">Stonehill</a></div>
+                    <div class="opponent-record">(3-7)</div>
+                    <div class="opponent-rank2">NET: 295</div>
+                    <div class="game-conference"></div>
+                    <div class="game-location">Mullins Center<br>Amherst, MA</div>
+                    <div class="game-info"></div>
+                    <div class="game-status1 ">&nbsp;</div>
+                    <div class="game-status2 "><span class="team-schedule__result--win">W</span>&nbsp;&nbsp;69 - 57</div>
+                    <div class="game-status3 ">&nbsp;</div>
+                    <div class="game-status3-small ">&nbsp;</div>
+                </div>
+            </div>
+        
+    <div id="box-12255" class="team-schedule__bottom-wrapper">
+        <div class="team-schedule-bottom__row1">
+            <div class="team-schedule-bottom__box-score--100-width">
+                
+        <table class="team-schedule-bottom__box-score">
+            <thead>
+                <tr>
+                    <th class="team-schedule-bottom__box-score"></th>
+                    <th class="team-schedule-bottom__box-score">1</th>
+                    <th class="team-schedule-bottom__box-score">2</th>
+                    <th class="team-schedule-bottom__box-score--big">Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="team-schedule-bottom__box-score">Stonehill</td>
+                    <td class="team-schedule-bottom__box-score">26</td>
+                    <td class="team-schedule-bottom__box-score">31</td>
+                    <td class="team-schedule-bottom__box-score--totals">57</td>
+                </tr>
+                <tr>
+                    <td class="team-schedule-bottom__box-score">UMass</td>
+                    <td class="team-schedule-bottom__box-score">36</td>
+                    <td class="team-schedule-bottom__box-score">33</td>
+                    <td class="team-schedule-bottom__box-score--totals">69</td>
+                </tr>
+            </tbody>
+        </table>
+            </div>
+        </div>
+
+        <div class="team-schedule-bottom__row2">
+            <div class="team-schedule-bottom__addtional-info">
+                <b>Arena:</b> Mullins Center<br>
+                <b>Location:</b> Amherst, MA
+            </div>
+            <div class="team-schedule-bottom__addtional-info">
+                <b>Opponent NET:</b> 295
+            </div>
+        </div>
+        <div class="team-schedule-bottom__row3">
+            <div class="team-schedule-bottom__stat-scroll">
+                
+        <table class="team-schedule-bottom__stat" id="-12255-table-2">
+            <thead>
+                <tr>
+                    <th class="team-schedule-bottom__stat"></th>
+                    <th class="team-schedule-bottom__stat">FG</th>
+                    <th class="team-schedule-bottom__stat">2P</th>
+                    <th class="team-schedule-bottom__stat">3P</th>
+                    <th class="team-schedule-bottom__stat">eFG%</th>
+                    <th class="team-schedule-bottom__stat">FT</th>
+                    <th class="team-schedule-bottom__stat">ORB</th>
+                    <th class="team-schedule-bottom__stat">DRB</th>
+                    <th class="team-schedule-bottom__stat">AST</th>
+                    <th class="team-schedule-bottom__stat">STL</th>
+                    <th class="team-schedule-bottom__stat">BLK</th>
+                    <th class="team-schedule-bottom__stat">TOV</th>
+                    <th class="team-schedule-bottom__stat">PF</th>
+                    <th class="team-schedule-bottom__stat">PTS</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="team-schedule-bottom__stat">Stonehill</td>
+                    <td class="team-schedule-bottom__stat">22-56<br><b>39.3%</b></td>
+                    <td class="team-schedule-bottom__stat">18-31<br><b>58.1%</b></td>
+                    <td class="team-schedule-bottom__stat">4-25<br><b>16.0%</b></td>
+                    <td class="team-schedule-bottom__stat"><b>42.9%</b></td>
+                    <td class="team-schedule-bottom__stat">9-13<br><b>69.2%</b></td>
+                    <td class="team-schedule-bottom__stat">2</td>
+                    <td class="team-schedule-bottom__stat">29</td>
+                    <td class="team-schedule-bottom__stat">5</td>
+                    <td class="team-schedule-bottom__stat">6</td>
+                    <td class="team-schedule-bottom__stat">0</td>
+                    <td class="team-schedule-bottom__stat">11</td>
+                    <td class="team-schedule-bottom__stat">16</td>
+                    <td class="team-schedule-bottom__stat">57</td>
+                </tr>
+                <tr>
+                    <td class="team-schedule-bottom__stat">UMass</td>
+                    <td class="team-schedule-bottom__stat">24-68<br><b>35.3%</b></td>
+                    <td class="team-schedule-bottom__stat">15-43<br><b>34.9%</b></td>
+                    <td class="team-schedule-bottom__stat">9-25<br><b>36.0%</b></td>
+                    <td class="team-schedule-bottom__stat"><b>41.9%</b></td>
+                    <td class="team-schedule-bottom__stat">12-17<br><b>70.6%</b></td>
+                    <td class="team-schedule-bottom__stat">16</td>
+                    <td class="team-schedule-bottom__stat">33</td>
+                    <td class="team-schedule-bottom__stat">12</td>
+                    <td class="team-schedule-bottom__stat">5</td>
+                    <td class="team-schedule-bottom__stat">4</td>
+                    <td class="team-schedule-bottom__stat">12</td>
+                    <td class="team-schedule-bottom__stat">12</td>
+                    <td class="team-schedule-bottom__stat">69</td>
+                </tr>
+            </tbody>
+        </table>
+            </div>
+        </div>
+    </div></li>
+<li class="id-12865 team-schedule "><div class="team-schedule__top-wrapper">
+                <div class="team-schedule__grid-container">
+                    <div class="game-date">DEC<br><span style='font-weight:bold; font-size: 20px;'>21</span><br>MON</div>
+                    <div class="game-date-sm">DEC<br><span style='font-weight:bold; font-size: 16px;'>21</span><br>MON</div>
+                    <div class="game-site"></div>
+                    <div class="opponent-logo"><img src="/assets/images/logos/teams/0/0000.webp" class="team-logo-ui logo-responsive" alt="Non Div I - UMass Boston" loading="lazy"></div>
+                    <div class="opponent-poll-nond1">Non Div I</div>
+                    <div class="opponent-name">UMass Boston</div>
+                    <div class="opponent-record"></div>
+                    <div class="opponent-rank2">NET: N/A</div>
+                    <div class="game-conference"></div>
+                    <div class="game-location">Mullins Center<br>Amherst, MA</div>
+                    <div class="game-info"></div>
+                    <div class="game-status1 ">&nbsp;</div>
+                    <div class="game-status2 "><span>2nd Half - 17:03</span></div>
+                    <div class="game-status3 ">&nbsp;</div>
+                    <div class="game-status3-small ">&nbsp;</div>
+                </div>
+            </div>
+        </li>
+<li class="id-13975 team-schedule "><div class="team-schedule__top-wrapper">
+                <div class="team-schedule__grid-container">
+                    <div class="game-date">DEC<br><span style='font-weight:bold; font-size: 20px;'>29</span><br>TUE</div>
+                    <div class="game-date-sm">DEC<br><span style='font-weight:bold; font-size: 16px;'>29</span><br>TUE</div>
+                    <div class="game-site"></div>
+                    <div class="opponent-logo"><img src="/assets/images/logos/teams/3/2022.webp" class="team-logo-ui logo-responsive" alt="Akron" loading="lazy"></div>
+                    <div class="opponent-poll-nond1"></div>
+                    <div class="opponent-name"><a class="opponent-name-link" href="/mens-college-basketball/d1/2027/team/schedule/Akron">Akron</a></div>
+                    <div class="opponent-record">(6-3)</div>
+                    <div class="opponent-rank2">NET: 113</div>
+                    <div class="game-conference"><img src="/assets/images/logos/conferences/17/2008.webp" class="conf-logo-ui logo-25" alt="Conference Game" loading="lazy"></div>
+                    <div class="game-location">Mullins Center<br>Amherst, MA</div>
+                    <div class="game-info"></div>
+                    <div class="game-status1 ">&nbsp;</div>
+                    <div class="game-status2 "><span>7:00 PM</span></div>
+                    <div class="game-status3 ">&nbsp;</div>
+                    <div class="game-status3-small ">&nbsp;</div>
+                </div>
+            </div>
+        </li>
+<li class="id-15055 team-schedule "><div class="team-schedule__top-wrapper">
+                <div class="team-schedule__grid-container">
+                    <div class="game-date">JAN<br><span style='font-weight:bold; font-size: 20px;'>2</span><br>SAT</div>
+                    <div class="game-date-sm">JAN<br><span style='font-weight:bold; font-size: 16px;'>2</span><br>SAT</div>
+                    <div class="game-site"></div>
+                    <div class="opponent-logo"><img src="/assets/images/logos/teams/18/2015.webp" class="team-logo-ui logo-responsive" alt="Ball State" loading="lazy"></div>
+                    <div class="opponent-poll-nond1"></div>
+                    <div class="opponent-name"><a class="opponent-name-link" href="/mens-college-basketball/d1/2027/team/schedule/Ball-State">Ball State</a></div>
+                    <div class="opponent-record">(2-8)</div>
+                    <div class="opponent-rank2">NET: 304</div>
+                    <div class="game-conference"><img src="/assets/images/logos/conferences/17/2008.webp" class="conf-logo-ui logo-25" alt="Conference Game" loading="lazy"></div>
+                    <div class="game-location">Mullins Center<br>Amherst, MA</div>
+                    <div class="game-info"></div>
+                    <div class="game-status1 ">&nbsp;</div>
+                    <div class="game-status2 "><span>2:00 PM</span></div>
+                    <div class="game-status3 ">&nbsp;</div>
+                    <div class="game-status3-small ">&nbsp;</div>
+                </div>
+            </div>
+        </li>
+<li class="id-15640 team-schedule "><div class="team-schedule__top-wrapper">
+                <div class="team-schedule__grid-container">
+                    <div class="game-date">JAN<br><span style='font-weight:bold; font-size: 20px;'>5</span><br>TUE</div>
+                    <div class="game-date-sm">JAN<br><span style='font-weight:bold; font-size: 16px;'>5</span><br>TUE</div>
+                    <div class="game-site">AT</div>
+                    <div class="opponent-logo"><img src="/assets/images/logos/teams/327/2016.webp" class="team-logo-ui logo-responsive" alt="Buffalo" loading="lazy"></div>
+                    <div class="opponent-poll-nond1"></div>
+                    <div class="opponent-name"><a class="opponent-name-link" href="/mens-college-basketball/d1/2027/team/schedule/Buffalo">Buffalo</a></div>
+                    <div class="opponent-record">(3-7)</div>
+                    <div class="opponent-rank2">NET: 198</div>
+                    <div class="game-conference"><img src="/assets/images/logos/conferences/17/2008.webp" class="conf-logo-ui logo-25" alt="Conference Game" loading="lazy"></div>
+                    <div class="game-location">Broadview Arena<br>Buffalo, NY</div>
+                    <div class="game-info"></div>
+                    <div class="game-status1 ">&nbsp;</div>
+                    <div class="game-status2 "><span>6:30 PM</span></div>
+                    <div class="game-status3 ">&nbsp;</div>
+                    <div class="game-status3-small ">&nbsp;</div>
+                </div>
+            </div>
+        </li>
+<li class="id-16770 team-schedule "><div class="team-schedule__top-wrapper">
+                <div class="team-schedule__grid-container">
+                    <div class="game-date">JAN<br><span style='font-weight:bold; font-size: 20px;'>9</span><br>SAT</div>
+                    <div class="game-date-sm">JAN<br><span style='font-weight:bold; font-size: 16px;'>9</span><br>SAT</div>
+                    <div class="game-site">AT</div>
+                    <div class="opponent-logo"><img src="/assets/images/logos/teams/180/2011.webp" class="team-logo-ui logo-responsive" alt="Ohio" loading="lazy"></div>
+                    <div class="opponent-poll-nond1"></div>
+                    <div class="opponent-name"><a class="opponent-name-link" href="/mens-college-basketball/d1/2027/team/schedule/Ohio">Ohio</a></div>
+                    <div class="opponent-record">(7-3)</div>
+                    <div class="opponent-rank2">NET: 165</div>
+                    <div class="game-conference"><img src="/assets/images/logos/conferences/17/2008.webp" class="conf-logo-ui logo-25" alt="Conference Game" loading="lazy"></div>
+                    <div class="game-location">Convocation Center<br>Athens, OH</div>
+                    <div class="game-info"></div>
+                    <div class="game-status1 ">&nbsp;</div>
+                    <div class="game-status2 "><span>2:00 PM</span></div>
+                    <div class="game-status3 ">&nbsp;</div>
+                    <div class="game-status3-small ">&nbsp;</div>
+                </div>
+            </div>
+        </li>
+<li class="id-17420 team-schedule "><div class="team-schedule__top-wrapper">
+                <div class="team-schedule__grid-container">
+                    <div class="game-date">JAN<br><span style='font-weight:bold; font-size: 20px;'>12</span><br>TUE</div>
+                    <div class="game-date-sm">JAN<br><span style='font-weight:bold; font-size: 16px;'>12</span><br>TUE</div>
+                    <div class="game-site"></div>
+                    <div class="opponent-logo"><img src="/assets/images/logos/teams/256/2019.webp" class="team-logo-ui logo-responsive" alt="Toledo" loading="lazy"></div>
+                    <div class="opponent-poll-nond1"></div>
+                    <div class="opponent-name"><a class="opponent-name-link" href="/mens-college-basketball/d1/2027/team/schedule/Toledo">Toledo</a></div>
+                    <div class="opponent-record">(6-6)</div>
+                    <div class="opponent-rank2">NET: 202</div>
+                    <div class="game-conference"><img src="/assets/images/logos/conferences/17/2008.webp" class="conf-logo-ui logo-25" alt="Conference Game" loading="lazy"></div>
+                    <div class="game-location">Mullins Center<br>Amherst, MA</div>
+                    <div class="game-info"></div>
+                    <div class="game-status1 ">&nbsp;</div>
+                    <div class="game-status2 "><span>7:00 PM</span></div>
+                    <div class="game-status3 ">&nbsp;</div>
+                    <div class="game-status3-small ">&nbsp;</div>
+                </div>
+            </div>
+        </li>
+<li class="id-18520 team-schedule "><div class="team-schedule__top-wrapper">
+                <div class="team-schedule__grid-container">
+                    <div class="game-date">JAN<br><span style='font-weight:bold; font-size: 20px;'>16</span><br>SAT</div>
+                    <div class="game-date-sm">JAN<br><span style='font-weight:bold; font-size: 16px;'>16</span><br>SAT</div>
+                    <div class="game-site"></div>
+                    <div class="opponent-logo"><img src="/assets/images/logos/teams/42/1996.webp" class="team-logo-ui logo-responsive" alt="Central Michigan" loading="lazy"></div>
+                    <div class="opponent-poll-nond1"></div>
+                    <div class="opponent-name"><a class="opponent-name-link" href="/mens-college-basketball/d1/2027/team/schedule/Central-Michigan">Central Michigan</a></div>
+                    <div class="opponent-record">(3-7)</div>
+                    <div class="opponent-rank2">NET: 249</div>
+                    <div class="game-conference"><img src="/assets/images/logos/conferences/17/2008.webp" class="conf-logo-ui logo-25" alt="Conference Game" loading="lazy"></div>
+                    <div class="game-location">Mullins Center<br>Amherst, MA</div>
+                    <div class="game-info"></div>
+                    <div class="game-status1 ">&nbsp;</div>
+                    <div class="game-status2 "><span>3:30 PM</span></div>
+                    <div class="game-status3 ">&nbsp;</div>
+                    <div class="game-status3-small ">&nbsp;</div>
+                </div>
+            </div>
+        </li>
+<li class="id-19195 team-schedule "><div class="team-schedule__top-wrapper">
+                <div class="team-schedule__grid-container">
+                    <div class="game-date">JAN<br><span style='font-weight:bold; font-size: 20px;'>19</span><br>TUE</div>
+                    <div class="game-date-sm">JAN<br><span style='font-weight:bold; font-size: 16px;'>19</span><br>TUE</div>
+                    <div class="game-site">AT</div>
+                    <div class="opponent-logo"><img src="/assets/images/logos/teams/25/2011.webp" class="team-logo-ui logo-responsive" alt="Bowling Green" loading="lazy"></div>
+                    <div class="opponent-poll-nond1"></div>
+                    <div class="opponent-name"><a class="opponent-name-link" href="/mens-college-basketball/d1/2027/team/schedule/Bowling-Green">Bowling Green</a></div>
+                    <div class="opponent-record">(5-6)</div>
+                    <div class="opponent-rank2">NET: 168</div>
+                    <div class="game-conference"><img src="/assets/images/logos/conferences/17/2008.webp" class="conf-logo-ui logo-25" alt="Conference Game" loading="lazy"></div>
+                    <div class="game-location">Stroh Center<br>Bowling Green, OH</div>
+                    <div class="game-info"></div>
+                    <div class="game-status1 ">&nbsp;</div>
+                    <div class="game-status2 "><span>7:00 PM</span></div>
+                    <div class="game-status3 ">&nbsp;</div>
+                    <div class="game-status3-small ">&nbsp;</div>
+                </div>
+            </div>
+        </li>
+<li class="id-20165 team-schedule "><div class="team-schedule__top-wrapper">
+                <div class="team-schedule__grid-container">
+                    <div class="game-date">JAN<br><span style='font-weight:bold; font-size: 20px;'>23</span><br>SAT</div>
+                    <div class="game-date-sm">JAN<br><span style='font-weight:bold; font-size: 16px;'>23</span><br>SAT</div>
+                    <div class="game-site"></div>
+                    <div class="opponent-logo"><img src="/assets/images/logos/teams/180/2011.webp" class="team-logo-ui logo-responsive" alt="Ohio" loading="lazy"></div>
+                    <div class="opponent-poll-nond1"></div>
+                    <div class="opponent-name"><a class="opponent-name-link" href="/mens-college-basketball/d1/2027/team/schedule/Ohio">Ohio</a></div>
+                    <div class="opponent-record">(7-3)</div>
+                    <div class="opponent-rank2">NET: 165</div>
+                    <div class="game-conference"><img src="/assets/images/logos/conferences/17/2008.webp" class="conf-logo-ui logo-25" alt="Conference Game" loading="lazy"></div>
+                    <div class="game-location">Mullins Center<br>Amherst, MA</div>
+                    <div class="game-info"></div>
+                    <div class="game-status1 ">&nbsp;</div>
+                    <div class="game-status2 "><span>12:00 PM</span></div>
+                    <div class="game-status3 ">&nbsp;</div>
+                    <div class="game-status3-small ">&nbsp;</div>
+                </div>
+            </div>
+        </li>
+<li class="id-20795 team-schedule "><div class="team-schedule__top-wrapper">
+                <div class="team-schedule__grid-container">
+                    <div class="game-date">JAN<br><span style='font-weight:bold; font-size: 20px;'>26</span><br>TUE</div>
+                    <div class="game-date-sm">JAN<br><span style='font-weight:bold; font-size: 16px;'>26</span><br>TUE</div>
+                    <div class="game-site"></div>
+                    <div class="opponent-logo"><img src="/assets/images/logos/teams/141/2012.webp" class="team-logo-ui logo-responsive" alt="Miami (OH)" loading="lazy"></div>
+                    <div class="opponent-poll-nond1"></div>
+                    <div class="opponent-name"><a class="opponent-name-link" href="/mens-college-basketball/d1/2027/team/schedule/Miami-OH">Miami (OH)</a></div>
+                    <div class="opponent-record">(8-2)</div>
+                    <div class="opponent-rank2">NET: 95</div>
+                    <div class="game-conference"><img src="/assets/images/logos/conferences/17/2008.webp" class="conf-logo-ui logo-25" alt="Conference Game" loading="lazy"></div>
+                    <div class="game-location">Mullins Center<br>Amherst, MA</div>
+                    <div class="game-info"></div>
+                    <div class="game-status1 ">&nbsp;</div>
+                    <div class="game-status2 "><span>6:00 PM</span></div>
+                    <div class="game-status3 ">&nbsp;</div>
+                    <div class="game-status3-small ">&nbsp;</div>
+                </div>
+            </div>
+        </li>
+<li class="id-21965 team-schedule "><div class="team-schedule__top-wrapper">
+                <div class="team-schedule__grid-container">
+                    <div class="game-date">JAN<br><span style='font-weight:bold; font-size: 20px;'>30</span><br>SAT</div>
+                    <div class="game-date-sm">JAN<br><span style='font-weight:bold; font-size: 16px;'>30</span><br>SAT</div>
+                    <div class="game-site">AT</div>
+                    <div class="opponent-logo"><img src="/assets/images/logos/teams/3/2022.webp" class="team-logo-ui logo-responsive" alt="Akron" loading="lazy"></div>
+                    <div class="opponent-poll-nond1"></div>
+                    <div class="opponent-name"><a class="opponent-name-link" href="/mens-college-basketball/d1/2027/team/schedule/Akron">Akron</a></div>
+                    <div class="opponent-record">(6-3)</div>
+                    <div class="opponent-rank2">NET: 113</div>
+                    <div class="game-conference"><img src="/assets/images/logos/conferences/17/2008.webp" class="conf-logo-ui logo-25" alt="Conference Game" loading="lazy"></div>
+                    <div class="game-location">James A. Rhodes Arena<br>Akron, OH</div>
+                    <div class="game-info"></div>
+                    <div class="game-status1 ">&nbsp;</div>
+                    <div class="game-status2 "><span>2:00 PM</span></div>
+                    <div class="game-status3 ">&nbsp;</div>
+                    <div class="game-status3-small ">&nbsp;</div>
+                </div>
+            </div>
+        </li>
+<li class="id-22525 team-schedule "><div class="team-schedule__top-wrapper">
+                <div class="team-schedule__grid-container">
+                    <div class="game-date">FEB<br><span style='font-weight:bold; font-size: 20px;'>2</span><br>TUE</div>
+                    <div class="game-date-sm">FEB<br><span style='font-weight:bold; font-size: 16px;'>2</span><br>TUE</div>
+                    <div class="game-site">AT</div>
+                    <div class="opponent-logo"><img src="/assets/images/logos/teams/42/1996.webp" class="team-logo-ui logo-responsive" alt="Central Michigan" loading="lazy"></div>
+                    <div class="opponent-poll-nond1"></div>
+                    <div class="opponent-name"><a class="opponent-name-link" href="/mens-college-basketball/d1/2027/team/schedule/Central-Michigan">Central Michigan</a></div>
+                    <div class="opponent-record">(3-7)</div>
+                    <div class="opponent-rank2">NET: 249</div>
+                    <div class="game-conference"><img src="/assets/images/logos/conferences/17/2008.webp" class="conf-logo-ui logo-25" alt="Conference Game" loading="lazy"></div>
+                    <div class="game-location">McGuirk Arena<br>Mount Pleasant, MI</div>
+                    <div class="game-info"></div>
+                    <div class="game-status1 ">&nbsp;</div>
+                    <div class="game-status2 "><span>7:00 PM</span></div>
+                    <div class="game-status3 ">&nbsp;</div>
+                    <div class="game-status3-small ">&nbsp;</div>
+                </div>
+            </div>
+        </li>
+<li class="id-24140 team-schedule "><div class="team-schedule__top-wrapper">
+                <div class="team-schedule__grid-container">
+                    <div class="game-date">FEB<br><span style='font-weight:bold; font-size: 20px;'>9</span><br>TUE</div>
+                    <div class="game-date-sm">FEB<br><span style='font-weight:bold; font-size: 16px;'>9</span><br>TUE</div>
+                    <div class="game-site"></div>
+                    <div class="opponent-logo"><img src="/assets/images/logos/teams/110/2017.webp" class="team-logo-ui logo-responsive" alt="Kent State" loading="lazy"></div>
+                    <div class="opponent-poll-nond1"></div>
+                    <div class="opponent-name"><a class="opponent-name-link" href="/mens-college-basketball/d1/2027/team/schedule/Kent-State">Kent State</a></div>
+                    <div class="opponent-record">(7-3)</div>
+                    <div class="opponent-rank2">NET: 147</div>
+                    <div class="game-conference"><img src="/assets/images/logos/conferences/17/2008.webp" class="conf-logo-ui logo-25" alt="Conference Game" loading="lazy"></div>
+                    <div class="game-location">Mullins Center<br>Amherst, MA</div>
+                    <div class="game-info"></div>
+                    <div class="game-status1 ">&nbsp;</div>
+                    <div class="game-status2 "><span>7:00 PM</span></div>
+                    <div class="game-status3 ">&nbsp;</div>
+                    <div class="game-status3-small ">&nbsp;</div>
+                </div>
+            </div>
+        </li>
+<li class="id-25065 team-schedule "><div class="team-schedule__top-wrapper">
+                <div class="team-schedule__grid-container">
+                    <div class="game-date">FEB<br><span style='font-weight:bold; font-size: 20px;'>13</span><br>SAT</div>
+                    <div class="game-date-sm">FEB<br><span style='font-weight:bold; font-size: 16px;'>13</span><br>SAT</div>
+                    <div class="game-site"></div>
+                    <div class="opponent-logo"><img src="/assets/images/logos/teams/65/2013.webp" class="team-logo-ui logo-responsive" alt="Eastern Michigan" loading="lazy"></div>
+                    <div class="opponent-poll-nond1"></div>
+                    <div class="opponent-name"><a class="opponent-name-link" href="/mens-college-basketball/d1/2027/team/schedule/Eastern-Michigan">Eastern Michigan</a></div>
+                    <div class="opponent-record">(6-5)</div>
+                    <div class="opponent-rank2">NET: 163</div>
+                    <div class="game-conference"><img src="/assets/images/logos/conferences/17/2008.webp" class="conf-logo-ui logo-25" alt="Conference Game" loading="lazy"></div>
+                    <div class="game-location">Mullins Center<br>Amherst, MA</div>
+                    <div class="game-info"></div>
+                    <div class="game-status1 ">&nbsp;</div>
+                    <div class="game-status2 "><span>12:30 PM</span></div>
+                    <div class="game-status3 ">&nbsp;</div>
+                    <div class="game-status3-small ">&nbsp;</div>
+                </div>
+            </div>
+        </li>
+<li class="id-25835 team-schedule "><div class="team-schedule__top-wrapper">
+                <div class="team-schedule__grid-container">
+                    <div class="game-date">FEB<br><span style='font-weight:bold; font-size: 20px;'>16</span><br>TUE</div>
+                    <div class="game-date-sm">FEB<br><span style='font-weight:bold; font-size: 16px;'>16</span><br>TUE</div>
+                    <div class="game-site">AT</div>
+                    <div class="opponent-logo"><img src="/assets/images/logos/teams/18/2015.webp" class="team-logo-ui logo-responsive" alt="Ball State" loading="lazy"></div>
+                    <div class="opponent-poll-nond1"></div>
+                    <div class="opponent-name"><a class="opponent-name-link" href="/mens-college-basketball/d1/2027/team/schedule/Ball-State">Ball State</a></div>
+                    <div class="opponent-record">(2-8)</div>
+                    <div class="opponent-rank2">NET: 304</div>
+                    <div class="game-conference"><img src="/assets/images/logos/conferences/17/2008.webp" class="conf-logo-ui logo-25" alt="Conference Game" loading="lazy"></div>
+                    <div class="game-location">Worthen Arena<br>Muncie, IN</div>
+                    <div class="game-info"></div>
+                    <div class="game-status1 ">&nbsp;</div>
+                    <div class="game-status2 "><span>7:00 PM</span></div>
+                    <div class="game-status3 ">&nbsp;</div>
+                    <div class="game-status3-small ">&nbsp;</div>
+                </div>
+            </div>
+        </li>
+<li class="id-26925 team-schedule "><div class="team-schedule__top-wrapper">
+                <div class="team-schedule__grid-container">
+                    <div class="game-date">FEB<br><span style='font-weight:bold; font-size: 20px;'>20</span><br>SAT</div>
+                    <div class="game-date-sm">FEB<br><span style='font-weight:bold; font-size: 16px;'>20</span><br>SAT</div>
+                    <div class="game-site">AT</div>
+                    <div class="opponent-logo"><img src="/assets/images/logos/teams/300/2021.webp" class="team-logo-ui logo-responsive" alt="Western Michigan" loading="lazy"></div>
+                    <div class="opponent-poll-nond1"></div>
+                    <div class="opponent-name"><a class="opponent-name-link" href="/mens-college-basketball/d1/2027/team/schedule/Western-Michigan">Western Michigan</a></div>
+                    <div class="opponent-record">(6-3)</div>
+                    <div class="opponent-rank2">NET: 142</div>
+                    <div class="game-conference"><img src="/assets/images/logos/conferences/17/2008.webp" class="conf-logo-ui logo-25" alt="Conference Game" loading="lazy"></div>
+                    <div class="game-location">University Arena<br>Kalamazoo, MI</div>
+                    <div class="game-info"></div>
+                    <div class="game-status1 ">&nbsp;</div>
+                    <div class="game-status2 "><span>2:30 PM</span></div>
+                    <div class="game-status3 ">&nbsp;</div>
+                    <div class="game-status3-small ">&nbsp;</div>
+                </div>
+            </div>
+        </li>
+<li class="id-27515 team-schedule "><div class="team-schedule__top-wrapper">
+                <div class="team-schedule__grid-container">
+                    <div class="game-date">FEB<br><span style='font-weight:bold; font-size: 20px;'>23</span><br>TUE</div>
+                    <div class="game-date-sm">FEB<br><span style='font-weight:bold; font-size: 16px;'>23</span><br>TUE</div>
+                    <div class="game-site"></div>
+                    <div class="opponent-logo"><img src="/assets/images/logos/teams/327/2016.webp" class="team-logo-ui logo-responsive" alt="Buffalo" loading="lazy"></div>
+                    <div class="opponent-poll-nond1"></div>
+                    <div class="opponent-name"><a class="opponent-name-link" href="/mens-college-basketball/d1/2027/team/schedule/Buffalo">Buffalo</a></div>
+                    <div class="opponent-record">(3-7)</div>
+                    <div class="opponent-rank2">NET: 198</div>
+                    <div class="game-conference"><img src="/assets/images/logos/conferences/17/2008.webp" class="conf-logo-ui logo-25" alt="Conference Game" loading="lazy"></div>
+                    <div class="game-location">Mullins Center<br>Amherst, MA</div>
+                    <div class="game-info"></div>
+                    <div class="game-status1 ">&nbsp;</div>
+                    <div class="game-status2 "><span>7:00 PM</span></div>
+                    <div class="game-status3 ">&nbsp;</div>
+                    <div class="game-status3-small ">&nbsp;</div>
+                </div>
+            </div>
+        </li>
+<li class="id-28830 team-schedule "><div class="team-schedule__top-wrapper">
+                <div class="team-schedule__grid-container">
+                    <div class="game-date">FEB<br><span style='font-weight:bold; font-size: 20px;'>27</span><br>SAT</div>
+                    <div class="game-date-sm">FEB<br><span style='font-weight:bold; font-size: 16px;'>27</span><br>SAT</div>
+                    <div class="game-site"></div>
+                    <div class="opponent-logo"><img src="/assets/images/logos/teams/25/2011.webp" class="team-logo-ui logo-responsive" alt="Bowling Green" loading="lazy"></div>
+                    <div class="opponent-poll-nond1"></div>
+                    <div class="opponent-name"><a class="opponent-name-link" href="/mens-college-basketball/d1/2027/team/schedule/Bowling-Green">Bowling Green</a></div>
+                    <div class="opponent-record">(5-6)</div>
+                    <div class="opponent-rank2">NET: 168</div>
+                    <div class="game-conference"><img src="/assets/images/logos/conferences/17/2008.webp" class="conf-logo-ui logo-25" alt="Conference Game" loading="lazy"></div>
+                    <div class="game-location">Mullins Center<br>Amherst, MA</div>
+                    <div class="game-info"></div>
+                    <div class="game-status1 ">&nbsp;</div>
+                    <div class="game-status2 "><span>6:00 PM</span></div>
+                    <div class="game-status3 ">&nbsp;</div>
+                    <div class="game-status3-small ">&nbsp;</div>
+                </div>
+            </div>
+        </li>
+<li class="id-29290 team-schedule "><div class="team-schedule__top-wrapper">
+                <div class="team-schedule__grid-container">
+                    <div class="game-date">MAR<br><span style='font-weight:bold; font-size: 20px;'>2</span><br>TUE</div>
+                    <div class="game-date-sm">MAR<br><span style='font-weight:bold; font-size: 16px;'>2</span><br>TUE</div>
+                    <div class="game-site">AT</div>
+                    <div class="opponent-logo"><img src="/assets/images/logos/teams/256/2019.webp" class="team-logo-ui logo-responsive" alt="Toledo" loading="lazy"></div>
+                    <div class="opponent-poll-nond1"></div>
+                    <div class="opponent-name"><a class="opponent-name-link" href="/mens-college-basketball/d1/2027/team/schedule/Toledo">Toledo</a></div>
+                    <div class="opponent-record">(6-6)</div>
+                    <div class="opponent-rank2">NET: 202</div>
+                    <div class="game-conference"><img src="/assets/images/logos/conferences/17/2008.webp" class="conf-logo-ui logo-25" alt="Conference Game" loading="lazy"></div>
+                    <div class="game-location">Savage Arena<br>Toledo, OH</div>
+                    <div class="game-info"></div>
+                    <div class="game-status1 ">&nbsp;</div>
+                    <div class="game-status2 "><span>7:00 PM</span></div>
+                    <div class="game-status3 ">&nbsp;</div>
+                    <div class="game-status3-small ">&nbsp;</div>
+                </div>
+            </div>
+        </li>
+<li class="id-29655 team-schedule "><div class="team-schedule__top-wrapper">
+                <div class="team-schedule__grid-container">
+                    <div class="game-date">MAR<br><span style='font-weight:bold; font-size: 20px;'>5</span><br>FRI</div>
+                    <div class="game-date-sm">MAR<br><span style='font-weight:bold; font-size: 16px;'>5</span><br>FRI</div>
+                    <div class="game-site">AT</div>
+                    <div class="opponent-logo"><img src="/assets/images/logos/teams/141/2012.webp" class="team-logo-ui logo-responsive" alt="Miami (OH)" loading="lazy"></div>
+                    <div class="opponent-poll-nond1"></div>
+                    <div class="opponent-name"><a class="opponent-name-link" href="/mens-college-basketball/d1/2027/team/schedule/Miami-OH">Miami (OH)</a></div>
+                    <div class="opponent-record">(8-2)</div>
+                    <div class="opponent-rank2">NET: 95</div>
+                    <div class="game-conference"><img src="/assets/images/logos/conferences/17/2008.webp" class="conf-logo-ui logo-25" alt="Conference Game" loading="lazy"></div>
+                    <div class="game-location">Millett Hall<br>Oxford, OH</div>
+                    <div class="game-info"></div>
+                    <div class="game-status1 ">&nbsp;</div>
+                    <div class="game-status2 "><span>TBA</span></div>
+                    <div class="game-status3 ">&nbsp;</div>
+                    <div class="game-status3-small ">&nbsp;</div>
+                </div>
+            </div>
+        </li>
+
+            </ul>
+        </div>
+    
+            <script>
+                if (typeof live_rpi    !== 'undefined') live_rpi.Start();
+                if (typeof live_scores !== 'undefined') live_scores.Start();
+                if (typeof live_info   !== 'undefined') live_info.Start();
+            </script>
+        
+        </div>
+    </div>
+    
+    <div class="footer__ad-container">
+        <!-- Tag ID: warrennolan_leaderboard_btf -->
+        <div align="center" data-freestar-ad="__970x250 __970x250" id="warrennolan_leaderboard_btf">
+            <script data-cfasync="false" type="text/javascript">
+            freestar.config.enabled_slots.push({ placementName: "warrennolan_leaderboard_btf", slotId: "warrennolan_leaderboard_btf" });
+            </script>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="footer__wrap">
+            <div class="footer__notes">
+                <a href='mailto:warren@warrennolan.com'><u>Corrections</u></a>&nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp;
+                <a href='mailto:warren@warrennolan.com'><u>Questions and Comments</u></a>&nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp;
+                <a href='/privacy/privacy'><u>Privacy Policy</u></a><br>
+                <br>
+                Copyright &copy; 2001-2026<br>
+                Nolan Analytics, LLC
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Quantcast Tag (Placeholder until Freestar CMP update) -->
+    <script type="text/javascript">
+    window._qevents = window._qevents || [];
+    (function() {
+        var elem = document.createElement('script');
+        elem.src = (document.location.protocol == "https:" ? "https://secure" : "http://edge") + ".quantserve.com/quant.js";
+        elem.async = true;
+        elem.type = "text/javascript";
+        var scpt = document.getElementsByTagName('script')[0];
+        scpt.parentNode.insertBefore(elem, scpt);
+    })();
+    window._qevents.push({ qacct:"p-rMgAEWacB-7_Z", uid:"warren@warrennolan.com" });
+    </script>
+    <noscript>
+    <div style="display:none;">
+        <img src="//pixel.quantserve.com/pixel/p-rMgAEWacB-7_Z.gif" border="0" height="1" width="1" alt="Quantcast"/>
+    </div>
+    </noscript>
+    
+    <script src="/assets/js/core/toggle-menu-2.js?v=114"></script>
+
+</body>
+</html>
+    

@@ -460,6 +460,10 @@ def scrape_bet365_conference():
             conference = line[:line.find(" Regular Season 2026")]
             results[conference] = dict()
             continue
+        if " To Make " in line:
+            print("eeby")
+            conference = ""
+            continue
         if 'rgl-816be9' in line:
             found_team = True
             continue
@@ -470,7 +474,7 @@ def scrape_bet365_conference():
         if 'rgl-f8e95e' in line:
             found_odds = True
             continue
-        if found_odds:
+        if found_odds and conference != "":
             odds = int(line[:line.find("</span>")])
             results[conference][team] = odds
             found_odds = False

@@ -46,8 +46,8 @@ class Team:
         self.noncon_SOS = ncsos
         self.games = gms
 
-    def scrape_data(self, team, url, year, mens):
-        team_page = requests.get(url)
+    def scrape_data(self, team, url, year, mens, session):
+        team_page = session.get(url)
         if team_page.status_code != 200:
             print("team problem!", url)
             sys.exit()

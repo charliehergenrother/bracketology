@@ -14,6 +14,10 @@ import math
 import random
 import subprocess
 import numpy
+import socket
+import urllib3.util.connection as urllib3_cn
+
+urllib3_cn.allowed_gai_family = lambda: socket.AF_INET
 
 SCRAPE_DATE_FILE = "scrapedate.txt"
 TEAM_MEN_URL_START = "https://www.warrennolan.com/mens-college-basketball/d1/2027/team/schedule/"
@@ -256,24 +260,25 @@ class Scraper:
 
     #fetch one team's data from warrennolan.com
     #team: string indicating which team's data should be scraped
-    def scrape_team_data(self, team):
+    def scrape_team_data(self, team, session):
         if self.mens:
             TEAM_NITTY_URL_START = "https://www.warrennolan.com/mens-college-basketball/d1/" + self.year + "/team/team-sheet-net/"
         else:
             TEAM_NITTY_URL_START = "https://www.warrennolan.com/womens-college-basketball/d1/" + self.year + "/team/team-sheet-net/"
         team_url = TEAM_NITTY_URL_START + team
         self.teams[team] = Team()
-        self.teams[team].scrape_data(team, team_url, self.year, self.mens)
+        self.teams[team].scrape_data(team, team_url, self.year, self.mens, session)
         reverse_team_dict[self.teams[team].team_out] = team
 
     #scrape college basketball data from the web
     #param today_date: MM-DD representation of today's date. written to file to record that scraping took place
     def do_scrape(self, today_date):
+        session = requests.Session()
         if self.mens:
             net_url = "https://www.warrennolan.com/mens-college-basketball/d1/" + self.year + "/net/rankings"
         else:
             net_url = "https://www.warrennolan.com/womens-college-basketball/d1/" + self.year + "/net/rankings"
-        net_page = requests.get(net_url)
+        net_page = session.get(net_url)
         if net_page.status_code != 200:
             print('scraper problem!')
             sys.exit()
@@ -287,7 +292,7 @@ class Scraper:
             if "schedule/" in line:
                 team_start_index = line.find("schedule/")+9
                 team = line[team_start_index:line.find('">', team_start_index)]
-                self.scrape_team_data(team)
+                self.scrape_team_data(team, session)
                 print("scraped", team + "!")
 
         for team in self.teams:
@@ -326,12 +331,13 @@ class Scraper:
     def do_schedule_scrape(self, schedule_datadir, today_date):
         month_translations = {"JAN": "01", "FEB": "02", "MAR": "03", "APR": "04", "MAY": "05", "JUN": "06", \
                 "JUL": "07", "AUG": "08", "SEP": "09", "OCT": "10", "NOV": "11", "DEC": "12"}
+        session = requests.Session()
         for team in self.teams:
             if self.mens:
                 schedule_url = TEAM_MEN_URL_START + team
             else:
                 schedule_url = TEAM_WOMEN_URL_START + team
-            schedule_page = requests.get(schedule_url)
+            schedule_page = session.get(schedule_url)
             
             table_start = False
             schedule_games = list()

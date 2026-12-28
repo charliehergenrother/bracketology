@@ -8,6 +8,7 @@ is never put on the page.
 """
 import csv
 import html
+import math
 import os
 import sys
 
@@ -69,6 +70,14 @@ def chance(plus):
     return 100 / (plus + 100)
 
 
+def percent(probability):
+    """Three significant digits: 45.2%, 5.00%, 0.398%."""
+    value = 100 * probability
+    if value >= 99.95:
+        return "over 99.9%"
+    return "{:.{}f}%".format(value, max(0, 2 - math.floor(math.log10(value))))
+
+
 def expected_return(price, fair):
     """Average profit per dollar at this price, if the fair odds are right."""
     return chance(fair) / chance(price) - 1
@@ -94,7 +103,7 @@ def read_bets(source):
                 continue
             row += [""] * (13 - len(row))
             fair = number(row[1])
-            # fair odds are rounded down, so 0 means better than a 99% chance
+            # fair odds of 0 mean it happened in every simulation
             if fair is None or fair < 0:
                 continue
             offers = []
@@ -136,10 +145,10 @@ def write_table(f, rows, heading, extra):
         f.write("<tr" + shade + ">" + team_cell(bet["team"]))
         if extra:
             f.write("<td>" + html.escape(bet["group"]) + "</td>")
-        sure = bet["fair"] == 0    # over 99%: don't publish it as 100%
-        f.write("<td>" + ("over 99%" if sure else "{:.1%}".format(chance(bet["fair"]))) + "</td>")
-        f.write("<td>{:.1%}</td>".format(chance(bet["offers"][0][0])))    # at the best price
-        f.write("<td>" + ("beyond -10,000" if sure else american(bet["fair"])) + "</td>")
+        sure = bet["fair"] == 0    # every simulation: don't publish it as 100%
+        f.write("<td>" + percent(chance(bet["fair"])) + "</td>")
+        f.write("<td>" + percent(chance(bet["offers"][0][0])) + "</td>")    # at the best price
+        f.write("<td>" + ("beyond -99,900" if sure else american(bet["fair"])) + "</td>")
         f.write("<td>" + ", ".join(book + " " + american(price) for price, book in bet["offers"]) + "</td>")
         f.write('<td style="background-color: hsl(120, 50%, {:.1f}%)">{:+.0%}</td></tr>\n'.format(lightness, bet["value"]))
     f.write("</table></div>\n")

@@ -2033,7 +2033,7 @@ def run_monte_carlo(simulations, scorer, builder, mens, weightfile, mc_outputfil
             
         if mc_outputfile:
             for team in sorted(final_conference_winners[conference]):
-                odds = str(int((100/(final_conference_winners[conference][team]/successful_runs))-100))
+                odds = str(round((100/(final_conference_winners[conference][team]/successful_runs))-100, 2))
                 f.write(team + "," + odds + ",")
                 for book in ["FD", "DK", "CS", "BM", "BT"]:
                     try:
@@ -2079,7 +2079,7 @@ def run_monte_carlo(simulations, scorer, builder, mens, weightfile, mc_outputfil
         f.write("Team,Odds,FanDuel,FD+,DraftKings,DK+,Caesars,CS+,BetMGM,BM+,Bet365,BT+,best odds,Expected return,Already bet?\n")
         for team in sorted(current_odds['tournament_yes']):
             try:
-                odds = str(int((100/(made_tournament[team]/successful_runs))-100))
+                odds = str(round((100/(made_tournament[team]/successful_runs))-100, 2))
             except KeyError: #team never made tournament
                 continue
             f.write(team + "," + odds + ",")
@@ -2092,7 +2092,7 @@ def run_monte_carlo(simulations, scorer, builder, mens, weightfile, mc_outputfil
         f.write("Team,Odds,FanDuel,FD+,DraftKings,DK+,Caesars,CS+,BetMGM,BM+,Bet365,BT+,best odds,Expected return,Already bet?\n")
         for team in sorted(current_odds['tournament_no']):
             try:
-                odds = str(int((100/(1 - (made_tournament[team]/successful_runs)))-100))
+                odds = str(round((100/(1 - (made_tournament[team]/successful_runs)))-100, 2))
             except ZeroDivisionError: #team always made tournament
                 odds = "1000000"
             except KeyError: #team never made tournament
@@ -2115,7 +2115,7 @@ def run_monte_carlo(simulations, scorer, builder, mens, weightfile, mc_outputfil
         print(team.ljust(20), final_fours[team], "+" + odds)
     if mc_outputfile:
         for team in sorted(final_fours):
-            odds = str(int((100/(final_fours[team]/successful_runs))-100))
+            odds = str(round((100/(final_fours[team]/successful_runs))-100, 2))
             f.write(team + "," + odds + ",")
             for book in ["FD", "DK", "CS", "BM","BT"]:
                 try:
@@ -2137,7 +2137,7 @@ def run_monte_carlo(simulations, scorer, builder, mens, weightfile, mc_outputfil
         print(team.ljust(20), national_champion[team], "+" + str(int((100/(national_champion[team]/successful_runs))-100)))
     if mc_outputfile:
         for team in sorted(national_champion):
-            odds = str(int((100/(national_champion[team]/successful_runs))-100))
+            odds = str(round((100/(national_champion[team]/successful_runs))-100, 2))
             f.write(team + "," + odds + ",")
             for book in ["FD", "DK", "CS", "BM", "BT"]:
                 try:

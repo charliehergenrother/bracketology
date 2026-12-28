@@ -73,6 +73,7 @@ def main():
             if current is not None:
                 current.append([to_number(cell) for cell in row])
                 current.cell(current.max_row, 14).number_format = "0%"    # column N: expected return
+                current.cell(current.max_row, 2).number_format = "[<100]0.00;0"    # column B: decimals only under +100
 
     for name in ["final four", "natties"]:
         sheets[name].freeze_panes = "B2"

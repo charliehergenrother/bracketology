@@ -202,7 +202,8 @@ def scrape_caesars_main_list(oddsfile):
         if "Champion" in line:
             break
     odds_tables = line.replace(">", ">\n")
-    results = dict()
+    nc_results = dict()
+    ff_results = dict()
     team = ""
     found_team = False
     found_odds = False
@@ -220,10 +221,13 @@ def scrape_caesars_main_list(oddsfile):
         if found_odds:
             if team != "":
                 odds = int(line[:line.find("</span>")])
-                results[team] = odds
+                if team not in nc_results:
+                    nc_results[team] = odds
+                else:
+                    ff_results[team] = odds
             found_odds = False
             continue
-    return results
+    return nc_results, ff_results
 
 def scrape_caesars_final_four():
     results = dict()
@@ -324,8 +328,7 @@ def scrape_caesars_tournament():
 
 def scrape_caesars():
     results = dict()
-    results['championship'] = scrape_caesars_main_list(ODDS_PATH + "cs champ")
-    #results['final_four'] = scrape_caesars_final_four()
+    results['championship'], results['final_four'] = scrape_caesars_main_list(ODDS_PATH + "cs champ")
     results['conference'] = scrape_caesars_conference()
     results['tournament'] = scrape_caesars_tournament()
     return results

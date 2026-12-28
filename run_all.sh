@@ -8,4 +8,5 @@ cp index.html men.html
 ./oddsscraper.py
 ./scraper.py -c 20000 -d excelPath/montecarlooutput2027.csv -p menprojections.html 
 ./make_bets_sheet.py
+./make_bets_page.py
 ./scraper.py -c 20000 -w -d excelPath/montecarlooutputw2027.csv -p womenprojections.html

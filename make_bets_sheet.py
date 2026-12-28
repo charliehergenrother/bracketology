@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Turn the Monte Carlo CSV into a spreadsheet with the "Good bet?" column shaded.
+"""Turn the Monte Carlo CSV into a spreadsheet with the "Expected return" column shaded.
 
 Usage: ./make_bets_sheet.py [input.csv] [output.xlsx]
 """
@@ -23,7 +23,7 @@ SECTIONS = {
     "FINAL FOURS": "final four",
     "NATIONAL CHAMPIONS": "natties",
 }
-WIDTHS = [20, 8, 8, 8, 9, 8, 8, 8, 9, 8, 8, 8, 10, 12, 13]
+WIDTHS = [20, 8, 8, 8, 9, 8, 8, 8, 9, 8, 8, 8, 10, 16, 13]
 
 
 def to_number(text):
@@ -72,6 +72,7 @@ def main():
                 continue
             if current is not None:
                 current.append([to_number(cell) for cell in row])
+                current.cell(current.max_row, 14).number_format = "0%"    # column N: expected return
 
     for name in ["final four", "natties"]:
         sheets[name].freeze_panes = "B2"

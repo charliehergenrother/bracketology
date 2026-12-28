@@ -140,9 +140,7 @@ class Scorer:
 
     def calculate_results_based_score(self, team, team_obj, season_days, days_left):
         RES_weight = min(1, (season_days - days_left)/(season_days - 30))
-        if self.monte_carlo:    # let other categories be a higher weight than resume score
-            team_obj.results_based_score = RES_weight*(-math.log(team_obj.results_based + 19, 2)/2 + 3.16)
-        elif self.future:
+        if self.future:
             # estimated RES begins as all KenPom and builds more actual RES in as the season progresses until 30 days, all becomes RES
             RES_estimate = (RES_weight*team_obj.results_based) + (1 - RES_weight)*self.team_kenpoms[team]["rank"]
             team_obj.results_based_score = (-math.log(RES_estimate + 19, 2)/2 + 3.16)
@@ -690,11 +688,13 @@ class Scorer:
         try:
             return team_obj.SOS_score
         except AttributeError:
-            if team_obj.NET_SOS < 151:
-                team_obj.SOS_score = (151 - team_obj.NET_SOS)/150
-            else:   #limit how bad a really bad schedule can hurt you
-                team_obj.SOS_score = (151 - team_obj.NET_SOS)/300
+            team_obj.SOS_score = self.score_SOS_rank(team_obj.NET_SOS)
             return team_obj.SOS_score
+
+    def score_SOS_rank(self, rank):
+        if rank < 151:
+            return (151 - rank)/150
+        return (151 - rank)/300     #limit how bad a really bad schedule can hurt you
 
     #calculate score for a team's nonconference strength of schedule (scale: 1.000 = 1, 0.000 = 150)
     #param team: Team object to calculate score for
@@ -1028,6 +1028,59 @@ class Scorer:
         team_obj.awful_loss_score = (1 - data_repo["awful_loss"]["losses"])
         team_obj.bad_loss_score = (1 - data_repo["bad_loss"]["losses"]/5)
 
+    #rank teams by wins above bubble: actual results minus what a bubble team would be
+    #expected to do against the same schedule
+    #param ratings: dict of team -> {"rating": x}
+    #param include_simulated: False to use only games that have really been played
+    def get_wab_ranks(self, ratings, include_simulated=True):
+        bubble = sorted((ratings[team]["rating"] for team in self.teams), reverse=True)[44]
+        wab = dict()
+        for name, team in self.teams.items():
+            wab[name] = sum((game.team_score > game.opp_score) -
+                    self.get_win_prob(bubble, ratings[game.opponent]["rating"], game.location)
+                    for game in team.games
+                    if game.opponent in ratings and (include_simulated or game.date != "10-10"))
+        return {name: rank for rank, name in enumerate(sorted(wab, key=wab.get, reverse=True), 1)}
+
+    #set resume scores for one simulated season. each team's rank is its WAB rank in that season,
+    #plus part of the gap between today's KPI/SOR/WAB average and today's computed WAB rank
+    def set_simulated_resume_scores(self, simmed_kenpoms):
+        if not hasattr(self, "resume_adjustments"):     #only needs to be worked out once
+            today_ranks = self.get_wab_ranks(self.team_kenpoms, include_simulated=False)
+            self.resume_adjustments = {name: team.results_based - today_ranks[name]
+                    for name, team in self.teams.items()}
+        season_days, days_left = self.get_season_progress()
+        adjustment_weight = max(0, min(1, (season_days - days_left)/(season_days - 30)))
+        for name, rank in self.get_wab_ranks(simmed_kenpoms).items():
+            final_rank = max(1, rank + adjustment_weight*self.resume_adjustments[name])
+            self.teams[name].results_based_score = -math.log(final_rank + 19, 2)/2 + 3.16
+
+    #rank teams by schedule strength: how often a bubble team would be expected to win
+    #each game on the schedule, on average. rank 1 is the toughest
+    #params are the same as get_wab_ranks
+    def get_SOS_ranks(self, ratings, include_simulated=True):
+        bubble = sorted((ratings[team]["rating"] for team in self.teams), reverse=True)[44]
+        bubble_pct = dict()
+        for name, team in self.teams.items():
+            probs = [self.get_win_prob(bubble, ratings[game.opponent]["rating"], game.location)
+                    for game in team.games
+                    if game.opponent in ratings and (include_simulated or game.date != "10-10")]
+            bubble_pct[name] = sum(probs)/len(probs) if probs else 1    #no games: easiest
+        return {name: rank for rank, name in enumerate(sorted(bubble_pct, key=bubble_pct.get), 1)}
+
+    #set schedule strength scores for one simulated season, adjusted toward the published
+    #NET SOS in the same way as the resume scores
+    def set_simulated_SOS_scores(self, simmed_kenpoms):
+        if not hasattr(self, "SOS_adjustments"):    #only needs to be worked out once
+            today_ranks = self.get_SOS_ranks(self.team_kenpoms, include_simulated=False)
+            self.SOS_adjustments = {name: team.NET_SOS - today_ranks[name]
+                    for name, team in self.teams.items()}
+        season_days, days_left = self.get_season_progress()
+        adjustment_weight = max(0, min(1, (season_days - days_left)/(season_days - 30)))
+        for name, rank in self.get_SOS_ranks(simmed_kenpoms).items():
+            final_rank = max(1, rank + adjustment_weight*self.SOS_adjustments[name])
+            self.teams[name].SOS_score = self.score_SOS_rank(final_rank)
+
     #calculate resume score for all teams
     def build_scores(self, WEIGHTS, simmed_kenpoms=dict()):
         net_estimates = dict()
@@ -1038,6 +1091,10 @@ class Scorer:
         elif self.future:
             for team in self.teams:
                 net_estimates[team] = self.get_NET_estimate(self.teams[team].NET, self.team_kenpoms[team]["rank"], season_days, days_left)
+        if self.monte_carlo and self.mens:  #no published resume rankings for the women
+            self.set_simulated_resume_scores(simmed_kenpoms)
+        if self.monte_carlo:
+            self.set_simulated_SOS_scores(simmed_kenpoms)
         for team in self.teams:
             if self.verbose and not self.monte_carlo:
                 print("Scoring", team)

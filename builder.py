@@ -5,7 +5,7 @@ from datetime import date
 import math
 
 AUTO_MAXES = {"2020": 32, "2021": 31, "2022": 32, "2023": 32, "2024": 32, "2025": 31, "2026": 31, "2027": 32}
-NUMBER_TEAMS = {"2020": 68, "2021": 68, "2022": 68, "2023": 68, "2024": 68, "2025": 68, "2026": 76, "2027": 76}
+NUMBER_TEAMS = {"2020": 68, "2021": 68, "2022": 68, "2023": 68, "2024": 68, "2025": 68, "2026": 68, "2027": 76}
 TEAM_COORDINATES_FILE = "lib/team_locations.txt"
 
 #class to build a bracket from resume ratings of college basketball teams
@@ -1029,6 +1029,7 @@ class Builder:
         f.write('          <a href="' + styling_path + 'menresumes.html">Men\'s Resumes</a>\n')
         f.write('          <a href="' + styling_path + 'menschedule.html">Men\'s Schedule</a>\n')
         f.write('          <a href="' + styling_path + 'menprojections.html">Men\'s Projections</a>\n')
+        f.write('          <a href="' + styling_path + 'bestbets.html">Men\'s Best Bets</a>\n')
         f.write('        </div>\n')
         f.write('      </li>\n')
         f.write('      <li class="non_image_element dropdown_element">\n')

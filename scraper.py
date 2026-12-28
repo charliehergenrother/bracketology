@@ -1809,7 +1809,7 @@ def run_sim_batch(count):
     for i in range(count):
         for team in scorer.teams:
             reset_team(scorer, team)
-            simmed_kenpoms[team] = {"rating": rng.normal(scorer.team_kenpoms[team]["rating"], 5.8639*days_left/season_days)}
+            simmed_kenpoms[team] = {"rating": rng.normal(scorer.team_kenpoms[team]["rating"], 0.6 + 4.8*days_left/season_days)}
         rank_counter = 1
         for team in sorted(simmed_kenpoms, key=lambda x: simmed_kenpoms[x]["rating"], reverse=True):
             simmed_kenpoms[team]["rank"] = rank_counter
@@ -1819,7 +1819,7 @@ def run_sim_batch(count):
         weights = dict()
         # vary weights a little bit
         for weight in base_weights:
-            weights[weight] = random.uniform(0.8, 1.2)*base_weights[weight]
+            weights[weight] = random.uniform(0.5, 1.5)*base_weights[weight]
         try:
             batch.append(simulate_games(scorer, builder, weights, simmed_kenpoms, season_days, days_left))
         except Exception as e:
@@ -2024,7 +2024,7 @@ def run_monte_carlo(simulations, scorer, builder, mens, weightfile, mc_outputfil
         print(conference)
         if mc_outputfile:
             f.write(conference + "\n")
-            f.write("Team,Odds,FanDuel,FD+,DraftKings,DK+,Caesars,CS+,BetMGM,BM+,Bet365,BT+,best odds,Good bet?,Already bet?\n")
+            f.write("Team,Odds,FanDuel,FD+,DraftKings,DK+,Caesars,CS+,BetMGM,BM+,Bet365,BT+,best odds,Expected return,Already bet?\n")
         for team in sorted(final_conference_winners[conference], key = lambda x: final_conference_winners[conference][x], reverse=True):
             conf_pct = final_conference_winners[conference][team]/successful_runs
             result_percents[team] = {'conference': conf_pct}
@@ -2043,13 +2043,7 @@ def run_monte_carlo(simulations, scorer, builder, mens, weightfile, mc_outputfil
                 try:
                     best_odds = current_odds['conference'][conference][team]["best"]
                     f.write(best_odds + ",")
-                    if float(odds) > float(best_odds):
-                        f.write("0,")
-                    else:
-                        try:
-                            f.write(str(float(best_odds)/float(odds)) + ",")
-                        except ZeroDivisionError:   #team is 100% to win its conference
-                            f.write("XXXXX,")
+                    f.write(get_expected_return(odds, best_odds) + ",")
                     if team in my_bets['conference']:
                         if my_bets['conference'][team] > 0:
                             f.write("Yes: +" + str(my_bets['conference'][team]))
@@ -2082,7 +2076,7 @@ def run_monte_carlo(simulations, scorer, builder, mens, weightfile, mc_outputfil
     if mc_outputfile:
         f.write("\n")
         f.write("MAKE TOURNAMENT - YES\n")
-        f.write("Team,Odds,FanDuel,FD+,DraftKings,DK+,Caesars,CS+,BetMGM,BM+,Bet365,BT+,best odds,Good bet?,Already bet?\n")
+        f.write("Team,Odds,FanDuel,FD+,DraftKings,DK+,Caesars,CS+,BetMGM,BM+,Bet365,BT+,best odds,Expected return,Already bet?\n")
         for team in sorted(current_odds['tournament_yes']):
             try:
                 odds = str(int((100/(made_tournament[team]/successful_runs))-100))
@@ -2095,12 +2089,12 @@ def run_monte_carlo(simulations, scorer, builder, mens, weightfile, mc_outputfil
         
         f.write("\n")
         f.write("MAKE TOURNAMENT - NO\n")
-        f.write("Team,Odds,FanDuel,FD+,DraftKings,DK+,Caesars,CS+,BetMGM,BM+,Bet365,BT+,best odds,Good bet?,Already bet?\n")
+        f.write("Team,Odds,FanDuel,FD+,DraftKings,DK+,Caesars,CS+,BetMGM,BM+,Bet365,BT+,best odds,Expected return,Already bet?\n")
         for team in sorted(current_odds['tournament_no']):
             try:
                 odds = str(int((100/(1 - (made_tournament[team]/successful_runs)))-100))
-            except ZeroDivisionError: #team never made tournament
-                odds = "0"
+            except ZeroDivisionError: #team always made tournament
+                odds = "1000000"
             except KeyError: #team never made tournament
                 odds = "0"
             f.write(team + "," + odds + ",")
@@ -2111,7 +2105,7 @@ def run_monte_carlo(simulations, scorer, builder, mens, weightfile, mc_outputfil
     if mc_outputfile:
         f.write("\n")
         f.write("FINAL FOURS\n")
-        f.write("Team,Odds,FanDuel,FD+,DraftKings,DK+,Caesars,CS+,BetMGM,BM+,Bet365,BT+,best odds,Good bet?,Already bet?\n")
+        f.write("Team,Odds,FanDuel,FD+,DraftKings,DK+,Caesars,CS+,BetMGM,BM+,Bet365,BT+,best odds,Expected return,Already bet?\n")
     print()
     print("FINAL FOURS")
     for team in sorted(final_fours, key=lambda x: final_fours[x], reverse=True):
@@ -2135,7 +2129,7 @@ def run_monte_carlo(simulations, scorer, builder, mens, weightfile, mc_outputfil
     if mc_outputfile:
         f.write("\n")
         f.write("NATIONAL CHAMPIONS\n")
-        f.write("Team,Odds,FanDuel,FD+,DraftKings,DK+,Caesars,CS+,BetMGM,BM+,Bet365,BT+,best odds,Good bet?,Already bet?\n")
+        f.write("Team,Odds,FanDuel,FD+,DraftKings,DK+,Caesars,CS+,BetMGM,BM+,Bet365,BT+,best odds,Expected return,Already bet?\n")
     for team in sorted(national_champion, key=lambda x: national_champion[x], reverse=True):
         nc_pct = national_champion[team]/successful_runs
         odds = str(int((100/nc_pct)-100))
@@ -2203,17 +2197,16 @@ def write_book_odds(f, current_odds, book):
     f.write(current_odds[book] + ",")
     f.write(get_plus_odds(current_odds[book]) + ",")
 
+#average profit per dollar at the best price, if our odds are right. 0 means no edge
+def get_expected_return(team_odds, best_odds):
+    value = (100 + float(best_odds))/(100 + float(team_odds)) - 1
+    return str(round(value, 4)) if value > 0 else "0"
+
 def write_odds_margin(f, team, team_odds, current_odds, bet_type, my_bets):
     try:
         best_odds = current_odds[bet_type][team]['best']
         f.write(best_odds + ",")
-        if float(team_odds) > float(best_odds):
-            f.write("0,")
-        else:
-            try:
-                f.write(str(float(best_odds)/float(team_odds)) + ",")
-            except ZeroDivisionError:   #team always did specified thing
-                f.write("100,")
+        f.write(get_expected_return(team_odds, best_odds) + ",")
         if team in my_bets[bet_type]:
             f.write("Yes: +" + str(my_bets[bet_type][team]))
     except KeyError:

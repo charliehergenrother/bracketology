@@ -286,11 +286,48 @@ def scrape_caesars_conference():
             continue
     return results
 
+def scrape_caesars_tournament():
+    oddsfile = ODDS_PATH + "cs tourn"
+    f = open(oddsfile, "r")
+    for line in f.read().split("\n"):
+        if "NCAA Mens Tournament" in line:
+            break
+    odds_tables = line.replace(">", ">\n")
+    results = dict()
+    team = ""
+    found_team = False
+    found_odds = False
+    current_side = ""
+    for line in odds_tables.split("\n"):
+        if "text-ellipsis line-clamp" in line:
+            found_team = True
+            continue
+        if found_team:
+            team = line[:line.find(" To Make The Tournament")]
+            results[team] = dict()
+            found_team = False
+            continue
+        if " To Make The Tournament, Yes, " in line:
+            current_side = "Y"
+        if " To Make The Tournament, No, " in line:
+            current_side = "N"
+        if "market-button-odds" in line:
+            found_odds = True
+            continue
+        if found_odds:
+            if team != "":
+                odds = int(line[:line.find("</span>")])
+                results[team][current_side] = odds
+            found_odds = False
+            continue
+    return results
+
 def scrape_caesars():
     results = dict()
     results['championship'] = scrape_caesars_main_list(ODDS_PATH + "cs champ")
     #results['final_four'] = scrape_caesars_final_four()
     results['conference'] = scrape_caesars_conference()
+    results['tournament'] = scrape_caesars_tournament()
     return results
 
 def scrape_betmgm_main_list(oddsfile):
@@ -407,7 +444,7 @@ def scrape_betmgm_conference():
                 results[conference][team] = odds
             found_odds = False
             continue
-        if "Wooden" in line:
+        if "Wooden" in line or "To Make the 202" in line:
             break
     return results
 
@@ -806,18 +843,21 @@ def combine_results(fd, dk, cs, bm, bt):
         if 'tournament' not in book:
             continue
         for team in book['tournament']:
-            fixed_team = translate_team_name(team)
-            if fixed_team in results['tournament']['Y']:
-                results['tournament']['Y'][fixed_team][abbrev] = book['tournament'][team]['Y']
+            if abbrev == "CS":
+                stripped_team = team[:team.rfind(' ')]
+                fixed_team = translate_team_name(stripped_team)
             else:
-                results['tournament']['Y'][fixed_team] = {abbrev: book['tournament'][team]['Y']}
-            if fixed_team in results['tournament']['N']:
-                results['tournament']['N'][fixed_team][abbrev] = book['tournament'][team]['N']
-            else:
-                try:
+                fixed_team = translate_team_name(team)
+            if "Y" in book['tournament'][team]:
+                if fixed_team in results['tournament']['Y']:
+                    results['tournament']['Y'][fixed_team][abbrev] = book['tournament'][team]['Y']
+                else:
+                    results['tournament']['Y'][fixed_team] = {abbrev: book['tournament'][team]['Y']}
+            if "N" in book['tournament'][team]:
+                if fixed_team in results['tournament']['N']:
+                    results['tournament']['N'][fixed_team][abbrev] = book['tournament'][team]['N']
+                else:
                     results['tournament']['N'][fixed_team] = {abbrev: book['tournament'][team]['N']}
-                except KeyError: # book only put up yes odds, not no odds
-                    pass
 
     for pair in [(fd, "FD"), (dk, "DK"), (cs, "CS"), (bm, "BM"), (bt, "BT")]:
         book, abbrev = pair[0], pair[1]

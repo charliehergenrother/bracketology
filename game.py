@@ -3,6 +3,9 @@
 #class that represents one college basketball game from one team's perspective
 class Game:
 
+    #fixed set of attributes: makes games smaller and quicker to create and read
+    __slots__ = ("opponent", "location", "team_score", "opp_score", "date", "conference_game")
+
     def __init__(self, opp, loc, scr, oscr, dt, cg):
         self.opponent = opp
         self.location = loc

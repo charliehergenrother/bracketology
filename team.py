@@ -118,7 +118,10 @@ class Team:
                     vals = line.split("<br>")
                     self.KPI = int(vals[0][vals[0].find(">")+1:])
                     self.SOR = int(vals[1])
-                    self.WAB = int(vals[2][:vals[2].find("</div>")])
+                    try:
+                        self.WAB = int(vals[2][:vals[2].find("</div>")])
+                    except ValueError:  # old seasons don't have it
+                        self.WAB = 0
                     KPI_line = 0
                     continue
                 if not BPI_line:
@@ -129,7 +132,10 @@ class Team:
                     vals = line.split("<br>")
                     self.BPI = int(vals[0][vals[0].find(">")+1:])
                     self.KenPom = int(vals[1])
-                    self.Sagarin = int(vals[2][:vals[2].find("</div>")])
+                    try:
+                        self.Sagarin = int(vals[2][:vals[2].find("</div>")])
+                    except ValueError:  # old seasons don't have it
+                        self.Sagarin = 0
                     BPI_line = 0
                     continue
                 #TODO i'm just putting T-rank in sagarin rn cause i'm lazy. gotta fix & stay compatible with old years
@@ -205,14 +211,8 @@ class Team:
         return str(wins) + "-" + str(losses)
 
     def get_record(self):
-        wins = 0
-        losses = 0
-        for game in self.games:
-            if game.margin > 0:
-                wins += 1
-            else:
-                losses += 1
-        return str(wins) + "-" + str(losses)
+        wins = sum([game.team_score > game.opp_score for game in self.games])
+        return str(wins) + "-" + str(len(self.games) - wins)
    
     def get_record_pct(self):
         record = self.record
@@ -259,10 +259,9 @@ class Team:
             return sum([self.KenPom, self.BPI, self.Sagarin])/3
 
     def get_results_based(self):
-        if self.KPI == 0:
-            return sum([self.WAB, self.SOR])/2
-        else:
-            return sum([self.KPI, self.SOR, self.WAB])/3
+        #average whichever of these exist. a 0 means the site didn't list it that season
+        ranks = [rank for rank in (self.KPI, self.SOR, self.WAB) if rank]
+        return sum(ranks)/len(ranks) if ranks else 0
 
     record = property(get_record)
     conference_record = property(get_conference_record)

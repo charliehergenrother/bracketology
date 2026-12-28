@@ -712,7 +712,7 @@ class Scorer:
         #sliding scale. loss count increases by 0.02 for each rank down past 175. #225 and worse are a full loss.
     #param team: Team object to calculate score for
     def get_awful_loss_score(self, team, team_obj, simmed_kenpoms, net_estimates):
-        if self.tracker:
+        if self.tracker or self.monte_carlo:    #score_games already set it
             try:
                 return team_obj.awful_loss_score
             except AttributeError:
@@ -763,7 +763,7 @@ class Scorer:
     #calculate score for a team's bad (sub-Q1) losses (scale: 1.000 = 0, 0.000 = 5)
     #param team: Team object to calculate score for
     def get_bad_loss_score(self, team, team_obj, simmed_kenpoms, net_estimates):
-        if self.tracker:
+        if self.tracker or self.monte_carlo:    #score_games already set it
             try:
                 return team_obj.bad_loss_score
             except AttributeError:
@@ -855,6 +855,8 @@ class Scorer:
 
     def get_conf_tourn_multiplier(self, game):
         conf_tourn_multiplier = 1
+        if game.date[:2] not in ("03", "3-"):   #most games aren't in March, so skip the parsing
+            return conf_tourn_multiplier
         date_info = game.date.split('-')
         date_month, date_num = int(date_info[0]), int(date_info[1])
         if date_month == 3:

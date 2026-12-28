@@ -13,6 +13,10 @@ import requests
 import math
 import random
 import subprocess
+import multiprocessing
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor
 import numpy
 import socket
 import urllib3.util.connection as urllib3_cn
@@ -258,16 +262,17 @@ class Scraper:
                 team = filename[:filename.find(".json")]
                 reverse_team_dict[curr_team.team_out] = team
 
-    #fetch one team's data from warrennolan.com
+    def team_sheet_url(self, team):
+        gender = "mens" if self.mens else "womens"
+        return "https://www.warrennolan.com/" + gender + "-college-basketball/d1/" + self.year + "/team/team-sheet-net/" + team
+
+    #parse one team's data from warrennolan.com
     #team: string indicating which team's data should be scraped
-    def scrape_team_data(self, team, session):
-        if self.mens:
-            TEAM_NITTY_URL_START = "https://www.warrennolan.com/mens-college-basketball/d1/" + self.year + "/team/team-sheet-net/"
-        else:
-            TEAM_NITTY_URL_START = "https://www.warrennolan.com/womens-college-basketball/d1/" + self.year + "/team/team-sheet-net/"
-        team_url = TEAM_NITTY_URL_START + team
+    #pages: dict of already downloaded pages
+    def scrape_team_data(self, team, pages):
+        team_url = self.team_sheet_url(team)
         self.teams[team] = Team()
-        self.teams[team].scrape_data(team, team_url, self.year, self.mens, session)
+        self.teams[team].scrape_data(team, team_url, self.year, self.mens, pages)
         reverse_team_dict[self.teams[team].team_out] = team
 
     #scrape college basketball data from the web
@@ -284,6 +289,7 @@ class Scraper:
             sys.exit()
         print("NET page obtained!")
         table_start = False
+        team_names = list()
         for line in net_page.text.split("\n"):
             if not table_start:
                 if "tbody" in line:
@@ -292,8 +298,12 @@ class Scraper:
             if "schedule/" in line:
                 team_start_index = line.find("schedule/")+9
                 team = line[team_start_index:line.find('">', team_start_index)]
-                self.scrape_team_data(team, session)
-                print("scraped", team + "!")
+                team_names.append(team)
+
+        pages = fetch_pages([self.team_sheet_url(team) for team in team_names])
+        for team in team_names:
+            self.scrape_team_data(team, pages)
+            print("scraped", team + "!")
 
         for team in self.teams:
             #go back through and back-translate
@@ -331,13 +341,10 @@ class Scraper:
     def do_schedule_scrape(self, schedule_datadir, today_date):
         month_translations = {"JAN": "01", "FEB": "02", "MAR": "03", "APR": "04", "MAY": "05", "JUN": "06", \
                 "JUL": "07", "AUG": "08", "SEP": "09", "OCT": "10", "NOV": "11", "DEC": "12"}
-        session = requests.Session()
+        url_start = TEAM_MEN_URL_START if self.mens else TEAM_WOMEN_URL_START
+        pages = fetch_pages([url_start + team for team in self.teams])
         for team in self.teams:
-            if self.mens:
-                schedule_url = TEAM_MEN_URL_START + team
-            else:
-                schedule_url = TEAM_WOMEN_URL_START + team
-            schedule_page = session.get(schedule_url)
+            schedule_page = pages[url_start + team]
             
             table_start = False
             schedule_games = list()
@@ -1190,9 +1197,10 @@ def simulate_games(scorer, builder, weights, simmed_kenpoms, season_days, days_l
             except IndexError:
                 scorer.teams[opponent].future_games = scorer.teams[opponent].future_games[:index]
         simmed_kenpoms[team] = team_kenpom
+        wins = sum([game.team_score > game.opp_score for game in scorer.teams[team].games])
         results['teams'][team] = {
-                "wins": len(list(filter(lambda x: x.win, scorer.teams[team].games))),
-                "losses": len(list(filter(lambda x: not x.win, scorer.teams[team].games))),
+                "wins": wins,
+                "losses": len(scorer.teams[team].games) - wins,
                 "conference_wins": 0,
                 "conference_losses": 0,
                 "conference_seed": 0,
@@ -1753,6 +1761,72 @@ def reset_team(scorer, team):
     del scorer.teams[team].awful_loss_score
     del scorer.teams[team].bad_loss_score
 
+#how many pages to download at once. lower this if warrennolan starts refusing requests
+SCRAPE_WORKERS = int(os.environ.get("SCRAPE_WORKERS", 4))
+
+thread_data = threading.local()
+
+#download one page, retrying if the connection drops or the server is busy
+def fetch_page(url, attempts=3):
+    if not hasattr(thread_data, "session"):
+        thread_data.session = requests.Session()
+    for attempt in range(1, attempts + 1):
+        try:
+            page = thread_data.session.get(url, timeout=30)
+            if page.status_code == 200:
+                return page
+            problem = "status " + str(page.status_code)
+            if page.status_code != 429 and page.status_code < 500:
+                break
+        except requests.RequestException as e:
+            if attempt == attempts:
+                raise
+            problem = str(e)
+        if attempt < attempts:
+            print("retrying", url, "-", problem)
+            time.sleep(5*attempt)
+    print("page problem!", url, "-", problem)
+    return page
+
+#download many pages at once. returns a dict of url -> page
+def fetch_pages(urls):
+    print("downloading", len(urls), "pages,", SCRAPE_WORKERS, "at a time")
+    start = time.time()
+    with ThreadPoolExecutor(SCRAPE_WORKERS) as pool:
+        pages = dict(zip(urls, pool.map(fetch_page, urls)))
+    print("downloaded", len(urls), "pages in", round(time.time() - start), "seconds")
+    return pages
+
+#shared with worker processes, which get a copy when they are forked
+SIM_CONTEXT = None
+
+#run a batch of season simulations in one worker process and return their results
+def run_sim_batch(count):
+    scorer, builder, base_weights, first_weekend_sites, conference_winners, season_days, days_left = SIM_CONTEXT
+    rng = numpy.random.default_rng()    # fresh entropy, so no two batches repeat each other
+    simmed_kenpoms = dict()
+    batch = list()
+    for i in range(count):
+        for team in scorer.teams:
+            reset_team(scorer, team)
+            simmed_kenpoms[team] = {"rating": rng.normal(scorer.team_kenpoms[team]["rating"], 5.8639*days_left/season_days)}
+        rank_counter = 1
+        for team in sorted(simmed_kenpoms, key=lambda x: simmed_kenpoms[x]["rating"], reverse=True):
+            simmed_kenpoms[team]["rank"] = rank_counter
+            rank_counter += 1
+        builder.first_weekend_sites = list(first_weekend_sites)
+        builder.conference_winners = dict(conference_winners)
+        weights = dict()
+        # vary weights a little bit
+        for weight in base_weights:
+            weights[weight] = random.uniform(0.8, 1.2)*base_weights[weight]
+        try:
+            batch.append(simulate_games(scorer, builder, weights, simmed_kenpoms, season_days, days_left))
+        except Exception as e:
+            print(e)
+            print("big ol failure, bummer boy")
+    return batch
+
 #run a monte carlo simulation of the remaining college basketball season
 def run_monte_carlo(simulations, scorer, builder, mens, weightfile, mc_outputfile, mc_output_html, tournament_selected):
     rng = numpy.random.default_rng()
@@ -1889,44 +1963,33 @@ def run_monte_carlo(simulations, scorer, builder, mens, weightfile, mc_outputfil
 
         return
 
-    for i in range(simulations):
-        if not builder.mens:
-            print("W - ", end="")
-        print("Running sim", i)
-        for team in scorer.teams:
-            reset_team(scorer, team)
-            simmed_kenpoms[team] = {"rating": rng.normal(scorer.team_kenpoms[team]["rating"], 5.8639*days_left/season_days)}
-        rank_counter = 1
-        for team in sorted(simmed_kenpoms, key=lambda x: simmed_kenpoms[x]["rating"], reverse=True):
-            simmed_kenpoms[team]["rank"] = rank_counter
-            rank_counter += 1
-        builder.first_weekend_sites = list(first_weekend_sites)
-        builder.conference_winners = dict(conference_winners)
-        weights = dict()
-        # vary weights a little bit
-        for weight in base_weights:
-            weights[weight] = random.uniform(0.8, 1.2)*base_weights[weight]
-        try:
-            results = simulate_games(scorer, builder, weights, simmed_kenpoms, season_days, days_left)
-        except Exception as e:
-            print(e)
-            print("big ol failure, bummer boy")
-            continue
-        for team in results['tournament']:
-            add_or_increment_key(team[0], made_tournament)
-            if team[0] in team_seeds:
-                team_seeds[team[0]].append(team[1])
-            else:
-                team_seeds[team[0]] = [team[1]]
-        for team in results['final_four']:
-            add_or_increment_key(team, final_fours)
-        for team in results['champion']:
-            add_or_increment_key(team, national_champion)
-        for team in results['teams']:
-            team_results[team].append(results['teams'][team])
-        for conference in results['conference']:
-            add_or_increment_key(results['conference'][conference][0], final_conference_winners[conference])
-        successful_runs += 1
+    # split the simulations into small batches and run them on every core
+    global SIM_CONTEXT
+    SIM_CONTEXT = (scorer, builder, base_weights, first_weekend_sites, conference_winners, season_days, days_left)
+    workers = int(os.environ.get("SIM_WORKERS", os.cpu_count()))
+    batch_size = 100
+    batches = [min(batch_size, simulations - start) for start in range(0, simulations, batch_size)]
+    sims_done = 0
+    with multiprocessing.get_context("fork").Pool(workers) as pool:
+        for batch in pool.imap_unordered(run_sim_batch, batches):
+            for results in batch:
+                for team in results['tournament']:
+                    add_or_increment_key(team[0], made_tournament)
+                    if team[0] in team_seeds:
+                        team_seeds[team[0]].append(team[1])
+                    else:
+                        team_seeds[team[0]] = [team[1]]
+                for team in results['final_four']:
+                    add_or_increment_key(team, final_fours)
+                for team in results['champion']:
+                    add_or_increment_key(team, national_champion)
+                for team in results['teams']:
+                    team_results[team].append(results['teams'][team])
+                for conference in results['conference']:
+                    add_or_increment_key(results['conference'][conference][0], final_conference_winners[conference])
+                successful_runs += 1
+            sims_done = min(simulations, sims_done + batch_size)
+            print("" if builder.mens else "W - ", "Finished about ", sims_done, " of ", simulations, " sims", sep="")
     
     conference_results = dict()
     for conference in final_conference_winners:

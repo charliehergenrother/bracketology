@@ -417,6 +417,44 @@ class Scraper:
         f.write(today_date)
         f.close()
 
+    #stop if teams in a conference don't have the same number of conference games (played plus
+    #scheduled), which usually means warrennolan.com has mislabeled a game. needs schedules loaded
+    def check_conference_games(self):
+        games = dict()      #team -> list of (date, opponent, marked as a conference game)
+        for name, team in self.teams.items():
+            games[name] = [(g.date, g.opponent, g.conference_game) for g in team.games]
+            games[name] += [(g.get("date", ""), g["opponent"], g.get("conference_game", False)) \
+                    for g in team.future_games]
+        conferences = dict()
+        for name, team in self.teams.items():
+            conferences.setdefault(team.conference, list()).append(name)
+
+        warnings = set()
+        for conference, names in sorted(conferences.items()):
+            counts = {name: sum(1 for game in games[name] if game[2]) for name in names}
+            usual = max(counts.values(), key=list(counts.values()).count)
+            for name in sorted(names):
+                for day, opponent, marked in games[name]:
+                    if opponent not in self.teams:
+                        continue
+                    same_conference = self.teams[opponent].conference == conference
+                    pair = " vs ".join(sorted([name, opponent])) + " on " + day
+                    if marked and not same_conference:
+                        warnings.add(pair + " is marked as a conference game, but they're in different conferences")
+                    #league members can play non-conference games, so only report these if the count is short
+                    elif not marked and same_conference and counts[name] < usual:
+                        warnings.add(pair + " is not marked as a conference game (maybe it should be)")
+                if counts[name] != usual:
+                    warnings.add(name + " has " + str(counts[name]) + " conference games; most of the " + \
+                            conference + " has " + str(usual))
+
+        label = "men's" if self.mens else "women's"
+        if warnings:
+            sys.exit("\nSTOPPING: conference game problems (" + label + "):\n    " + \
+                    "\n    ".join(sorted(warnings)) + \
+                    "\nFix the game in team.py, then rerun this scraper.py command with -s\n")
+        print("Conference game counts match (" + label + ")")
+
     def do_schedule_load(self, schedule_datadir):
         for team in self.teams:
             filename = team + ".json"
@@ -2248,6 +2286,7 @@ def main():
     else:
         if future:
             scraper.load_schedule_data(should_scrape, force_scrape)
+            scraper.check_conference_games()
             scorer.team_kenpoms = scrape_initial_kenpom(builder.year, scorer)
         weights = scorer.get_weights(weightfile)
         scorer.build_scores(weights)

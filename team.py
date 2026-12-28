@@ -7,6 +7,18 @@ import os
 
 SELECTION_SUNDAY_DATES = {"2027": 14, "2026": 15, "2025": 16, "2024": 17, "2023": 12, "2022": 13, "2021": 14}
 
+#conference games that warrennolan.com doesn't label as such. (mens, year, team, date as MM-DD)
+MISSING_CONFERENCE_GAMES = {
+    (True, "2027", "Seton-Hall", "12-19"),
+    (True, "2027", "Georgetown", "12-19"),
+}
+
+#non-conference games that warrennolan.com labels as conference games
+FALSE_CONFERENCE_GAMES = {
+    (True, "2027", "Washington-State", "12-19"),
+    (True, "2027", "Seattle-University", "12-19"),
+}
+
 #class representing one college basketball team
 class Team:
 
@@ -60,18 +72,7 @@ class Team:
         self.games = set()
         non_di = False
         found_team = False
-        #TODO fix when LSU NO's page is filled out
-        if not mens:
-            if team == "LSU-New-Orleans":
-                self.conference = "Southland"
-                self.team_out = "LSU New Orleans"
-                self.NET = 349
-                return
-            if team == "West-Florida":
-                self.conference = "ASUN"
-                self.team_out = "West Florida"
-                self.NET = 364
-                return
+        
         for line in team_page.text.split("\n"):
             if "Non-Division I Games" in line:
                 non_di = True
@@ -191,6 +192,10 @@ class Team:
             if game_line == 6:
                 date = line[line.find(">")+1:line.find("</div>")]
                 curr_game.date = date
+                if (mens, year, team, date) in MISSING_CONFERENCE_GAMES:
+                    curr_game.conference_game = True
+                elif (mens, year, team, date) in FALSE_CONFERENCE_GAMES:
+                    curr_game.conference_game = False
                 # cut out NCAA tournament games
                 # only include non-DI losses. I think this is the closest thing to how the committee treats it
                 if (int(date[1]) != 4 and (int(date[1]) != 3 or int(date[3:]) <= SELECTION_SUNDAY_DATES[year])) and \

@@ -439,42 +439,32 @@ class Builder:
                     return True
         return False
 
-    #create matchups for the play-in games. avoid matching up two teams from a conference if possible
-    #param teams: a list of twelve team names in the play-in
+    #create matchups for the play-in games. avoid regular season rematches and, if possible,
+    #matching up two teams from a conference
+    #param teams: a list of twelve team names in the play-in, in seed order
     def get_play_in_matchups(self, teams):
-        index = 0
-        times_through = 0
-        while index < 11:
-            times_through += 1
-            if times_through > 100: #we tried
-                break
-            if self.teams_played(teams[index], teams[index+1]):
-                matchup_found = False
-                for recurse_index in range(index + 2, 12):
-                    matchup_index = recurse_index - 1 if recurse_index % 2 else recurse_index + 1
-                    if not self.teams_played(teams[index], teams[recurse_index]) and \
-                        not self.teams_played(teams[index+1], teams[matchup_index]):
+        def conflict(team_1, team_2):
+            return self.teams[team_1].conference == self.teams[team_2].conference or \
+                self.teams_played(team_1, team_2)
+
+        for index in range(0, len(teams), 2):
+            #if no swap avoids both problems, settle for just avoiding a rematch
+            for rule in (conflict, self.teams_played):
+                if not rule(teams[index], teams[index+1]):
+                    break
+                #try the closest teams below first, then the ones above
+                others = list(range(index + 2, len(teams))) + list(range(index - 1, -1, -1))
+                for other in others:
+                    partner = other ^ 1 #the team currently matched up with other
+                    if not rule(teams[index], teams[other]) and not conflict(teams[index+1], teams[partner]):
                         if self.verbose:
-                            print("switching", teams[index+1], teams[recurse_index])
-                        teams[index+1], teams[recurse_index] = teams[recurse_index], teams[index+1]
-                        index += 2
-                        matchup_found = True
+                            print("switching", teams[index+1], teams[other])
+                        teams[index+1], teams[other] = teams[other], teams[index+1]
                         break
-                if not matchup_found:
-                    for recurse_index in range(index - 1, -1, -1):
-                        matchup_index = recurse_index - 1 if recurse_index % 2 else recurse_index + 1
-                        if not self.teams_played(teams[index], teams[recurse_index]) and \
-                            not self.teams_played(teams[index+1], teams[matchup_index]):
-                            if self.verbose:
-                                print("switching", teams[index+1], teams[recurse_index])
-                            teams[index+1], teams[recurse_index] = teams[recurse_index], teams[index+1]
-                            index += 2
-                            break
-            else:
-                index += 2
-        return [[teams[0], teams[1]], [teams[2], teams[3]],
-                [teams[4], teams[5]], [teams[6], teams[7]],
-                [teams[8], teams[9]], [teams[10], teams[11]]]
+                else:
+                    continue
+                break
+        return [teams[i:i+2] for i in range(0, len(teams), 2)]
     
     #find play-in teams a spot in the bracket and place them there
     #param teams: a list of four team names in the play-in

@@ -45,7 +45,6 @@ STYLE = """
     .bets_table { border-collapse: collapse; width: 100%; }
     .bets_table th { text-align: left; }
     .bets_table th, .bets_table td { padding: 4px 8px; border-bottom: 2px solid white; white-space: nowrap; }
-    .bets_table tr:nth-child(odd):not(.header_row) { background: #f2f2f2; }
     .scroll { overflow-x: auto; }
     .note { font-size: 13px; color: #555; }
 """
@@ -95,8 +94,8 @@ def read_bets(source):
                 continue
             row += [""] * (13 - len(row))
             fair = number(row[1])
-            # fair odds of 0 mean "certain", which isn't something to publish a ratio for
-            if not fair or fair <= 0:
+            # fair odds are rounded down, so 0 means better than a 99% chance
+            if fair is None or fair < 0:
                 continue
             offers = []
             for book, column in BOOKS:
@@ -130,15 +129,17 @@ def write_table(f, rows, heading, extra):
     f.write('<div class="scroll"><table class="bets_table">\n<tr class="header_row">')
     f.write("".join("<th>" + column + "</th>" for column in columns) + "</tr>\n")
     highest = max([min(bet["value"], TOP_SHADE) for bet in rows] + [CUTOFF + 0.01])
-    for bet in rows:
+    for index, bet in enumerate(rows):
         # darker green for better value, topping out at TOP_SHADE
         lightness = 85 - 35 * (min(bet["value"], TOP_SHADE) - CUTOFF) / (highest - CUTOFF)
-        f.write("<tr>" + team_cell(bet["team"]))
+        shade = '' if index % 2 else ' class="gray_row"'    # same stripes as the other pages
+        f.write("<tr" + shade + ">" + team_cell(bet["team"]))
         if extra:
             f.write("<td>" + html.escape(bet["group"]) + "</td>")
-        f.write("<td>{:.1%}</td>".format(chance(bet["fair"])))
+        sure = bet["fair"] == 0    # over 99%: don't publish it as 100%
+        f.write("<td>" + ("over 99%" if sure else "{:.1%}".format(chance(bet["fair"]))) + "</td>")
         f.write("<td>{:.1%}</td>".format(chance(bet["offers"][0][0])))    # at the best price
-        f.write("<td>" + american(bet["fair"]) + "</td>")
+        f.write("<td>" + ("beyond -10,000" if sure else american(bet["fair"])) + "</td>")
         f.write("<td>" + ", ".join(book + " " + american(price) for price, book in bet["offers"]) + "</td>")
         f.write('<td style="background-color: hsl(120, 50%, {:.1f}%)">{:+.0%}</td></tr>\n'.format(lightness, bet["value"]))
     f.write("</table></div>\n")
@@ -151,7 +152,6 @@ def main():
 
     with open(target, "w") as f:
         f.write('<!DOCTYPE html>\n\n<html>\n<head>\n  <meta charset="utf-8">\n')
-        f.write('  <meta name="viewport" content="width=device-width, initial-scale=1">\n')
         f.write("  <title>Men's Best Bets</title>\n")
         f.write('  <link rel="icon" type="image/x-icon" href="assets/chergieball.ico">\n')
         f.write('  <link rel="stylesheet" href="styling.css">\n')

@@ -8,6 +8,7 @@ is never put on the page.
 """
 import csv
 import html
+import json
 import math
 import os
 import sys
@@ -16,6 +17,7 @@ from builder import Builder
 
 INPUT = "excelPath/montecarlooutput2027.csv"
 OUTPUT = "bestbets.html"
+TEAM_DATA = "data/men/2027/resumes/"   # saved by scraper.py
 CUTOFF = 0.25   # a book is listed if a bet there returns at least this much on average, per dollar
 TOP_SHADE = 1.0 # expected return that gets the darkest green
 
@@ -120,8 +122,14 @@ def read_bets(source):
     return bets
 
 
+def team_out(team):
+    """The name the rest of the site shows."""
+    with open(TEAM_DATA + team + ".json") as f:
+        return html.unescape(json.load(f)["team_out"])
+
+
 def team_cell(team):
-    name = html.escape(team.replace("-", " "))
+    name = html.escape(team_out(team))
     if os.path.exists("team_pages/" + team + ".html"):
         name = '<a href="team_pages/' + team + '.html">' + name + '</a>'
     if os.path.exists("assets/" + team + ".png"):

@@ -27,7 +27,6 @@ WEIGHTS = {
         "BAD_LOSS_WEIGHT": 0
 }
 # TODO just make the year a constant, man
-SCRAPE_DATE_FILE = "scrapedate.txt"
 TEAM_MEN_URL_START = "https://www.warrennolan.com/basketball/2027/team-clubhouse?team="
 TEAM_WOMEN_URL_START = "https://www.warrennolan.com/basketballw/2027/team-clubhouse?team="
 
@@ -42,10 +41,6 @@ class Scorer:
         self.mens = m
         self.tracker = t
         self.monte_carlo = mc
-        if self.mens:
-            self.schedule_datadir = "data/men/" + self.year + "/schedules/"
-        else:
-            self.schedule_datadir = "data/women/" + self.year + "/schedules/"
         return
 
     #sanity check to make sure my weights are added correctly
@@ -74,6 +69,11 @@ class Scorer:
             sys.exit()
 
     def get_quadrant(self, opp_NET, location):
+        if not self.mens:   #the women's quadrants have their own, tighter cutoffs
+            cutoffs = {"H": (25, 55, 90), "N": (35, 65, 105), "A": (45, 80, 130)}
+            if location not in cutoffs:
+                return "problems have arisen"
+            return 1 + sum(opp_NET > cutoff for cutoff in cutoffs[location])
         if location == "H":
             if opp_NET <= 30:
                 return 1
@@ -87,7 +87,7 @@ class Scorer:
                 return 1
             elif opp_NET <= 135:
                 return 2
-            elif opp_NET <= 260:
+            elif opp_NET <= 240:
                 return 3
             return 4
         elif location == "N":
@@ -829,7 +829,7 @@ class Scorer:
             spread = team_spread_neutral - 3
 
         if abs(spread) <= 21:
-            return -0.00002609*spread*spread*spread + 0.00002466*spread*spread + 0.033206*spread + 0.5
+            return -0.00002609*spread*spread*spread + 0.033206*spread + 0.5
         elif spread > 21:
             if spread < 25:
                 return 0.98
@@ -875,13 +875,13 @@ class Scorer:
                         data_repo["Q1"]["wins"] += increment
 
     def score_quadrants_loss(self, data_repo, increment, game_quad):
-        data_repo["Q1"]["losses"] += 1
+        data_repo["Q1"]["losses"] += increment
         if game_quad >= 2:
-            data_repo["Q2"]["losses"] += 1
+            data_repo["Q2"]["losses"] += increment
             if game_quad >= 3:
-                data_repo["Q3"]["losses"] += 1
+                data_repo["Q3"]["losses"] += increment
                 if game_quad == 4:
-                    data_repo["Q4"]["losses"] += 1
+                    data_repo["Q4"]["losses"] += increment
 
     def score_location_win(self, data_repo, increment, opp_NET, location):
         if location == "A":
@@ -1120,11 +1120,6 @@ class Scorer:
             score += WEIGHTS["AWFUL_LOSS_WEIGHT"]*self.get_awful_loss_score(team, team_obj, simmed_kenpoms, net_estimates)
             score += WEIGHTS["BAD_LOSS_WEIGHT"]*self.get_bad_loss_score(team, team_obj, simmed_kenpoms, net_estimates)
             self.teams[team].score = score
-        if self.future or self.monte_carlo:
-            f = open(self.schedule_datadir + SCRAPE_DATE_FILE, "w+")
-            today_date = date.today().strftime("%m-%d")    #format: mm-dd
-            f.write(today_date)
-            f.close()
 
     #write all team scores for each category to specified file
     def output_scores(self):

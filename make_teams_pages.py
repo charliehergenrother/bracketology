@@ -61,10 +61,10 @@ def seed_rank(seed):
     return (int(seed.split()[0]), "play-in" in seed)
 
 
-def load_seeds(sex, which):
-    path = "data/" + sex + "/" + YEAR + "/seeds_" + which + ".json"
+def load_seeds(sex):
+    path = "data/" + sex + "/" + YEAR + "/seeds_current.json"
     if not os.path.exists(path):
-        raise SystemExit("Missing " + path + ". Run the " + sex + "'s " + which + " bracket first.")
+        raise SystemExit("Missing " + path + ". Run the " + sex + "'s current bracket first.")
     with open(path) as f:
         return json.load(f)
 
@@ -87,7 +87,7 @@ def load_conferences(sex, current):
     return conferences
 
 
-def team_row(team, team_pages, current, future, index):
+def team_row(team, team_pages, seeds, index):
     slug = team["team"]
     name = html.escape(team["name"], quote=False)
     if os.path.exists(team_pages + "/" + slug + ".html"):
@@ -97,14 +97,13 @@ def team_row(team, team_pages, current, future, index):
         logo = '<img class="team_logo" src="assets/' + slug + '.webp"/>'
     shade = '' if index % 2 else ' class="gray_row"'    # same stripes as the other pages
     cells = [logo, name, "{}-{}".format(*team["overall"]), "{}-{}".format(*team["conference"]),
-             current.get(slug, "-"), future.get(slug, "-")]
+             seeds.get(slug, "-")]
     return "<tr" + shade + ">" + "".join("<td>" + cell + "</td>" for cell in cells) + "</tr>\n"
 
 
 def write_page(sex, target, team_pages, title):
-    current = load_seeds(sex, "current")
-    conferences = load_conferences(sex, current)
-    future = load_seeds(sex, "future")
+    seeds = load_seeds(sex)
+    conferences = load_conferences(sex, seeds)
     names = sorted(conferences, key=str.lower)
 
     with open(target, "w") as f:
@@ -121,9 +120,9 @@ def write_page(sex, target, team_pages, title):
             f.write('<div class="conference_box" id="' + anchor(conference) + '">\n')
             f.write('<h3>' + html.escape(conference, quote=False) + '</h3>\n<table class="teams_table">\n')
             f.write('<tr class="header_row"><th></th><th>Team</th><th>Record</th><th>Conf.</th>'
-                    '<th>Seed</th><th>Future seed</th></tr>\n')
+                    '<th>Proj. Seed</th></tr>\n')
             for index, team in enumerate(conferences[conference]):
-                f.write(team_row(team, team_pages, current, future, index))
+                f.write(team_row(team, team_pages, seeds, index))
             f.write('</table>\n</div>\n')
         f.write('</div>\n</body>\n</html>\n')
     print("Wrote", target, "with", sum(len(teams) for teams in conferences.values()), "teams")

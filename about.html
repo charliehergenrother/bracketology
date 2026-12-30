@@ -50,23 +50,22 @@
         <div class="words_container">
             <p>Hi! If you're reading this, you've found my bracketology website. The goal of this site and the accompanying program is to procedurally generate a bracket every day based on a resume factors I've identified. The "Men's Bracket" and "Women's Bracket" pages show the bracket as it would be if the season ended today, while the "Men's Future Bracket" and "Women's Future Bracket" pages show my program's estimate of where each team will end up when all is said and done with the season, simulating the remainder of the games using KenPom.</p>
             <br>
-            <h2 class="section_header">11 Factors</h2>
+            <h2 class="section_header">12 Factors</h2>
             <br>
-            <p>The factors that I am using to generate the men's bracket, along with their weight in the program:</p>
+            <p>I call the projection system DERON (Daily Evaluation of Ratings, Odds and Nitty-gritty), named after Deron Williams, one of my first sports heroes. The factors that I am using to generate the men's bracket, along with their weight in the program:</p>
             <ul>
-                <li>Winning percentage: 20.5%</li>
-                <li>Power ranking (average of KenPom and BPI ranking): 20.25%</li>
-                <li>Quadrant 1 record: 16%</li>
-                <li>Resume ranking (average of SOR and KPI ranking): 13%</li>
-                <li>Strength of schedule: 7.75%</li>
-                <li>Top 10 wins: 4.5%</li>
-                <li>Road wins: 4.25%</li>
-                <li>Neutral court wins: 4.25%</li>
-                <li>Top 25 wins: 4%</li>
-                <li>Quadrant 2 record: 2.25%</li>
-                <li>Quadrant 4 record: 1.75%</li>
-                <li>Nonconference strength of schedule: 1.25%</li>
-                <li>Awful (NET sub-200) losses: 0.25%</li>
+                <li>Winning percentage: 22%</li>
+                <li>Power ranking (average of KenPom, BPI, and T-Rank ranking): 20%</li>
+                <li>Resume ranking (average of WAB, SOR, and KPI ranking): 18.5%</li>
+                <li>Strength of schedule: 13%</li>
+                <li>Quadrant 1 record: 11.3%</li>
+                <li>Top 25 wins: 6.3%</li>
+                <li>Quadrant 2 record: 2.5%</li>
+                <li>Top 10 wins: 1.8%</li>
+                <li>Quadrant 4 record: 1.5%</li>
+                <li>Road wins: 1.3%</li>
+                <li>Nonconference strength of schedule: 1.3%</li>
+                <li>Neutral court wins: 0.5%</li>
             </ul>
             <br>
             <p>I arrived at the values for these weights through my own research and iterative testing with different combinations. Obviously, there is some overlap, so a win against a top 10 team will boost a team's score for both the Top 10 wins factor and the Top 25 wins factor, etc. The nitty-gritty of how this works is that a team's score for each factor is on a scale of 0 to 1, where 0 is near the lowest value a tournament-viable team would have on average (for example, 0 wins against top 25 teams translates to 0.0 for this factor) and 1 is the value a top-end team's resume would have (5 wins against top 25 teams translates to 1.0). The score for each factor is then multiplied by the factor's weight. Adding all those values up produces a team's total resume score from 0 to 1.</p>
@@ -75,17 +74,17 @@
             <br>
             <p>The corresponding factors for the women's bracket:</p>
             <ul>
-                <li>NET ranking: 23.5%</li>
-                <li>Quadrant 1 record: 17.5%</li>
-                <li>Quadrant 3 record: 11%</li>
-                <li>Quadrant 2 record: 9%</li>
-                <li>Awful (NET sub-200) losses: 8%</li>
-                <li>Road wins: 7%</li>
-                <li>Top 25 wins: 7%</li>
-                <li>Winning percentage: 6%</li>
-                <li>Neutral court wins: 5%</li>
-                <li>Bad (Q2 and below) losses: 4.5%</li>
-                <li>Top 10 wins: 1.5%</li>
+                <li>NET ranking: 30.6%</li>
+                <li>Quadrant 1 record: 21%</li>
+                <li>Neutral court wins: 9.6%</li>
+                <li>Quadrant 3 record: 9.1%</li>
+                <li>Winning percentage: 8.5%</li>
+                <li>Strength of schedule: 8.1</li>
+                <li>Top 10 wins: 5.0%</li>
+                <li>Road wins: 4.6%</li>
+                <li>Quadrant 2 record: 3.0%</li>
+                <li>Awful (NET sub-200) losses: 0.3%</li>
+                <li>Nonconference strength of schedule: 0.2%</li>
             </ul>
             <br>
             <p>Unfortunately, power rating stats are less readily available on the women's side, and I'm unclear on which the NCAA considers, if any. The NET is a decent enough approximation, but in general, the weights here are not as finely tuned as they are on the men's side, mostly due to lack of data.</p>

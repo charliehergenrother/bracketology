@@ -539,8 +539,8 @@ class Scraper:
             f.write('"' + win_string + '","' + loss_string + '"\n')
     
     #save each team's projected seed for make_teams_pages.py
-    #param future: whether this is the future bracket rather than the current one
-    def output_seeds(self, builder, future):
+    #only for the current bracket, not the future one
+    def output_seeds(self, builder):
         seeds = dict()
         for name, team in builder.teams.items():
             seed = getattr(team, "seed", None)
@@ -549,8 +549,7 @@ class Scraper:
             elif isinstance(seed, int) and seed > 0:
                 seeds[name] = str(seed) + (" (play-in)" if team.play_in else "")
         sex = "men" if self.mens else "women"
-        which = "future" if future else "current"
-        with open("data/" + sex + "/" + self.year + "/seeds_" + which + ".json", "w") as f:
+        with open("data/" + sex + "/" + self.year + "/seeds_current.json", "w") as f:
             json.dump(seeds, f)
 
     #output an HTML resume page for all college basketball teams
@@ -845,11 +844,12 @@ def reverse_location(location):
         return "A"
     return "N"
 
-def simulate_one_tournament_game(team1, team2, team_kenpoms, scorer, results):
+#location is from team1's side: 'H' if team1 is at home, 'A' if team2 is
+def simulate_one_tournament_game(team1, team2, team_kenpoms, scorer, results, location='N'):
     if "/" in team2:
         team2 = simulate_one_tournament_game(team2.split("/")[0], team2.split("/")[1], team_kenpoms, scorer, results)
         results['teams'][team2]['ncaa_round'] = 1
-    win_prob = scorer.get_win_prob(team_kenpoms[team1]["rating"], team_kenpoms[team2]["rating"], 'N')
+    win_prob = scorer.get_win_prob(team_kenpoms[team1]["rating"], team_kenpoms[team2]["rating"], location)
     #print(round(win_prob*100, 2), end="% ")
     win_result = random.random()
     kenpom_change = random.random()
@@ -867,6 +867,20 @@ def simulate_tournament(builder, team_kenpoms, scorer, results=dict()):
     else:
         real_winners = {0: []} 
     winners = list()
+    #in the women's tournament, the top four seeds in each region host the first two rounds
+    hosts = set()
+    if not builder.mens:
+        hosts = {builder.regions[region_num][seed] for region_num in range(4) for seed in range(1, 5)}
+
+    def play(team_1, team_2):
+        location = 'N'
+        if len(winners) < 48:   #first or second round
+            if team_1 in hosts:
+                location = 'H'
+            elif team_2 in hosts:
+                location = 'A'
+        return simulate_one_tournament_game(team_1, team_2, team_kenpoms, scorer, results, location)
+
     for region_num in [0, 3, 1, 2]:
         for seed in [1, 8, 5, 4, 6, 3, 7, 2]:
             team_1 = builder.regions[region_num][seed]
@@ -888,7 +902,7 @@ def simulate_tournament(builder, team_kenpoms, scorer, results=dict()):
             elif team_2 in real_winners[0]:
                 winners.append(team_2)
             else:
-                winners.append(simulate_one_tournament_game(team_1, team_2, team_kenpoms, scorer, results))
+                winners.append(play(team_1, team_2))
             results['teams'][winners[-1]]['ncaa_round'] = 2
             #print(winners[-1])
     index = 0
@@ -900,30 +914,30 @@ def simulate_tournament(builder, team_kenpoms, scorer, results=dict()):
             elif winners[index + 1] in real_winners[1]:
                 winners.append(winners[index + 1])
             else:
-                winners.append(simulate_one_tournament_game(winners[index], winners[index + 1], team_kenpoms, scorer, results))
+                winners.append(play(winners[index], winners[index + 1]))
         elif len(winners) < 56 and 2 in real_winners:
             if winners[index] in real_winners[2]:
                 winners.append(winners[index])
             elif winners[index + 1] in real_winners[2]:
                 winners.append(winners[index + 1])
             else:
-                winners.append(simulate_one_tournament_game(winners[index], winners[index + 1], team_kenpoms, scorer, results)) 
+                winners.append(play(winners[index], winners[index + 1])) 
         elif len(winners) < 60 and 3 in real_winners:
             if winners[index] in real_winners[3]:
                 winners.append(winners[index])
             elif winners[index + 1] in real_winners[3]:
                 winners.append(winners[index + 1])
             else:
-                winners.append(simulate_one_tournament_game(winners[index], winners[index + 1], team_kenpoms, scorer, results)) 
+                winners.append(play(winners[index], winners[index + 1])) 
         elif len(winners) < 62 and 4 in real_winners:
             if winners[index] in real_winners[4]:
                 winners.append(winners[index])
             elif winners[index + 1] in real_winners[4]:
                 winners.append(winners[index + 1])
             else:
-                winners.append(simulate_one_tournament_game(winners[index], winners[index + 1], team_kenpoms, scorer, results)) 
+                winners.append(play(winners[index], winners[index + 1])) 
         else:
-            winners.append(simulate_one_tournament_game(winners[index], winners[index + 1], team_kenpoms, scorer, results)) 
+            winners.append(play(winners[index], winners[index + 1])) 
         if len(winners) == 63:
             results['teams'][winners[-1]]['ncaa_round'] = 7
         elif len(winners) >= 61:
@@ -993,7 +1007,7 @@ def break_tie(teams, win_dict, scorer, simmed_kenpoms, season_days, days_left):
             else:
                 continue
     if len(sorted_teams) > 1: #recursed all the way down the seed list, no way to break tie
-        sorted_teams.sort(key=lambda x: scorer.get_NET_estimate(scorer.teams[x["name"]].NET, simmed_kenpoms[x["name"]]["rank"], season_days, days_left), reverse=True)
+        sorted_teams.sort(key=lambda x: scorer.get_NET_estimate(scorer.teams[x["name"]].NET, simmed_kenpoms[x["name"]]["rank"], season_days, days_left))
         return_order += sorted_teams
     return return_order
 
@@ -1192,6 +1206,17 @@ def simulate_conference_tournaments(scorer, builder, simmed_kenpoms, results, se
         results['teams'][builder.conference_winners[conference]]["ctourn_winner"] = True
     return conf_reg_winners
 
+#take a game that was just simulated off the opponent's schedule, so it isn't played twice.
+#match on date, or on location if the two pages give different dates. if neither matches,
+#leave the schedule alone
+def remove_from_schedule(opp_team, team, game, opp_location):
+    schedule = opp_team.future_games
+    for key, value in (("date", game["date"]), ("location", opp_location)):
+        for index, future_game in enumerate(schedule):
+            if future_game["opponent"] == team and future_game[key] == value:
+                opp_team.future_games = schedule[:index] + schedule[index+1:]
+                return
+
 #run one simulation of the rest of the college basketball season
 def simulate_games(scorer, builder, weights, simmed_kenpoms, season_days, days_left):
     results = {'tournament': list(), 'final_four': list(), 'champion': list(), 'conference': dict(), 'teams': dict()}
@@ -1211,16 +1236,6 @@ def simulate_games(scorer, builder, weights, simmed_kenpoms, season_days, days_l
                 else:
                     scorer.teams[team].conference_losses += 1
         for game in scorer.teams[team].future_games:
-            game_exists = False
-            for existing_game in scorer.teams[team].games:
-                if existing_game.date != "10-10":   #previously simulated game
-                    break
-                if existing_game.opponent == game['opponent'] and \
-                        existing_game.location == game['location']:
-                    game_exists = True
-                    break
-            if game_exists: 
-                continue
             opponent = game['opponent']
             opp_kenpom = simmed_kenpoms[opponent]
             win_prob = scorer.get_win_prob(team_kenpom['rating'], opp_kenpom['rating'], game['location'])
@@ -1241,14 +1256,7 @@ def simulate_games(scorer, builder, weights, simmed_kenpoms, season_days, days_l
                     scorer.teams[opponent].conference_wins += 1
             scorer.teams[team].games.add(new_game)
             scorer.teams[opponent].games.add(opp_game)
-            for index, future_game in enumerate(scorer.teams[opponent].future_games):
-                if future_game['opponent'] == team and future_game['location'] == opp_game.location:
-                    break
-            try:
-                scorer.teams[opponent].future_games = scorer.teams[opponent].future_games[:index] + \
-                    scorer.teams[opponent].future_games[index+1:]
-            except IndexError:
-                scorer.teams[opponent].future_games = scorer.teams[opponent].future_games[:index]
+            remove_from_schedule(scorer.teams[opponent], team, game, opp_game.location)
         simmed_kenpoms[team] = team_kenpom
         wins = sum([game.team_score > game.opp_score for game in scorer.teams[team].games])
         results['teams'][team] = {
@@ -2307,7 +2315,8 @@ def main():
         scorer.build_scores(weights)
         builder.select_seed_and_print_field()
         builder.build_bracket()
-        scraper.output_seeds(builder, future)
+        if not future:
+            scraper.output_seeds(builder)
         if scraper.outputfile:
             scorer.outputfile = scraper.outputfile
             scorer.output_scores()

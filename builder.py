@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 
-from itertools import permutations
+from itertools import combinations, permutations, product
 from datetime import date
 import math
 
 AUTO_MAXES = {"2020": 32, "2021": 31, "2022": 32, "2023": 32, "2024": 32, "2025": 31, "2026": 31, "2027": 32}
 NUMBER_TEAMS = {"2020": 68, "2021": 68, "2022": 68, "2023": 68, "2024": 68, "2025": 68, "2026": 68, "2027": 76}
 TEAM_COORDINATES_FILE = "lib/team_locations.txt"
+MAX_REGION_GAP = 6      #largest allowed difference between regions' top four overall seeds, added up
 
 #class to build a bracket from resume ratings of college basketball teams
 class Builder:
@@ -26,6 +27,9 @@ class Builder:
         self.conference_winners = cw
         self.reverse_team_dict = rtd
         self.first_weekend_coords = dict()
+        self.site_coords = None
+        #starting in 2027, the women place their top 16 teams in a strict S-curve
+        self.s_curve = not self.mens and int(self.year) >= 2027
         self.future = fu
         self.monte_carlo = mc
         return
@@ -161,12 +165,12 @@ class Builder:
     #param team: name of team to attempt to place
     #param region_num: region number (0-3) to try to place the team in
     #param seed_num: seed number (1-16) to try to place the team in
-    def check_rules(self, team, region_num, seed_num, for_play_in=False):
+    def check_rules(self, team, region_num, seed_num):
         if team == "":
             return True
         if "/" in team:
-            return (self.check_rules(team.split("/")[0], region_num, seed_num, for_play_in) and \
-                    self.check_rules(team.split("/")[1], region_num, seed_num, for_play_in))
+            return (self.check_rules(team.split("/")[0], region_num, seed_num) and \
+                    self.check_rules(team.split("/")[1], region_num, seed_num))
         
         team_conference = self.teams[team].conference
         if self.mens and seed_num > 4:   #men's teams can't play at their home court
@@ -175,17 +179,21 @@ class Builder:
             for site in [first_weekend_site, region_site]:
                 #TODO I don't think women can play at their regional site either...
                 if team in self.ineligible_sites[site]:
+                    self.broken_rule = team + " can't play in " + site
                     if self.verbose:
                         print(team, "can't play in", site, "you silly goose")
                     return False
 
         #the top four teams from a conference must be in different regions if they are on the top four seed lines
-        if self.conferences[team_conference].index(team) < 4 and seed_num <= 4:
+        #the women dropped this rule starting in 2027
+        separate_top_four = self.mens or int(self.year) < 2027
+        if separate_top_four and self.conferences[team_conference].index(team) < 4 and seed_num <= 4:
             for test_team in self.conferences[team_conference][:3]:
                 if test_team == team:
                     continue
                 try:
                     if self.teams[test_team].region == region_num and self.teams[test_team].seed <= 4:
+                        self.broken_rule = team + " and " + test_team + " are top-four teams from one conference"
                         if self.verbose:
                             print("multiple top four teams can't all go here", region_num, self.conferences[team_conference])
                         return False
@@ -218,25 +226,32 @@ class Builder:
                         if game['opponent'] == team:
                             game_count += 1
 
+            #the S-curve places the top 16 without regard to conference, so these rules can't apply between them
+            if self.s_curve and seed_num <= 4 and self.teams[test_team].seed <= 4:
+                continue
+
             if self.teams[test_team].seed + seed_num == 17: #first round matchup
+                self.broken_rule = team + " and " + test_team + " meet in the first round (same conference)"
                 if self.verbose:
                     print("teams are meeting too early in this region", region_num, team, test_team)
                 return False
-            #TODO BUG: when we check if a play in team can go in a spot, this works correctly.
-            #The rules about meeting too early are waived.
-            #However, when we check if the better team can play a play in team, this works incorrectly.
-            #The team object doesn't have that information.
+            #the NCAA may relax its principles for a conference with multiple teams among the last 12
+            #at-large teams in the Opening Round. we only relax the two rules below
+            if team_conference in self.relaxed_conferences:
+                continue
             if game_count >= 2:     #sweet 16 matchup
                 for seed_set in [[1, 16, 8, 9], [5, 12, 4, 13], [6, 11, 3, 14], [7, 10, 2, 15]]:
-                    if self.teams[test_team].seed in seed_set and seed_num in seed_set and not for_play_in \
+                    if self.teams[test_team].seed in seed_set and seed_num in seed_set \
                             and self.teams[test_team].seed != seed_num:
+                        self.broken_rule = team + " and " + test_team + " can meet before the Sweet 16"
                         if self.verbose:
                             print("teams are meeting tooo early in this region", region_num, team, test_team)
                         return False
             if game_count >= 3:     #elite 8 matchup
                 for seed_set in [[1, 16, 8, 9, 5, 12, 4, 13], [6, 11, 3, 14, 7, 10, 2, 15]]:
-                    if self.teams[test_team].seed in seed_set and seed_num in seed_set and not for_play_in \
+                    if self.teams[test_team].seed in seed_set and seed_num in seed_set \
                             and self.teams[test_team].seed != seed_num:
+                        self.broken_rule = team + " and " + test_team + " can meet before the Elite 8"
                         if self.verbose:
                             print("teams are meeting toooo early in this region", region_num, team, test_team)
                         return False
@@ -245,12 +260,14 @@ class Builder:
         if 17 - seed_num in self.regions[region_num]:
             for game in self.teams[team].games:
                 if game.opponent == self.regions[region_num][17 - seed_num]:
+                    self.broken_rule = team + " has a first-round rematch"
                     if self.verbose:
                         print("regular season rematch in the first round")
                     return False
         if self.future and 17 - seed_num in self.regions[region_num]:
             for game in self.teams[team].future_games:
                 if game['opponent'] == self.regions[region_num][17 - seed_num]:
+                    self.broken_rule = team + " has a first-round rematch"
                     if self.verbose:
                         print("regular season rematch in the first round")
                     return False
@@ -292,15 +309,10 @@ class Builder:
     #check a permutation of four teams to see if the bracket can accept it
     #param perm: permutation of four teams on the same seed line
     #param seed_num: seed of teams
-    def check_perm(self, perm, seed_num, team="", for_play_in=False):
-        play_in = dict()
+    def check_perm(self, perm, seed_num):
         for counter, perm_team in enumerate(perm):
-            if perm_team and (team == perm_team or "/" in perm_team) and for_play_in:
-                if not self.check_rules(perm_team, counter, seed_num, True):
-                    return False
-            else:
-                if not self.check_rules(perm_team, counter, seed_num, False):
-                    return False
+            if not self.check_rules(perm_team, counter, seed_num):
+                return False
         return True
 
     #insert a permutation of four teams into the bracket
@@ -385,49 +397,180 @@ class Builder:
                         possible_sites[possible_sites.index(site)] = ""
         return order
 
-    #when rebalancing regions after placing 4 seeds, calculate scores for each region
-    #param sorted_teams: teams sorted by score, for determining a team's rank in the seed list
-    #returns: list of four numbers corresponding to the four region scores
-    def get_region_scores(self, sorted_teams):
-        scores = list()
-        for region in self.regions:
-            region_score = 0
-            for seed in region:
-                if seed == "score":
-                    continue
-                region_score += sorted_teams.index(region[seed])
-            region["score"] = region_score
-            scores.append(region_score)
-        return scores
+    #trade two teams on the same seed line, along with their first weekend sites if they're top-four seeds
+    #param seed_num: seed line of both teams
+    #param region_1, region_2: region numbers to trade between
+    def swap_regions(self, seed_num, region_1, region_2):
+        self.regions[region_1][seed_num], self.regions[region_2][seed_num] = \
+                self.regions[region_2][seed_num], self.regions[region_1][seed_num]
+        for region_num in [region_1, region_2]:
+            for team in self.regions[region_num][seed_num].split("/"):
+                self.teams[team].region = region_num
+        if seed_num < 5:
+            site_1 = self.first_weekend_num_to_name[region_1][seed_num]
+            site_2 = self.first_weekend_num_to_name[region_2][seed_num]
+            index_1 = self.first_weekend_name_to_num[site_1].index([region_1, seed_num])
+            index_2 = self.first_weekend_name_to_num[site_2].index([region_2, seed_num])
+            self.first_weekend_name_to_num[site_1][index_1] = [region_2, seed_num]
+            self.first_weekend_name_to_num[site_2][index_2] = [region_1, seed_num]
+            self.first_weekend_num_to_name[region_1][seed_num] = site_2
+            self.first_weekend_num_to_name[region_2][seed_num] = site_1
 
-    #check if teams need to be rearranged to ensure equal-ish quality, do it if so
-    #param sorted_teams: teams sorted by score, for determining a team's rank in the seed list
-    def ensure_region_balance(self, sorted_teams):
-        scores = self.get_region_scores(sorted_teams)
-        bad_perms = list()
-        while max(scores) > min(scores) + 5:
-            if self.verbose:
-                print("have to rearrange regions, one is too strong/weak")
-            if 4 not in self.regions[0]:
-                #couldn't find one that worked. eh. we tried.
-                self.save_and_print_perm(4, bad_perms[0], sites)
-                break
-            teams_to_fix, sites = self.delete_and_save_seed(4)
-            bad_perms.append(tuple(teams_to_fix))
-            found_perm = False
-            for perm in permutations(teams_to_fix):
-                if perm in bad_perms:
+    #list the rules broken in one region
+    def region_failures(self, region_num):
+        failures = list()
+        for seed_num, team in self.regions[region_num].items():
+            if not self.check_rules(team, region_num, seed_num):
+                failures.append((region_num, seed_num, self.broken_rule))
+        return failures
+
+    #the region a top-16 team belongs in: seed lines 1 and 3 run through the regions in order, 2 and 4 backward
+    #param overall_seed: place on the seed list, 1 through 16
+    def s_curve_region(self, overall_seed):
+        line, place = divmod(overall_seed - 1, 4)
+        return place if line % 2 == 0 else 3 - place
+
+    #find one or two same-line swaps that leave fewer broken rules than we have now, and make them
+    #param failures: list of broken rules for each region
+    #param depth: how many swaps we're allowed to use
+    #param target: number of broken rules we have to get below
+    def improve_bracket(self, failures, depth, target):
+        #lowest seeds move first. 1 seeds never move, so they keep their regional sites
+        #on the S-curve, the top 16 never move
+        for seed_num in range(16, 4 if self.s_curve else 1, -1):
+            for region_1, region_2 in combinations(range(4), 2):
+                if not (failures[region_1] or failures[region_2]):
                     continue
-                if self.check_perm(perm, 4, "", False):
-                    self.save_and_print_perm(4, perm, sites)
-                    found_perm = True
-                    break
-            if not found_perm:
-                bad_perms = [bad_perms[0]]
-                continue
-            scores = self.get_region_scores(sorted_teams)
-        for region in self.regions:
-            del region["score"]
+                if seed_num not in self.regions[region_1] or seed_num not in self.regions[region_2]:
+                    continue
+                self.swap_regions(seed_num, region_1, region_2)
+                new_failures = list(failures)
+                new_failures[region_1] = self.region_failures(region_1)
+                new_failures[region_2] = self.region_failures(region_2)
+                if sum(map(len, new_failures)) < target:
+                    return new_failures
+                if depth > 1:
+                    result = self.improve_bracket(new_failures, depth - 1, target)
+                    if result:
+                        return result
+                self.swap_regions(seed_num, region_1, region_2)
+        return None
+
+    #the placement code only checks the seed lines it's working on, so a reshuffle can break a rule for
+    #a team placed earlier. recheck the whole bracket and swap teams on the same seed line until it passes
+    def repair_bracket(self):
+        failures = [self.region_failures(region_num) for region_num in range(4)]
+        while any(failures):
+            target = sum(map(len, failures))
+            better = self.improve_bracket(failures, 1, target) or self.improve_bracket(failures, 2, target)
+            if not better:
+                break
+            failures = better
+        if not self.monte_carlo:
+            for region_num, seed_num, rule in [failure for region in failures for failure in region]:
+                print("WARNING: bracket rule broken (" + str(seed_num) + " seed, " + \
+                        self.region_num_to_name[region_num] + " region): " + rule)
+
+    #great-circle distance in miles from a team's campus to a site
+    def miles_to_site(self, team, site):
+        if self.site_coords is None:
+            self.site_coords = dict()
+            with open("lib/men/" + self.year + "/site_locations.txt") as f:
+                for line in f:
+                    latitude = float(line[line.find("[")+1:line.find(" N, ")-1])
+                    longitude = float(line[line.find(" N, ")+4:line.find(" W]")-1])
+                    self.site_coords[line[:line.find("[")]] = (math.radians(latitude), math.radians(longitude))
+        latitude = math.radians(self.teams[team].latitude)
+        longitude = math.radians(self.teams[team].longitude)
+        site_latitude, site_longitude = self.site_coords[site]
+        haversine = math.sin((site_latitude - latitude)/2)**2 + \
+                math.cos(latitude)*math.cos(site_latitude)*math.sin((site_longitude - longitude)/2)**2
+        return 2*3959*math.asin(math.sqrt(haversine))
+
+    #extra miles traveled if the top-four seed on seed_num in from_region moves to region
+    def added_travel(self, seed_num, from_region, region):
+        if from_region == region:
+            return 0
+        #the team keeps its first weekend site, so only its regional changes
+        team = self.regions[from_region][seed_num]
+        miles = self.miles_to_site(team, self.region_num_to_name[region]) - \
+                self.miles_to_site(team, self.region_num_to_name[from_region])
+        #the lower seeds in its pod stay in their region, so their first weekend site changes
+        old_site = self.first_weekend_num_to_name[region][seed_num]
+        new_site = self.first_weekend_num_to_name[from_region][seed_num]
+        for pod_seed, matchup in self.regions[region].items():
+            if pod_seed > 4 and self.get_host_seed(pod_seed) == seed_num:
+                pod_teams = matchup.split("/")    #only one opening round team gets there, so average them
+                miles += sum(self.miles_to_site(x, new_site) - self.miles_to_site(x, old_site) \
+                        for x in pod_teams) / len(pod_teams)
+        return miles
+
+    #rearrange one seed line
+    #param seed_num: seed line to rearrange
+    #param line: the four teams of that line, in the region order we want
+    def arrange_line(self, seed_num, line):
+        for region_num in range(4):
+            if self.regions[region_num][seed_num] != line[region_num]:
+                other = next(r for r in range(4) if self.regions[r][seed_num] == line[region_num])
+                self.swap_regions(seed_num, region_num, other)
+
+    #the overall seeds of each region's top four teams should add up to nearly the same number. if they don't,
+    #rearrange seed lines 2-4 in the way that adds the least travel and breaks no new rules
+    def balance_regions(self):
+        field = sorted([team for team in self.teams if self.teams[team].auto_bid or self.teams[team].at_large_bid], \
+                key=lambda x: self.teams[x].score, reverse=True)
+        rank = {team: index + 1 for index, team in enumerate(field)}
+        lines = {seed_num: [self.regions[r][seed_num] for r in range(4)] for seed_num in range(1, 5)}
+        totals = [sum(rank[lines[seed_num][r]] for seed_num in lines) for r in range(4)]
+        gap = max(totals) - min(totals)
+        if gap <= MAX_REGION_GAP:
+            return
+
+        #every order of each line. order[r] is the region whose team moves to region r
+        options = dict()
+        for seed_num in [2, 3, 4]:
+            options[seed_num] = list()
+            for order in permutations(range(4)):
+                #never move a team into a regional it's barred from
+                if any(order[r] != r and lines[seed_num][order[r]] in self.ineligible_sites[self.region_num_to_name[r]] \
+                        for r in range(4)):
+                    continue
+                travel = sum(self.added_travel(seed_num, order[r], r) for r in range(4))
+                moved = sum(order[r] != r for r in range(4))
+                options[seed_num].append((travel, moved, [rank[lines[seed_num][r]] for r in order], order))
+
+        balanced = list()
+        ones = [rank[team] for team in lines[1]]
+        for two, three, four in product(options[2], options[3], options[4]):
+            totals = [ones[r] + two[2][r] + three[2][r] + four[2][r] for r in range(4)]
+            if max(totals) - min(totals) <= MAX_REGION_GAP:
+                balanced.append((two[0] + three[0] + four[0], two[1] + three[1] + four[1], \
+                        two[3], three[3], four[3]))
+
+        #whether a region passes depends only on which teams it holds, so only check each combination once
+        cache = dict()
+        def broken_rules(orders, region_num):
+            key = (region_num,) + tuple(order[region_num] for order in orders)
+            if key not in cache:
+                for seed_num, order in zip([2, 3, 4], orders):
+                    self.arrange_line(seed_num, [lines[seed_num][r] for r in order])
+                cache[key] = len(self.region_failures(region_num))
+            return cache[key]
+
+        unchanged = [(0, 1, 2, 3)]*3
+        broken = sum(broken_rules(unchanged, r) for r in range(4))
+        best = unchanged
+        for travel, moved, *orders in sorted(balanced):
+            if sum(broken_rules(orders, r) for r in range(4)) <= broken:
+                best = orders
+                break
+        for seed_num, order in zip([2, 3, 4], best):
+            self.arrange_line(seed_num, [lines[seed_num][r] for r in order])
+        if best != unchanged:
+            return
+
+        if not self.monte_carlo:
+            print("WARNING: couldn't balance the regions; the gap between strongest and weakest is " + str(gap))
 
     def teams_played(self, team_1, team_2):
         for game in self.teams[team_1].games:
@@ -478,7 +621,7 @@ class Builder:
             region_order = self.get_region_order(matchup[0], seeds[index*2])
             save_team, region_num = self.find_team_spot(matchup_teams, \
                 self.get_region_num(seeds[index*2], region_order[0], region_order), seeds[index*2],\
-                region_order, True)
+                region_order)
             if region_num != -1:
                 self.place_team(region_num, seeds[index*2], matchup_teams)
                 if self.verbose:
@@ -505,15 +648,14 @@ class Builder:
     #param region_num: region number (0-3) to try to place the team in
     #param seed_num: seed number (1-16) to try to place the team in
     #param region_order: ordered list of a team's region preferences
-    #param for_play_in: whether this team is actually two teams that are matched up in a play-in game
     #returns: the team if we weren't able to place it, the region_num if we were
-    def find_team_spot(self, team, region_num, seed_num, region_order, for_play_in):
+    def find_team_spot(self, team, region_num, seed_num, region_order):
         save_team = ()
         bad_regions = set()
         check_switch = False
         orig_region_num = region_num
         
-        while not self.check_rules(team, region_num, seed_num, for_play_in):
+        while not self.check_rules(team, region_num, seed_num):
             if len(save_team):
                 return save_team, -1
             if self.verbose:
@@ -528,14 +670,10 @@ class Builder:
                 if self.verbose:
                     print('already this seed in', str(region_num))
                 new_team = self.regions[region_num][seed_num]
-                if "/" in new_team:
-                    new_for_play_in = True
-                else:
-                    new_for_play_in = False
-                if check_switch and self.check_rules(team, region_num, seed_num, for_play_in) and \
-                        self.check_rules(new_team, orig_region_num, seed_num, new_for_play_in):
+                if check_switch and self.check_rules(team, region_num, seed_num) and \
+                        self.check_rules(new_team, orig_region_num, seed_num):
                     self.regions[orig_region_num][seed_num] = new_team
-                    if new_for_play_in:
+                    if "/" in new_team:
                         self.teams[new_team.split('/')[0]].region = orig_region_num
                         self.teams[new_team.split('/')[1]].region = orig_region_num
                     else:
@@ -586,7 +724,7 @@ class Builder:
                     self.teams[team].seed = -1
                 found_perm = False
                 for perm in permutations(teams_to_fix):
-                    if self.check_perm(perm, seed_num, team, for_play_in):
+                    if self.check_perm(perm, seed_num):
                         self.save_and_print_perm(seed_num, perm, sites)
                         region_num = perm.index(team)
                         found_perm = True
@@ -595,13 +733,13 @@ class Builder:
                 #if no permutation works, work backward through the seed list trying every permutation of those seeds as well as ours
                 if not found_perm:
                     found_perm, save_team, region_num = self.try_reorganize(team, seed_num, reorg_seed, teams_to_fix, \
-                            sites, for_play_in)
+                            sites)
                     if save_team:
                         break
         return save_team, region_num
 
     #recurse up the seed list, trying to brute-force a fix to fit all of the teams in the bracket
-    def try_reorganize(self, team, seed_num, reorg_seed, teams_to_fix, sites, for_play_in):
+    def try_reorganize(self, team, seed_num, reorg_seed, teams_to_fix, sites):
         tries = 0
         curr_reorg_max = 3  #lowest-numbered seed to try reorganizing
         while True:
@@ -640,13 +778,13 @@ class Builder:
                     for perm in permutations(teams_to_fix):
                         if self.verbose:
                             print(perm)
-                        if self.check_perm(perm, seed_num, team, for_play_in):
+                        if self.check_perm(perm, seed_num):
                             self.save_and_print_perm(seed_num, perm, [])
                             return False, [team, seed_num], -1
                     
                     #oops, we messed up the bracket such that we can't fit the original teams back in. hopefully we can fix it.
                     found_perm, second_save_team, region_num = self.try_reorganize(teams_to_fix[0], seed_num, reorg_seed, teams_to_fix, \
-                            sites, for_play_in)
+                            sites)
                     if found_perm:
                         return False, [team, seed_num], -1
                     raise IndexError
@@ -654,14 +792,15 @@ class Builder:
                 return False, [team, seed_num], -1
             if self.verbose:
                 print('trying the next seed up', reorg_seed)
+            original_line = [region.get(reorg_seed, "") for region in self.regions]
             other_teams_to_fix, other_sites = self.delete_and_save_seed(reorg_seed)
             perm_to_save = list()
             for other_perm in permutations(other_teams_to_fix):
-                if self.check_perm(other_perm, reorg_seed, "", for_play_in):
+                if self.check_perm(other_perm, reorg_seed):
                     self.save_and_print_perm(reorg_seed, other_perm, other_sites)
                     perm_to_save = other_perm
                     for perm in permutations(teams_to_fix):
-                        if self.check_perm(perm, seed_num, team, for_play_in):
+                        if self.check_perm(perm, seed_num):
                             self.save_and_print_perm(seed_num, perm, sites)
                             region_num = perm.index(team)
                             return True, [], region_num
@@ -670,10 +809,8 @@ class Builder:
             if perm_to_save:
                 self.save_and_print_perm(reorg_seed, perm_to_save, other_sites)
             else:
-                print(self.regions)
-                print(teams_to_fix, seed_num)
-                print(other_teams_to_fix, reorg_seed)
-                raise IndexError
+                #no order of this line passes right now. put it back; repair_bracket checks it at the end
+                self.save_and_print_perm(reorg_seed, original_line, other_sites)
         return True, [], region_num
 
     #actually place a team in the bracket after finding a spot for it
@@ -831,11 +968,14 @@ class Builder:
 
         #traverse seed list, placing teams in bracket as you go
         sorted_teams = sorted(self.teams, key=lambda x: self.teams[x].score, reverse=True)
+
+        #conferences with two or more of the last 12 at-large teams
+        last_at_large = [self.teams[team].conference for team in sorted_teams if self.teams[team].at_large_bid][-12:]
+        self.relaxed_conferences = {conf for conf in last_at_large if last_at_large.count(conf) >= 2}
         team_index = 0
         while team_index < len(sorted_teams):
             team = sorted_teams[team_index]
             team_conference = self.teams[team].conference
-            for_play_in = False
             placing_saved_team = False
             if not (self.teams[team].auto_bid or self.teams[team].at_large_bid):
                 team_index += 1
@@ -894,12 +1034,26 @@ class Builder:
             if self.verbose:
                 print("placing", team, seed_num)
             
+            #on the S-curve, a top-16 team's spot depends only on where it is on the seed list
+            if self.s_curve and len(self.seed_list) <= 16 and not placing_saved_team:
+                region_num = self.s_curve_region(len(self.seed_list))
+                self.place_team(region_num, seed_num, team)
+                if seed_num == 1:
+                    self.choose_regional(team, seed_num, region_num)
+                self.choose_first_weekend(team, region_num, seed_num, team_index)
+                if self.teams[team].auto_bid:
+                    auto_count += 1
+                if self.teams[team].at_large_bid:
+                    at_large_count += 1
+                team_index += 1
+                continue
+
             #we had to move a play-in matchup down a seed
             if "/" in team:
                 region_order = self.get_region_order(team.split("/")[0], seed_num)
                 save_team, region_num = self.find_team_spot(team, \
                     self.get_region_num(seed_num, region_order[0], region_order), seed_num,\
-                    region_order, True)
+                    region_order)
                 if len(save_team):
                     saved_teams.append(save_team)
                 else:
@@ -934,7 +1088,7 @@ class Builder:
             region_num = self.get_region_num(seed_num, region_num, region_order)
 
             #follow the rules to place the team in the bracket
-            save_team, region_num = self.find_team_spot(team, region_num, seed_num, region_order, for_play_in)
+            save_team, region_num = self.find_team_spot(team, region_num, seed_num, region_order)
 
             if not placing_saved_team:
                 if self.teams[team].auto_bid:
@@ -973,9 +1127,17 @@ class Builder:
                     print("placed", save_team)
                 save_team = list()
 
-            #once all the top-four seeds are placed, make sure the regions are reasonably equal
-            #if team_index == 16:
-                #self.ensure_region_balance(sorted_teams)
+        #reshuffling the lower seeds can reorder seed lines 3 and 4, so put the S-curve back
+        if self.s_curve:
+            for seed_num in [2, 3, 4]:
+                line = [""]*4
+                for overall_seed in range(4*seed_num - 3, 4*seed_num + 1):
+                    line[self.s_curve_region(overall_seed)] = self.seed_list[overall_seed - 1][0]
+                self.arrange_line(seed_num, line)
+
+        self.repair_bracket()
+        if self.mens:
+            self.balance_regions()
 
         try:
             max_len = self.get_max_len()

@@ -24,7 +24,7 @@ def scrape_fanduel_conference():
             conference = line[:line.find(" Regular")]
             results[conference] = dict()
             continue
-        if conference and conference in line and "button" in line:
+        if conference and conference in line and "button" in line and "selection unavailable" not in line:
             line_items = line.split(",")
             team = line_items[1][1:]
             odds = line_items[2][1:line_items[2].find('"')]
@@ -330,7 +330,7 @@ def scrape_caesars():
     results = dict()
     results['championship'], results['final_four'] = scrape_caesars_main_list(ODDS_PATH + "cs champ")
     results['conference'] = scrape_caesars_conference()
-    #results['tournament'] = scrape_caesars_tournament()
+    results['tournament'] = scrape_caesars_tournament()
     return results
 
 def scrape_betmgm_main_list(oddsfile):

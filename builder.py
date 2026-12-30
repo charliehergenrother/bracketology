@@ -993,10 +993,11 @@ class Builder:
             return "Projected Selection Sunday Bracket"
         return "Projected Bracket (if the season ended today)"
 
-    def output_meta(self, f, styling_path=""):
+    def output_meta(self, f, title, styling_path=""):
         f.write('<!DOCTYPE html>\n\n')
         f.write('<html>\n')
         f.write('<head>\n')
+        f.write('  <title>' + title + '</title>\n')
         f.write('  <link rel="icon" type="image/x-icon" href="' + styling_path + 'assets/chergieball.ico">\n')
         f.write('  <link rel="stylesheet" href="' + styling_path + 'styling.css">\n')
         f.write('</head>\n\n')
@@ -1019,6 +1020,7 @@ class Builder:
         f.write('          <a href="' + styling_path + 'menresumes.html">Men\'s Resumes</a>\n')
         f.write('          <a href="' + styling_path + 'menschedule.html">Men\'s Schedule</a>\n')
         f.write('          <a href="' + styling_path + 'menprojections.html">Men\'s Projections</a>\n')
+        f.write('          <a href="' + styling_path + 'menteams.html">Men\'s Teams</a>\n')
         f.write('          <a href="' + styling_path + 'bestbets.html">Men\'s Best Bets</a>\n')
         f.write('        </div>\n')
         f.write('      </li>\n')
@@ -1030,6 +1032,7 @@ class Builder:
         f.write('          <a href="' + styling_path + 'womenresumes.html">Women\'s Resumes</a>\n')
         f.write('          <a href="' + styling_path + 'womenschedule.html">Women\'s Schedule</a>\n')
         f.write('          <a href="' + styling_path + 'womenprojections.html">Women\'s Projections</a>\n')
+        f.write('          <a href="' + styling_path + 'womenteams.html">Women\'s Teams</a>\n')
         f.write('        </div>\n')
         f.write('      </li>\n')
         f.write('      <li class="non_image_element link_element">\n')
@@ -1046,7 +1049,9 @@ class Builder:
             team_pages_path = "team_pages"
         else:
             team_pages_path = "team_pagesw"
-        self.output_meta(f)
+        title = "Men's " if self.mens else "Women's "
+        title += "Future Bracket" if self.future else "Bracket"
+        self.output_meta(f, title)
         self.output_link_row(f)
         f.write('<body>\n\n')
         f.write('<div class="title_row">\n')
@@ -1083,7 +1088,7 @@ class Builder:
                 f.write('<td>(' + str(seed_num) + ')</td>')
                 
                 if "/" not in team:
-                    f.write('<td><img class="team_logo" src=assets/' + team + '.png></img></td><td><a href="' + \
+                    f.write('<td><img class="team_logo" src=assets/' + team + '.webp></img></td><td><a href="' + \
                             team_pages_path + '/' + team + '.html">' + self.get_team_out(team) + '</a>')
                     if self.teams[team].auto_bid:
                         f.write("*")
@@ -1091,8 +1096,8 @@ class Builder:
                 else:
                     team1 = team.split("/")[0]
                     team2 = team.split("/")[1]
-                    f.write('<td><img class="tiny_logo" src=assets/' + team1 + '.png></img>' + \
-                            '<img class="tiny_logo" src=assets/' + team2 + '.png></img></td><td><a href="' + \
+                    f.write('<td><img class="tiny_logo" src=assets/' + team1 + '.webp></img>' + \
+                            '<img class="tiny_logo" src=assets/' + team2 + '.webp></img></td><td><a href="' + \
                             team_pages_path + '/' + team1 + '.html">' + self.get_team_out(team1) + '</a>')
                     if self.teams[team1].auto_bid:
                         f.write("*")
@@ -1124,7 +1129,7 @@ class Builder:
             if self.teams[team].at_large_bid:
                 at_large_counter += 1
                 if at_large_counter > AT_LARGE_MAX - 12:
-                    f.write('<td><img class="team_logo" src=assets/' + team + '.png></img></td><td><a href="' + \
+                    f.write('<td><img class="team_logo" src=assets/' + team + '.webp></img></td><td><a href="' + \
                             team_pages_path + '/' + team + '.html">' + self.get_team_out(team) + '</a> (' + self.teams[team].record + ')</td>')
                     if at_large_counter == AT_LARGE_MAX - 8:
                         f.write('</tr>\n')
@@ -1137,7 +1142,7 @@ class Builder:
                         f.write('      <tr class="bubble_row"><td><h4>First Four Out</h4></td>')
             elif not self.teams[team].auto_bid and team not in self.ineligible_teams:
                 bubble_counter += 1
-                f.write('<td><img class="team_logo" src=assets/' + team + '.png></img></td><td><a href="' + \
+                f.write('<td><img class="team_logo" src=assets/' + team + '.webp></img></td><td><a href="' + \
                         team_pages_path + '/' + team + '.html">' + self.get_team_out(team) + '</a> (' + self.teams[team].record + ')</td>')
                 if bubble_counter == 4:
                     f.write('</tr>\n')

@@ -538,10 +538,25 @@ class Scraper:
             win_string, loss_string = self.get_wins_losses_strings(scorer, builder, team)
             f.write('"' + win_string + '","' + loss_string + '"\n')
     
+    #save each team's projected seed for make_teams_pages.py
+    #param future: whether this is the future bracket rather than the current one
+    def output_seeds(self, builder, future):
+        seeds = dict()
+        for name, team in builder.teams.items():
+            seed = getattr(team, "seed", None)
+            if seed in ("FFO", "NFO"):
+                seeds[name] = seed
+            elif isinstance(seed, int) and seed > 0:
+                seeds[name] = str(seed) + (" (play-in)" if team.play_in else "")
+        sex = "men" if self.mens else "women"
+        which = "future" if future else "current"
+        with open("data/" + sex + "/" + self.year + "/seeds_" + which + ".json", "w") as f:
+            json.dump(seeds, f)
+
     #output an HTML resume page for all college basketball teams
     def output_resume_html(self, filename, scorer, builder):
         f = open(filename, "w")
-        builder.output_meta(f)
+        builder.output_meta(f, ("Men\'s " if builder.mens else "Women\'s ") + "Resumes")
         builder.output_link_row(f)
         f.write('<body>\n')
         f.write('<div class="table_container">\n')
@@ -592,7 +607,7 @@ class Scraper:
     #output an HTML page containing a schedule of tournament-relevant college basketball games
     def output_schedule_html(self, filename, scorer, builder):
         f = open(filename, "w")
-        builder.output_meta(f)
+        builder.output_meta(f, ("Men\'s " if builder.mens else "Women\'s ") + "Schedule")
         builder.output_link_row(f)
         f.write('<body>\n')
         f.write('<div class="schedule_block">\n')
@@ -685,7 +700,7 @@ class Scraper:
                         if gray:
                             f.write(' gray_row')
                         f.write('"><td>' + away_seed)
-                        f.write('<img class="team_logo" src=assets/' + away_team + '.png></img>')
+                        f.write('<img class="team_logo" src=assets/' + away_team + '.webp></img>')
                         if self.mens:
                             f.write('<a href="team_pages/' + away_team + '.html">')
                         else:
@@ -694,7 +709,7 @@ class Scraper:
                             f.write(scorer.teams[away_team].team_out + '</a> ' + location + ' ' + home_seed)
                         except KeyError: # New Haven
                             f.write("New Haven" + '</a > ' + location + ' ' + home_seed)
-                        f.write('<img class="team_logo" src=assets/' + home_team + '.png></img>')
+                        f.write('<img class="team_logo" src=assets/' + home_team + '.webp></img>')
                         if self.mens:
                             f.write('<a href="team_pages/' + home_team + '.html">')
                         else:
@@ -1483,10 +1498,10 @@ def output_team_html(mens, team, team_out, record, conference_record, team_resul
         if not os.path.exists("./team_pagesw/"):
             os.makedirs("./team_pagesw/")
         f = open("./team_pagesw/" + team + ".html", "w")
-    builder.output_meta(f, "../")
+    builder.output_meta(f, team_out + (" Men's" if mens else " Women's") + " Basketball", "../")
     builder.output_link_row(f, "../")
     f.write('<div class="title_row_team">\n')
-    f.write('  <img class="team_page_logo" src=../assets/' + team + '.png></img><h1>' + team_out + \
+    f.write('  <img class="team_page_logo" src=../assets/' + team + '.webp></img><h1>' + team_out + \
         ' (' + record + ', ' + conference_record + ' ' + builder.teams[team].conference + ')</h1>\n')
     f.write('</div>\n')
     f.write('<div class="oddsbox_row">\n')
@@ -1971,7 +1986,7 @@ def run_monte_carlo(simulations, scorer, builder, mens, weightfile, mc_outputfil
         
         if mc_output_html:
             f = open(mc_output_html, "w")
-            builder.output_meta(f)
+            builder.output_meta(f, ("Men\'s " if builder.mens else "Women\'s ") + "Projections")
             builder.output_link_row(f, "")
             f.write('<body>\n')
             f.write('<div class="table_container">\n')
@@ -1989,9 +2004,9 @@ def run_monte_carlo(simulations, scorer, builder, mens, weightfile, mc_outputfil
 
             for team in sorted(all_results, key=lambda x: all_results[x]['championship'], reverse=True):
                 if builder.mens:
-                    f.write('    <tr><td><img class="tiny_logo" src="assets/' + team + '.png"/><a href="team_pages/' + team + '.html">' + scorer.teams[team].team_out + '</a></td>')
+                    f.write('    <tr><td><img class="tiny_logo" src="assets/' + team + '.webp"/><a href="team_pages/' + team + '.html">' + scorer.teams[team].team_out + '</a></td>')
                 else:
-                    f.write('    <tr><td><img class="tiny_logo" src="assets/' + team + '.png"/><a href="team_pagesw/' + team + '.html">' + scorer.teams[team].team_out + '</a></td>')
+                    f.write('    <tr><td><img class="tiny_logo" src="assets/' + team + '.webp"/><a href="team_pagesw/' + team + '.html">' + scorer.teams[team].team_out + '</a></td>')
                 f.write('<td>' + str(results["teams"][team]["ncaa_seed"]) + '</td>')
                 for outcome_string in ['first_round', 'second_round', 'sweet_sixteen', 'elite_eight', 'final_four', 'ncg', 'championship']:
                     outcome_percentage = round(all_results[team][outcome_string]*100/simulations, 2)
@@ -2191,7 +2206,7 @@ def run_monte_carlo(simulations, scorer, builder, mens, weightfile, mc_outputfil
 
     if mc_output_html:
         f = open(mc_output_html, "w")
-        builder.output_meta(f)
+        builder.output_meta(f, ("Men\'s " if builder.mens else "Women\'s ") + "Projections")
         builder.output_link_row(f, "")
         f.write('<body>\n')
         f.write('<div class="table_container">\n')
@@ -2210,9 +2225,9 @@ def run_monte_carlo(simulations, scorer, builder, mens, weightfile, mc_outputfil
         f.write('    <tbody>\n')
         for index, team in enumerate(sorted(made_tournament, key=lambda x: sum(team_seeds[x])/made_tournament[x])):
             if mens:
-                f.write('    <tr><td><img class="tiny_logo" src="assets/' + team + '.png"/><a href="team_pages/' + team + '.html">' + scorer.teams[team].team_out + '</a></td>')
+                f.write('    <tr><td><img class="tiny_logo" src="assets/' + team + '.webp"/><a href="team_pages/' + team + '.html">' + scorer.teams[team].team_out + '</a></td>')
             else:
-                f.write('    <tr><td><img class="tiny_logo" src="assets/' + team + '.png"/><a href="team_pagesw/' + team + '.html">' + scorer.teams[team].team_out + '</a></td>')
+                f.write('    <tr><td><img class="tiny_logo" src="assets/' + team + '.webp"/><a href="team_pagesw/' + team + '.html">' + scorer.teams[team].team_out + '</a></td>')
             f.write('<td>' + str(round(sum(team_seeds[team])/made_tournament[team], 2)) + '</td>')
             for outcome_string in ['conference', 'auto_bid', 'tournament', 'first_round', 'second_round', 'sweet_sixteen', 'elite_eight', 'final_four', 'ncg', 'championship']:
                 try:
@@ -2292,6 +2307,7 @@ def main():
         scorer.build_scores(weights)
         builder.select_seed_and_print_field()
         builder.build_bracket()
+        scraper.output_seeds(builder, future)
         if scraper.outputfile:
             scorer.outputfile = scraper.outputfile
             scorer.output_scores()

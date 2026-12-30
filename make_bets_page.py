@@ -12,6 +12,7 @@ import json
 import math
 import os
 import sys
+from datetime import date
 
 from builder import Builder
 
@@ -43,7 +44,8 @@ TABLES = [
 
 STYLE = """
     .page { font-family: Arial; }
-    .page h1 { font-size: 22px; }
+    .page h1 { font-size: 22px; margin-bottom: 0; }
+    .page h4 { margin-top: 6px; }
     .page h2 { font-size: 18px; margin: 28px 0 8px; }
     .bets_table { border-collapse: collapse; width: 100%; }
     .bets_table th { text-align: left; }
@@ -132,8 +134,8 @@ def team_cell(team):
     name = html.escape(team_out(team))
     if os.path.exists("team_pages/" + team + ".html"):
         name = '<a href="team_pages/' + team + '.html">' + name + '</a>'
-    if os.path.exists("assets/" + team + ".png"):
-        name = '<img class="tiny_logo" src="assets/' + team + '.png"/> ' + name
+    if os.path.exists("assets/" + team + ".webp"):
+        name = '<img class="tiny_logo" src="assets/' + team + '.webp"/> ' + name
     return "<td>" + name + "</td>"
 
 
@@ -175,6 +177,7 @@ def main():
         f.write("  <style>" + STYLE + "  </style>\n</head>\n\n")
         Builder.output_link_row(None, f)    # same menu as the rest of the site
         f.write('<body>\n<div class="page">\n<h1>Men\'s Best Bets</h1>\n')
+        f.write('<h4>Updated: ' + date.today().strftime("%m/%d/%y") + '</h4>\n')    # as on the bracket pages
         for key, heading, extra in TABLES:
             write_table(f, bets[key], heading, extra)
         f.write('<p class="note">Model estimates, not betting advice. Odds change quickly. '

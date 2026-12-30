@@ -10,3 +10,4 @@ cp index.html men.html
 ./make_bets_sheet.py
 ./make_bets_page.py
 ./scraper.py -c 40000 -w -d excelPath/montecarlooutputw2027.csv -p womenprojections.html
+./make_teams_pages.py

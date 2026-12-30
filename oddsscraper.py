@@ -330,7 +330,7 @@ def scrape_caesars():
     results = dict()
     results['championship'], results['final_four'] = scrape_caesars_main_list(ODDS_PATH + "cs champ")
     results['conference'] = scrape_caesars_conference()
-    results['tournament'] = scrape_caesars_tournament()
+    #results['tournament'] = scrape_caesars_tournament()
     return results
 
 def scrape_betmgm_main_list(oddsfile):

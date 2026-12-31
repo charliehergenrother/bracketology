@@ -248,15 +248,6 @@ class Team:
             losses += int(Q1_record.split("-")[1])
         return str(wins) + "-" + str(losses)
 
-    def get_derived_pct(self, quad):
-        record = self.get_derived_record(quad)
-        wins = int(record.split("-")[0])
-        losses = int(record.split("-")[1])
-        try:
-            return wins/(wins + losses)
-        except ZeroDivisionError:
-            return 0
-
     def get_predictive(self):
         if self.Sagarin == 0:
             return sum([self.KenPom, self.BPI])/2

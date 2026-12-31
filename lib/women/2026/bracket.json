@@ -1,0 +1,6 @@
+{
+  "0": {"1": "Connecticut", "2": "Vanderbilt", "3": "Ohio-State", "4": "North-Carolina", "5": "Maryland", "6": "Notre-Dame", "7": "Illinois", "8": "Iowa-State", "9": "Syracuse", "10": "Colorado", "11": "Fairfield", "12": "Murray-State", "13": "Western-Illinois", "14": "Howard", "15": "High-Point", "16": "UTSA"},
+  "1": {"1": "UCLA", "2": "LSU", "3": "Duke", "4": "Minnesota", "5": "Ole-Miss", "6": "Baylor", "7": "Texas-Tech", "8": "Oklahoma-State", "9": "Princeton", "10": "Villanova", "11": "Nebraska", "12": "Gonzaga", "13": "Green-Bay", "14": "Charleston", "15": "Jacksonville", "16": "California-Baptist"},
+  "2": {"1": "Texas", "2": "Michigan", "3": "Louisville", "4": "West-Virginia", "5": "Kentucky", "6": "Alabama", "7": "North-Carolina-State", "8": "Oregon", "9": "Virginia-Tech", "10": "Tennessee", "11": "Rhode-Island", "12": "James-Madison", "13": "Miami-OH", "14": "Vermont", "15": "Holy-Cross", "16": "Missouri-State"},
+  "3": {"1": "South-Carolina", "2": "Iowa", "3": "TCU", "4": "Oklahoma", "5": "Michigan-State", "6": "Washington", "7": "Georgia", "8": "Clemson", "9": "USC", "10": "Virginia", "11": "South-Dakota-State", "12": "Colorado-State", "13": "Idaho", "14": "UC-San-Diego", "15": "Fairleigh-Dickinson", "16": "Southern"}
+}

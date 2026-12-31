@@ -7,12 +7,12 @@ from builder import Builder, TEAM_COORDINATES_FILE
 from tracker import Tracker
 from scorer import Scorer
 import os
+import functools
 import sys
 import json
 import requests
 import math
 import random
-import subprocess
 import multiprocessing
 import threading
 import time
@@ -26,6 +26,125 @@ urllib3_cn.allowed_gai_family = lambda: socket.AF_INET
 SCRAPE_DATE_FILE = "scrapedate.txt"
 TEAM_MEN_URL_START = "https://www.warrennolan.com/mens-college-basketball/d1/2027/team/schedule/"
 TEAM_WOMEN_URL_START = "https://www.warrennolan.com/womens-college-basketball/d1/2027/team/schedule/"
+
+#team names from Sonny Moore's ratings mapped to warrennolan.com's
+SONNY_TEAM_NAMES = {
+    "St. Peter'S": "Saint-Peters",
+    "Texas Rio Grande Valley": "UTRGV",
+    "Nebraska Omaha": "Omaha",
+    "Byu": "BYU",
+    "Texas El Paso": "UTEP",
+    "Southern Mississippi": "Southern-Miss",
+    "Queens Nc": "Queens",
+    "St. Joseph'S Pa.": "Saint-Josephs",
+    "Wisconsin Green Bay": "Green-Bay",
+    "Vcu": "VCU",
+    "Long Island University": "Long-Island",
+    "St. Thomas Mn.": "Saint-Thomas",
+    "Smu": "SMU",
+    "St. John'S": "Saint-Johns",
+    "California Riverside": "UC-Riverside",
+    "Tarleton": "Tarleton-State",
+    "Iupui": "IU-Indianapolis",
+    "Pennsylvania": "Penn",
+    "William & Mary": "William-Mary",
+    "Texas Arlington": "UTA",
+    "Miami Florida": "Miami-FL",
+    "Tennessee Chattanooga": "Chattanooga",
+    "North Carolina Charlotte": "Charlotte",
+    "Southern Cal": "USC",
+    "Utah Valley St.": "Utah-Valley",
+    "Oakland Mi": "Oakland",
+    "Nevada Las Vegas": "UNLV",
+    "Missouri Kansas City": "UMKC",
+    "Massachusetts": "UMass",
+    "Louisiana-Monroe": "ULM",
+    "California Irvine": "UC-Irvine",
+    "St. Francis Pa.": "Saint-Francis-PA",
+    "Middle Tennessee St.": "Middle-Tennessee",
+    "California San Diego": "UC-San-Diego",
+    "California Santa Barbara": "UC-Santa-Barbara",
+    "Texas San Antonio": "UTSA",
+    "Towson St.": "Towson",
+    "Mississippi": "Ole-Miss",
+    "Louisiana-Lafayette": "Louisiana",
+    "Siu Edwardsville": "SIUE",
+    "Ohio University": "Ohio",
+    "N.J. Tech": "NJIT",
+    "Lsu": "LSU",
+    "Alabama Birmingham": "UAB",
+    "Wisconsin Milwaukee": "Milwaukee",
+    "Ucla": "UCLA",
+    "Mass-Lowell": "UMass-Lowell",
+    "Se Louisiana": "Southeastern-Louisiana",
+    "Mt. St. Mary'S Md.": "Mount-Saint-Marys",
+    "Maryland Baltimore County": "UMBC",
+    "Miami Ohio": "Miami-OH",
+    "Troy St.": "Troy",
+    "Florida Atlantic": "FAU",
+    "Central Florida": "UCF",
+    "Depaul": "DePaul",
+    "Arkansas Little Rock": "Little-Rock",
+    "Nicholls St.": "Nicholls",
+    "Central Connecticut St.": "Central-Connecticut",
+    "Cal Baptist": "California-Baptist",
+    "California Davis": "UC-Davis",
+    "Purdue Ft. Wayne": "Purdue-Fort-Wayne",
+    "Tcu": "TCU",
+    "Illinois Chicago": "UIC",
+    "Seattle": "Seattle-University",
+    "North Carolina Greensboro": "UNCG",
+    "Loyola Illinois": "Loyola-Chicago",
+    "Se Missouri St.": "Southeast-Missouri",
+    "College Of Charleston": "Charleston",
+    "Florida International": "FIU",
+    "North Carolina Asheville": "UNC-Asheville",
+    "Prairie View": "Prairie-View-AM",
+    "S. F. Austin": "Stephen-F-Austin",
+    "Mcneese St.": "McNeese",
+    "St. Mary'S Ca.": "Saint-Marys-College",
+    "Monmouth Nj": "Monmouth",
+    "Florida Gulf Coast": "FGCU",
+    "North Carolina Wilmington": "UNCW",
+    "New Orleans": "LSU-New-Orleans"
+}
+
+#team names from kenpom mapped to warrennolan.com's
+KENPOM_TEAM_NAMES = {
+    "Kansas City": "UMKC",
+    "CSUN": "Cal-State-Northridge",
+    "IU Indy": "IU-Indianapolis",
+    "Saint Mary's": "Saint-Marys-College",
+    "Florida Atlantic": "FAU",
+    "Mississippi": "Ole-Miss",
+    "McNeese St.": "McNeese",
+    "N.C. State": "North-Carolina-State",
+    "Massachusetts": "UMass",
+    "UNC Wilmington": "UNCW",
+    "Seattle": "Seattle-University",
+    "UNC Greensboro": "UNCG",
+    "Stephen F. Austin": "Stephen-F-Austin",
+    "UT Arlington": "UTA",
+    "Cal Baptist": "California-Baptist",
+    "Illinois Chicago": "UIC",
+    "Texas A&M Corpus Chris": "Texas-AM-Corpus-Christi",
+    "Mount St. Mary's": "Mount-Saint-Marys",
+    "Nebraska Omaha": "Omaha",
+    "Florida Gulf Coast": "FGCU",
+    "Nicholls St.": "Nicholls",
+    "SIU Edwardsville": "SIUE",
+    "USC Upstate": "South-Carolina-Upstate",
+    "Louisiana Monroe": "ULM",
+    "Presbyterian": "Presbyterian-College",
+    "UT Rio Grande Valley": "UTRGV",
+    "William & Mary": "William-Mary",
+    "Loyola MD": "Loyola-Maryland",
+    "LIU": "Long-Island",
+    "Saint Francis": "Saint-Francis-PA",
+    "Southeast Missouri St.": "Southeast-Missouri",
+    "Detroit Mercy": "Detroit",
+    "Texas A&M Commerce": "East-Texas-AM"
+}
 
 reverse_team_dict = dict()
 
@@ -349,7 +468,6 @@ class Scraper:
             table_start = False
             schedule_games = list()
             found_game = False
-            conf_game_line_tracker = 0
             for line in schedule_page.text.split("\n"):
                 if not table_start:
                     if 'team-schedule' in line:
@@ -852,7 +970,6 @@ def simulate_one_tournament_game(team1, team2, team_kenpoms, scorer, results, lo
     win_prob = scorer.get_win_prob(team_kenpoms[team1]["rating"], team_kenpoms[team2]["rating"], location)
     #print(round(win_prob*100, 2), end="% ")
     win_result = random.random()
-    kenpom_change = random.random()
     if win_result < win_prob:
         winner = team1
         #print(team1, "over", team2)
@@ -969,8 +1086,6 @@ def record_vs_range(team, group):
 def break_tie(teams, win_dict, scorer, simmed_kenpoms, season_days, days_left):
     return_order = list()
 
-    tied_teams = [x["name"] for x in teams]
-
     #try head-to-head tiebreaker first
     for team in teams:
         win_pct = record_vs_range(scorer.teams[team["name"]], [x["name"] for x in teams])
@@ -1053,16 +1168,89 @@ def get_seeds(mens, conference, teams, scorer, simmed_kenpoms, season_days, days
 BRACKET_RESULTS = {}
 BRACKET_RESULTS_W = {}
 
+#the format of every conference tournament, read from disk once
+@functools.lru_cache(maxsize=None)
+def load_ctourn_formats(mens):
+    with open("lib/ctourn_formats.json" if mens else "lib/ctourn_formatsw.json", "r") as f:
+        return json.loads(f.read())
+
+#turn a format such as "R8H4H2H" into its parts. each round is two characters: how many
+#teams play in it ("T" is 10), then where (H, N or A, from the higher seed's side).
+#a leading R means teams are reseeded after every round
+#returns reseed, a list of (teams in round, location), and how many teams make the tournament
+def parse_format(tourn_format):
+    reseed = tourn_format[0] == "R"
+    if reseed:
+        tourn_format = tourn_format[1:]
+    rounds = list()
+    for start in range(0, len(tourn_format), 2):
+        round_teams, location = tourn_format[start:start+2]
+        rounds.append((10 if round_teams == "T" else int(round_teams), location))
+    #work back from the final, adding the teams that enter at each round
+    field_size = 1
+    for round_teams, _ in reversed(rounds):
+        if round_teams == field_size*2:
+            field_size *= 2
+        else:
+            field_size += round_teams//2
+    return reseed, rounds, field_size
+
+#play one conference tournament and return the team that wins it
+#param seeds: the teams in the tournament, best seed first
+#param real_winners: round number -> teams that have already won their game in that round
+def play_ctourn(tourn_format, seeds, real_winners, scorer, simmed_kenpoms):
+    reseed, rounds, field_size = tourn_format
+    seed_to_team = {index + 1: team for index, team in enumerate(seeds)}    #used without reseeding
+    remaining = list(seeds)                                                 #used with reseeding
+    num_eliminated_teams = 0
+    for round_index, (round_teams, location) in enumerate(rounds):
+        higher_seed = field_size - (round_teams - 1) - num_eliminated_teams
+        lower_seed = field_size - num_eliminated_teams
+        matchups = list()
+        for offset in range(round_teams//2):
+            if reseed:
+                matchups.append([remaining[higher_seed + offset - 1], remaining[lower_seed - offset - 1]])
+            else:
+                matchups.append([seed_to_team[higher_seed + offset], seed_to_team[lower_seed - offset]])
+
+        played = real_winners.get(round_index, [])
+        for offset, (team_1, team_2) in enumerate(matchups):
+            if team_1 in played:
+                winner, loser = team_1, team_2
+            elif team_2 in played:
+                winner, loser = team_2, team_1
+            else:
+                win_prob = scorer.get_win_prob(simmed_kenpoms[team_1]["rating"], simmed_kenpoms[team_2]["rating"], location)
+                if random.random() < win_prob:
+                    winner, loser = team_1, team_2
+                else:
+                    winner, loser = team_2, team_1
+            if reseed:
+                remaining.remove(loser)
+            else:   #the winner takes over the higher seed's line
+                seed_to_team[higher_seed + offset] = winner
+            num_eliminated_teams += 1
+
+    if not reseed:
+        return seed_to_team[1]
+    if len(remaining) != 1:
+        print("wuh oh")
+        sys.exit()
+    return remaining[0]
+
+#the team that gets the automatic bid: the tournament winner, unless it is ineligible,
+#in which case the highest seed that is eligible
+def eligible_champion(winner, seeds, ineligible_teams):
+    if winner not in ineligible_teams:
+        return winner
+    return next(team for team in seeds if team not in ineligible_teams)
+
+#seed and simulate every conference tournament
+#returns conference -> regular season winner
 def simulate_conference_tournaments(scorer, builder, simmed_kenpoms, results, season_days, days_left):
+    formats = load_ctourn_formats(builder.mens)
+    bracket_results = BRACKET_RESULTS if builder.mens else BRACKET_RESULTS_W
     conference_teams = dict()
-    if builder.mens:
-        bracket_results = BRACKET_RESULTS
-        with open("lib/ctourn_formats.json", "r") as f:
-            formats = json.loads(f.read())
-    else:
-        bracket_results = BRACKET_RESULTS_W
-        with open("lib/ctourn_formatsw.json", "r") as f:
-            formats = json.loads(f.read())
     for conference in builder.conference_winners:
         conference_teams[conference] = list()
     for team in scorer.teams:
@@ -1073,137 +1261,21 @@ def simulate_conference_tournaments(scorer, builder, simmed_kenpoms, results, se
                 )
     conf_reg_winners = dict()
     for conference in conference_teams:
-        #BUILD BRACKET FORMAT
-        tourn_format = formats[conference]["format"]
-        ineligible_teams = formats[conference]["ineligible_winners"]
-        reseed = tourn_format[0] == "R"
-        if tourn_format[0] == "R":
-            tourn_format = tourn_format[1:]
-        rounds = []
-        while tourn_format:
-            rounds.append(tourn_format[0:2])
-            tourn_format = tourn_format[2:]
-        num_teams = 1
-        for rnd in reversed(rounds):
-            matchups = []
-            if rnd[0] == "T":
-                cur_round_teams = 10
-            else:
-                cur_round_teams = int(rnd[0])
-            if cur_round_teams == num_teams * 2:
-                num_teams *= 2
-                if not reseed:
-                    higher_seed = 1
-                    lower_seed = num_teams
-                    for _ in range(cur_round_teams//2):
-                        matchups.append([higher_seed, lower_seed])
-                        higher_seed += 1
-                        lower_seed -= 1
-            else:
-                num_teams += cur_round_teams//2
-                if not reseed:
-                    higher_seed = num_teams - (cur_round_teams - 1)
-                    lower_seed = num_teams
-                    for _ in range(cur_round_teams//2):
-                        matchups.append([higher_seed, lower_seed])
-                        higher_seed += 1
-                        lower_seed -= 1
+        tourn_format = parse_format(formats[conference]["format"])
+        field_size = tourn_format[2]
 
-        #SET UP BRACKET WITH TEAMS
-        seeds = []
-        
         seeded_teams = get_seeds(builder.mens, conference, conference_teams[conference], scorer, simmed_kenpoms, season_days, days_left)
-        # Uncomment below to test for missing/extra games, etc
-        #print(conference)
         for index, team in enumerate(seeded_teams):
             results['teams'][team["name"]]["conference_seed"] = index + 1
             results['teams'][team["name"]]["conference_wins"] = team["conference_wins"]
             results['teams'][team["name"]]["conference_losses"] = team["conference_losses"]
-            if len(seeds) < num_teams:
-                seeds.append(team["name"])
-            #print(team["name"], "(" + str(team["conference_wins"]) + "-" + str(team["conference_losses"]) + ")")
-        #print()
+        seeds = [team["name"] for team in seeded_teams[:field_size]]
         conf_reg_winners[conference] = seeds[0]
-        seed_to_team = dict()
-        for index, team in enumerate(seeds):
-            seed_to_team[index + 1] = team
-        seeds_to_use = list(seeds)
-        previous_winners = []
-        num_eliminated_teams = 0
-        for round_index, rnd in enumerate(rounds):
-            if rnd[0] == "T":
-                cur_round_teams = 10
-            else:
-                cur_round_teams = int(rnd[0])
-            round_location = rnd[1]
-            higher_seed = num_teams - (cur_round_teams - 1) - num_eliminated_teams
-            lower_seed = num_teams - num_eliminated_teams
-            matchups = []
-            for _ in range(cur_round_teams//2):
-                if reseed:
-                    matchups.append([seeds_to_use[higher_seed-1], seeds_to_use[lower_seed-1]])
-                else:
-                    matchups.append([seed_to_team[higher_seed], seed_to_team[lower_seed]])
-                higher_seed += 1
-                lower_seed -= 1
-            higher_seed = num_teams - (cur_round_teams - 1) - num_eliminated_teams
-            lower_seed = num_teams - num_eliminated_teams
-            #print(matchups)
-            for matchup in matchups:
-                if conference in bracket_results:
-                    if round_index in bracket_results[conference]:
-                        if matchup[0] in bracket_results[conference][round_index]:
-                            if reseed:
-                                seeds_to_use.remove(matchup[1])
-                            num_eliminated_teams += 1
-                            higher_seed += 1
-                            lower_seed -= 1
-                            continue
-                        elif matchup[1] in bracket_results[conference][round_index]:
-                            if reseed:
-                                seeds_to_use.remove(matchup[0])
-                            else:
-                                seed_to_team[higher_seed] = matchup[1]
-                            num_eliminated_teams += 1
-                            higher_seed += 1
-                            lower_seed -= 1
-                            continue
-                win_prob = scorer.get_win_prob(simmed_kenpoms[matchup[0]]["rating"], simmed_kenpoms[matchup[1]]["rating"], round_location)
-                win_result = random.random()
-                if reseed:
-                    if win_result < win_prob:
-                        seeds_to_use.remove(matchup[1])
-                    else:
-                        seeds_to_use.remove(matchup[0])
-                else:
-                    if win_result >= win_prob:
-                        seed_to_team[higher_seed] = matchup[1]
-                num_eliminated_teams += 1
-                higher_seed += 1
-                lower_seed -= 1
-        if reseed:
-            #print(seeds_to_use[0])
-            if len(seeds_to_use) == 1:
-                if seeds_to_use[0] not in ineligible_teams:
-                    builder.conference_winners[conference] = seeds_to_use[0]
-                else:
-                    index = 0
-                    while seeds[index] in ineligible_teams:
-                        index += 1
-                    builder.conference_winners[conference] = seeds[index]
-            else:
-                print("wuh oh")
-                sys.exit()
-        else:
-            #print(seed_to_team[1])
-            if seed_to_team[1] not in ineligible_teams:
-                builder.conference_winners[conference] = seed_to_team[1]
-            else:
-                index = 0
-                while seeds[index] in ineligible_teams:
-                    index += 1
-                builder.conference_winners[conference] = seeds[index]
-        results['teams'][builder.conference_winners[conference]]["ctourn_winner"] = True
+
+        winner = play_ctourn(tourn_format, seeds, bracket_results.get(conference, {}), scorer, simmed_kenpoms)
+        champion = eligible_champion(winner, seeds, formats[conference]["ineligible_winners"])
+        builder.conference_winners[conference] = champion
+        results['teams'][champion]["ctourn_winner"] = True
     return conf_reg_winners
 
 #take a game that was just simulated off the opponent's schedule, so it isn't played twice.
@@ -1227,7 +1299,7 @@ def simulate_games(scorer, builder, weights, simmed_kenpoms, season_days, days_l
     for team in teams:
         team_kenpom = simmed_kenpoms[team]
         for game in scorer.teams[team].games:
-            if game.date == "10-10":   #previously simulated game
+            if game.simulated:   #played earlier in this simulation
                 continue
             opponent = game.opponent
             if game.conference_game:
@@ -1239,8 +1311,8 @@ def simulate_games(scorer, builder, weights, simmed_kenpoms, season_days, days_l
             opponent = game['opponent']
             opp_kenpom = simmed_kenpoms[opponent]
             win_prob = scorer.get_win_prob(team_kenpom['rating'], opp_kenpom['rating'], game['location'])
-            new_game = Game(opponent, game['location'], 75, 0, '10-10', game['conference_game'])
-            opp_game = Game(team, reverse_location(game['location']), 0, 75, '10-10', game['conference_game'])
+            new_game = Game(opponent, game['location'], 75, 0, game['date'], game['conference_game'], simulated=True)
+            opp_game = Game(team, reverse_location(game['location']), 0, 75, game['date'], game['conference_game'], simulated=True)
             win_result = random.random()
             if win_result < win_prob:
                 new_game.opp_score = 70
@@ -1271,7 +1343,6 @@ def simulate_games(scorer, builder, weights, simmed_kenpoms, season_days, days_l
             }
     
     conf_reg_winners = simulate_conference_tournaments(scorer, builder, simmed_kenpoms, results, season_days, days_left)
-    #print_Illinois(scorer, simmed_kenpoms)
     scorer.build_scores(weights, simmed_kenpoms)
     builder.select_seed_and_print_field()
     builder.build_bracket()
@@ -1285,160 +1356,17 @@ def simulate_games(scorer, builder, weights, simmed_kenpoms, season_days, days_l
         results['conference'][conference].append(conf_reg_winners[conference])
     return results
 
-def print_Illinois(scorer, team_kenpoms):
-    wins = 0
-    losses = 0
-    conf_wins = 0
-    conf_losses = 0
-    for game in scorer.teams["Illinois"].games:
-        print("W" if game.team_score > game.opp_score else "L", end=' ')
-        print(game.opponent.ljust(25), game.location, game.team_score, game.opp_score)
-        if game.win:
-            wins += 1
-            try:
-                if scorer.teams[game.opponent].conference == "Big Ten":
-                    conf_wins += 1
-            except KeyError:
-                if scorer.teams[reverse_team_dict[game.opponent]].conference == "Big Ten":
-                    conf_wins += 1
-        else:
-            losses += 1
-            try:
-                if scorer.teams[game.opponent].conference == "Big Ten":
-                    conf_losses += 1
-            except KeyError:
-                if scorer.teams[reverse_team_dict[game.opponent]].conference == "Big Ten":
-                    conf_losses += 1
-    print(str(wins) + "-" + str(losses) + " (" + str(conf_wins) + "-" + str(conf_losses) + ")")
-    print("Obj rec:", scorer.teams["Illinois"].record)
-    print(team_kenpoms["Illinois"])
-
 def translate_team_sonny(team):
-    translations = {
-            "St. Peter'S": "Saint-Peters",
-            "Texas Rio Grande Valley": "UTRGV",
-            "Nebraska Omaha": "Omaha",
-            "Byu": "BYU",
-            "Texas El Paso": "UTEP",
-            "Southern Mississippi": "Southern-Miss",
-            "Queens Nc": "Queens",
-            "St. Joseph'S Pa.": "Saint-Josephs",
-            "Wisconsin Green Bay": "Green-Bay",
-            "Vcu": "VCU",
-            "Long Island University": "Long-Island",
-            "St. Thomas Mn.": "Saint-Thomas",
-            "Smu": "SMU",
-            "St. John'S": "Saint-Johns",
-            "California Riverside": "UC-Riverside",
-            "Tarleton": "Tarleton-State",
-            "Iupui": "IU-Indianapolis",
-            "Pennsylvania": "Penn",
-            "William & Mary": "William-Mary",
-            "Texas Arlington": "UTA",
-            "Miami Florida": "Miami-FL",
-            "Tennessee Chattanooga": "Chattanooga",
-            "North Carolina Charlotte": "Charlotte",
-            "Southern Cal": "USC",
-            "Utah Valley St.": "Utah-Valley",
-            "Oakland Mi": "Oakland",
-            "Nevada Las Vegas": "UNLV",
-            "Missouri Kansas City": "UMKC",
-            "Massachusetts": "UMass",
-            "Louisiana-Monroe": "ULM",
-            "California Irvine": "UC-Irvine",
-            "St. Francis Pa.": "Saint-Francis-PA",
-            "Middle Tennessee St.": "Middle-Tennessee",
-            "California San Diego": "UC-San-Diego",
-            "California Santa Barbara": "UC-Santa-Barbara",
-            "Texas San Antonio": "UTSA",
-            "Towson St.": "Towson",
-            "Mississippi": "Ole-Miss",
-            "Louisiana-Lafayette": "Louisiana",
-            "Siu Edwardsville": "SIUE",
-            "Ohio University": "Ohio",
-            "N.J. Tech": "NJIT",
-            "Lsu": "LSU",
-            "Alabama Birmingham": "UAB",
-            "Wisconsin Milwaukee": "Milwaukee",
-            "Ucla": "UCLA",
-            "Mass-Lowell": "UMass-Lowell",
-            "Se Louisiana": "Southeastern-Louisiana",
-            "Mt. St. Mary'S Md.": "Mount-Saint-Marys",
-            "Maryland Baltimore County": "UMBC",
-            "Miami Ohio": "Miami-OH",
-            "Troy St.": "Troy",
-            "Florida Atlantic": "FAU",
-            "Central Florida": "UCF",
-            "Depaul": "DePaul",
-            "Arkansas Little Rock": "Little-Rock",
-            "Nicholls St.": "Nicholls",
-            "Central Connecticut St.": "Central-Connecticut",
-            "Cal Baptist": "California-Baptist",
-            "California Davis": "UC-Davis",
-            "Purdue Ft. Wayne": "Purdue-Fort-Wayne",
-            "Tcu": "TCU",
-            "Illinois Chicago": "UIC",
-            "Seattle": "Seattle-University",
-            "North Carolina Greensboro": "UNCG",
-            "Loyola Illinois": "Loyola-Chicago",
-            "Se Missouri St.": "Southeast-Missouri",
-            "College Of Charleston": "Charleston",
-            "Florida International": "FIU",
-            "North Carolina Asheville": "UNC-Asheville",
-            "Prairie View": "Prairie-View-AM",
-            "S. F. Austin": "Stephen-F-Austin",
-            "Mcneese St.": "McNeese",
-            "St. Mary'S Ca.": "Saint-Marys-College",
-            "Monmouth Nj": "Monmouth",
-            "Florida Gulf Coast": "FGCU",
-            "North Carolina Wilmington": "UNCW",
-            "New Orleans": "LSU-New-Orleans"
-    }
-    if team in translations:
-        return translations[team]
+    if team in SONNY_TEAM_NAMES:
+        return SONNY_TEAM_NAMES[team]
     if team[:3] == "St.":
         team = team.replace("St.", "Saint")
     return team.replace(" ", "-").replace("St.", "State").replace("'", "").replace("&", "")
 
 #translates team string from kenpom's format to warren nolan's. all others are the same
 def translate_team_kenpom(team):
-    translations = {
-            "Kansas City": "UMKC",
-            "CSUN": "Cal-State-Northridge",
-            "IU Indy": "IU-Indianapolis",
-            "Saint Mary's": "Saint-Marys-College",
-            "Florida Atlantic": "FAU",
-            "Mississippi": "Ole-Miss",
-            "McNeese St.": "McNeese",
-            "N.C. State": "North-Carolina-State",
-            "Massachusetts": "UMass",
-            "UNC Wilmington": "UNCW",
-            "Seattle": "Seattle-University",
-            "UNC Greensboro": "UNCG",
-            "Stephen F. Austin": "Stephen-F-Austin",
-            "UT Arlington": "UTA",
-            "Cal Baptist": "California-Baptist",
-            "Illinois Chicago": "UIC",
-            "Texas A&M Corpus Chris": "Texas-AM-Corpus-Christi",
-            "Mount St. Mary's": "Mount-Saint-Marys",
-            "Nebraska Omaha": "Omaha",
-            "Florida Gulf Coast": "FGCU",
-            "Nicholls St.": "Nicholls",
-            "SIU Edwardsville": "SIUE",
-            "USC Upstate": "South-Carolina-Upstate",
-            "Louisiana Monroe": "ULM",
-            "Presbyterian": "Presbyterian-College",
-            "UT Rio Grande Valley": "UTRGV",
-            "William & Mary": "William-Mary",
-            "Loyola MD": "Loyola-Maryland",
-            "LIU": "Long-Island",
-            "Saint Francis": "Saint-Francis-PA",
-            "Southeast Missouri St.": "Southeast-Missouri",
-            "Detroit Mercy": "Detroit",
-            "Texas A&M Commerce": "East-Texas-AM"
-    }
-    if team in translations:
-        return translations[team]
+    if team in KENPOM_TEAM_NAMES:
+        return KENPOM_TEAM_NAMES[team]
     if team[:3] == "St.":
         team = team.replace("St.", "Saint")
     return team.replace(" ", "-").replace("St.", "State").replace("'", "").replace("&", "")
@@ -1639,59 +1567,45 @@ def team_table_output(f, win_string, loss_string, team_results):
     f.write('  </table>\n')
     f.write('</div>\n')
 
+#section headings in currentodds.csv that come after the conferences
+ODDS_SECTIONS = {"TOURNAMENT - YES": "tournament_yes", "TOURNAMENT - NO": "tournament_no",
+                 "FINAL FOUR": "final_four", "CHAMPIONSHIP": "championship"}
+#where each book's price is in a row of currentodds.csv
+ODDS_COLUMNS = {"FD": 1, "DK": 3, "CS": 5, "BM": 7, "BT": 9, "best": 11}
+
+def parse_odds_row(fields):
+    return {book: fields[column] for book, column in ODDS_COLUMNS.items()}
+
+#read currentodds.csv into results[market][team] (results['conference'][conference][team])
+#param conferences: dict of conference -> teams to read odds for
 def get_current_odds(conferences):
-    results = {'conference': dict(), 'final_four': dict(), 'championship': dict(),
-               'tournament_yes': dict(), 'tournament_no': dict()}
-    g = open("./currentodds.csv", "r")
-    conference = ""
-    tournament_yes = False
-    tournament_no = False
-    final_four = False
-    championship = False
-    for line in g.read().split("\n"):
+    results = {section: dict() for section in ODDS_SECTIONS.values()}
+    results['conference'] = dict()
+    conference = ""     #conference being read, if any
+    section = ""        #national market being read, if any
+    with open("./currentodds.csv", "r") as f:
+        lines = f.read().split("\n")
+    for line in lines:
         if line in conferences:
             conference = line
             results['conference'][conference] = dict()
             continue
         if "Team," in line:
             continue
-        if "TOURNAMENT - YES" in line:
-            tournament_yes = True
+        heading = next((heading for heading in ODDS_SECTIONS if heading in line), None)
+        if heading:
+            section = ODDS_SECTIONS[heading]
             conference = ""
             continue
-        if "TOURNAMENT - NO" in line:
-            tournament_no = True
-            tournament_yes = False
+        if len(line) <= 2:
             continue
-        if "FINAL FOUR" in line:
-            final_four = True
-            tournament_no = False
-            continue
-        if "CHAMPIONSHIP" in line:
-            championship = True
-            final_four = False
-            continue
-        if conference and len(line) > 2:
-            if line[:line.find(",")] in conferences[conference]:
-                team_line = line.split(",")
-                team = team_line[0]
-                results['conference'][conference][team] = {"FD": team_line[1], "DK": team_line[3], "CS": team_line[5], "BM": team_line[7], "BT": team_line[9], "best": team_line[11]}
-        elif tournament_yes and len(line) > 2:
-            team_line = line.split(",")
-            team = team_line[0]
-            results['tournament_yes'][team] = {"FD": team_line[1], "DK": team_line[3], "CS": team_line[5], "BM": team_line[7], "BT": team_line[9], "best": team_line[11]}
-        elif tournament_no and len(line) > 2:
-            team_line = line.split(",")
-            team = team_line[0]
-            results['tournament_no'][team] = {"FD": team_line[1], "DK": team_line[3], "CS": team_line[5], "BM": team_line[7], "BT": team_line[9], "best": team_line[11]}
-        elif final_four and len(line) > 2:
-            team_line = line.split(",")
-            team = team_line[0]
-            results['final_four'][team] = {"FD": team_line[1], "DK": team_line[3], "CS": team_line[5], "BM": team_line[7], "BT": team_line[9], "best": team_line[11]}
-        elif championship and len(line) > 2:
-            team_line = line.split(",")
-            team = team_line[0]
-            results['championship'][team] = {"FD": team_line[1], "DK": team_line[3], "CS": team_line[5], "BM": team_line[7], "BT": team_line[9], "best": team_line[11]}
+        fields = line.split(",")
+        team = fields[0]
+        if conference:
+            if team in conferences[conference]:
+                results['conference'][conference][team] = parse_odds_row(fields)
+        elif section:
+            results[section][team] = parse_odds_row(fields)
     return results
 
 def get_plus_odds(odds):
@@ -1708,92 +1622,6 @@ def findmaxlen(teams, indices):
             maxlen = teams[x]
     lens = [len(teams[x]) for x in indices]
     return max(lens)
-
-def print_bracket(winners, old_regions):
-    regions = list()
-    for x in [0, 3, 1, 2]:
-        regions.append(old_regions[x])
-    space = max([max([len(x[y]) for y in x]) for x in regions])
-    left1 = findmaxlen(winners, [x for x in range(0, 16)])
-    right1 = findmaxlen(winners, [x for x in range(16, 32)])
-    left2 = findmaxlen(winners, [x for x in range(32, 40)])
-    right2 = findmaxlen(winners, [x for x in range(40, 48)])
-    left3 = findmaxlen(winners, [x for x in range(48, 52)])
-    right3 = findmaxlen(winners, [x for x in range(52, 56)])
-    left4 = findmaxlen(winners, [x for x in range(56, 58)])
-    right4 = findmaxlen(winners, [x for x in range(58, 60)])
-
-    myfirst = ' ' * (left1 + left2 + left3 + left4 + right1 + right2 + right3 + right4 + 16)
-    mysecond = ' ' * (left2 + left3 + left4 + right2 + right3 + right4 + 12)
-    mythird = ' ' * (left3 + left4 + right3 + right4 + 8)
-    myfourth = ' ' * (left4 + right4 + 4)
-
-    print(regions[0][1].ljust(space) + myfirst + regions[2][1].rjust(space))
-    print(' '*space + '| ' + winners[0].ljust(left1) + mysecond + winners[16].rjust(right1) + ' |')
-    print(regions[0][16].ljust(space) + myfirst + regions[2][16].rjust(space))
-    print(' '*space + ' '*2 + ' '*left1 + '| ' + winners[32].ljust(left2) + mythird + winners[40].rjust(right2) + ' |')
-    print(regions[0][8].ljust(space) + myfirst + regions[2][8].rjust(space))
-    print(' '*space + '| ' + winners[1].ljust(left1) + mysecond + winners[17].rjust(right1) + ' |')
-    print(regions[0][9].ljust(space) + myfirst + regions[2][9].rjust(space))
-    print(' '*space + ' '*2 + ' '*left1 + ' '*2 + ' '*left2 + '| ' + winners[48].ljust(left3) + myfourth + winners[52].rjust(right3) + ' |')
-    print(regions[0][5].ljust(space) + myfirst + regions[2][5].rjust(space))
-    print(' '*space + '| ' + winners[2].ljust(left1) + mysecond + winners[18].rjust(right1) + ' |')
-    print(regions[0][12].ljust(space) + myfirst + regions[2][12].rjust(space))
-    print(' '*space + ' '*2 + ' '*left1 + '| ' + winners[33].ljust(left2) + mythird + winners[41].rjust(right2) + ' |')
-    print(regions[0][4].ljust(space) + myfirst + regions[2][4].rjust(space))
-    print(' '*space + '| ' + winners[3].ljust(left1) + mysecond + winners[19].rjust(right1) + ' |')
-    print(regions[0][13].ljust(space) + myfirst + regions[2][13].rjust(space))
-    print(' '*space + ' '*2 + ' '*left1 + ' '*2 + ' '*left2 + ' '*2 + ' '*left3 + '| ' + winners[56].ljust(left4) + '  ' + winners[58].rjust(right4) + ' |')
-    print(regions[0][6].ljust(space) + myfirst + regions[2][6].rjust(space))
-    print(' '*space + '| ' + winners[4].ljust(left1) + mysecond + winners[20].rjust(right1) + ' |')
-    print(regions[0][11].ljust(space) + myfirst + regions[2][11].rjust(space))
-    print(' '*space + ' '*2 + ' '*left1 + '| ' + winners[34].ljust(left2) + mythird + winners[42].rjust(right2) + ' |')
-    print(regions[0][3].ljust(space) + myfirst + regions[2][3].rjust(space))
-    print(' '*space + '| ' + winners[5].ljust(left1) + mysecond + winners[21].rjust(right1) + ' |')
-    print(regions[0][14].ljust(space) + myfirst + regions[2][14].rjust(space))
-    print(' '*space + ' '*2 + ' '*left1 + ' '*2 + ' '*left2 + '| ' + winners[49].ljust(left3) + myfourth + winners[53].rjust(right3) + ' |')
-    print(regions[0][7].ljust(space) + myfirst + regions[2][7].rjust(space))
-    print(' '*space + '| ' + winners[6].ljust(left1) + mysecond + winners[22].rjust(right1) + ' |')
-    print(regions[0][10].ljust(space) + myfirst + regions[2][10].rjust(space))
-    print(' '*space + ' '*2 + ' '*left1 + '| ' + winners[35].ljust(left2) + mythird + winners[43].rjust(right2) + ' |')
-    print(regions[0][2].ljust(space) + myfirst + regions[2][2].rjust(space))
-    print(' '*space + '| ' + winners[7].ljust(left1) + mysecond + winners[23].rjust(right1) + ' |')
-    print(regions[0][15].ljust(space) + myfirst + regions[2][15].rjust(space))
-    print(' '*space + ' '*2 + ' '*left1 + ' '*2 + ' '*left2 + ' '*left3 + '| ' + winners[60].ljust(left4) + '   ' + winners[61].rjust(right4) + ' |')
-    print()
-    print(' '*space + ' '*2 + ' '*left1 + ' '*2 + ' '*left2 + ' '*left3 + '           ' + winners[62].ljust(right4))
-    print(regions[1][1].ljust(space) + myfirst + regions[3][1].rjust(space))
-    print(' '*space + '| ' + winners[8].ljust(left1) + mysecond + winners[24].rjust(right1) + ' |')
-    print(regions[1][16].ljust(space) + myfirst + regions[3][16].rjust(space))
-    print(' '*space + ' '*2 + ' '*left1 + '| ' + winners[36].ljust(left2) + mythird + winners[44].rjust(right2) + ' |')
-    print(regions[1][8].ljust(space) + myfirst + regions[3][8].rjust(space))
-    print(' '*space + '| ' + winners[9].ljust(left1) + mysecond + winners[25].rjust(right1) + ' |')
-    print(regions[1][9].ljust(space) + myfirst + regions[3][9].rjust(space))
-    print(' '*space + ' '*2 + ' '*left1 + ' '*2 + ' '*left2 + '| ' + winners[50].ljust(left3) + myfourth + winners[54].rjust(right3) + ' |')
-    print(regions[1][5].ljust(space) + myfirst + regions[3][5].rjust(space))
-    print(' '*space + '| ' + winners[10].ljust(left1) + mysecond + winners[26].rjust(right1) + ' |')
-    print(regions[1][12].ljust(space) + myfirst + regions[3][12].rjust(space))
-    print(' '*space + ' '*2 + ' '*left1 + '| ' + winners[37].ljust(left2) + mythird + winners[45].rjust(right2) + ' |')
-    print(regions[1][4].ljust(space) + myfirst + regions[3][4].rjust(space))
-    print(' '*space + '| ' + winners[11].ljust(left1) + mysecond + winners[27].rjust(right1) + ' |')
-    print(regions[1][13].ljust(space) + myfirst + regions[3][13].rjust(space))
-    print(' '*space + ' '*2 + ' '*left1 + ' '*2 + ' '*left2 + ' '*2 + ' '*left3 + '| ' + winners[57].ljust(left4) + '   ' + winners[59].rjust(right4) + ' |')
-    print(regions[1][6].ljust(space) + myfirst + regions[3][6].rjust(space))
-    print(' '*space + '| ' + winners[12].ljust(left1) + mysecond + winners[28].rjust(right1) + ' |')
-    print(regions[1][11].ljust(space) + myfirst + regions[3][11].rjust(space))
-    print(' '*space + ' '*2 + ' '*left1 + '| ' + winners[38].ljust(left2) + mythird + winners[46].rjust(right2) + ' |')
-    print(regions[1][3].ljust(space) + myfirst + regions[3][3].rjust(space))
-    print(' '*space + '| ' + winners[13].ljust(left1) + mysecond + winners[29].rjust(right1) + ' |')
-    print(regions[1][14].ljust(space) + myfirst + regions[3][14].rjust(space))
-    print(' '*space + ' '*2 + ' '*left1 + ' '*2 + ' '*left2 + '| ' + winners[51].ljust(left3) + myfourth + winners[55].rjust(right3) + ' |')
-    print(regions[1][7].ljust(space) + myfirst + regions[3][7].rjust(space))
-    print(' '*space + '| ' + winners[14].ljust(left1) + mysecond + winners[30].rjust(right1) + ' |')
-    print(regions[1][10].ljust(space) + myfirst + regions[3][10].rjust(space))
-    print(' '*space + ' '*2 + ' '*left1 + '| ' + winners[39].ljust(left2) + mythird + winners[47].rjust(right2) + ' |')
-    print(regions[1][2].ljust(space) + myfirst + regions[3][2].rjust(space))
-    print(' '*space + '| ' + winners[15].ljust(left1) + mysecond + winners[31].rjust(right1) + ' |')
-    print(regions[1][15].ljust(space) + myfirst + regions[3][15].rjust(space))
-    print()
 
 def reset_team(scorer, team):
     scorer.teams[team].games = set(scorer.teams[team].saved_games)
@@ -1889,144 +1717,103 @@ def run_sim_batch(count):
     return batch
 
 #run a monte carlo simulation of the remaining college basketball season
-def run_monte_carlo(simulations, scorer, builder, mens, weightfile, mc_outputfile, mc_output_html, tournament_selected):
+TOURNEY_ROUNDS = ['first_round', 'second_round', 'sweet_sixteen', 'elite_eight', 'final_four', 'ncg', 'championship']
+
+#read the real bracket, for simulating it after Selection Sunday
+#returns region number -> seed -> team ("Team-A/Team-B" for a play-in game)
+def load_bracket(builder):
+    path = "lib/" + ("men" if builder.mens else "women") + "/" + builder.year + "/bracket.json"
+    if not os.path.exists(path):
+        sys.exit("No bracket to simulate. Save this year's bracket as " + path)
+    with open(path, "r") as f:
+        bracket = json.load(f)
+    return {int(region): {int(seed): team for seed, team in bracket[region].items()} for region in bracket}
+
+#simulate only the NCAA tournament (-x), and count how far each team gets
+def run_tournament_sims(simulations, scorer, builder, mc_output_html):
     rng = numpy.random.default_rng()
-    today_date = date.today()
-    selection_sunday = date(2027, 3, 14)
-    season_start = date(2026, 11, 1)
-    season_days = (selection_sunday - season_start).days
-    if season_start > today_date:
-        days_left = season_days
-    else:
-        days_left = (selection_sunday - today_date).days
+    simmed_kenpoms = dict()
+    results = {"teams": dict()}
+    all_results = dict()
+    builder.regions = load_bracket(builder)
+    for region in builder.regions:
+        for seed in builder.regions[region]:
+            for team in builder.regions[region][seed].split("/"):
+                results["teams"][team] = dict()
+                all_results[team] = {tourney_round: 0 for tourney_round in TOURNEY_ROUNDS}
+    for i in range(simulations):
+        if not i % 10000:
+            print("Running sim", i)
+        for team in results["teams"]:
+            simmed_kenpoms[team] = {"rating": rng.normal(scorer.team_kenpoms[team]["rating"], 0.8)}
+        simulate_tournament(builder, simmed_kenpoms, scorer, results)
+        for team in results["teams"]:
+            for round_number, tourney_round in enumerate(TOURNEY_ROUNDS, 1):
+                if results["teams"][team]["ncaa_round"] >= round_number:
+                    all_results[team][tourney_round] += 1
 
-    made_tournament = dict()
-    final_fours = dict()
-    national_champion = dict()
-    team_seeds = dict()
-    final_conference_winners = dict()
-    team_results = dict()
-    for conference in builder.conference_winners:
-        final_conference_winners[conference] = dict()
-    first_weekend_sites = list(builder.first_weekend_sites)
-    conference_winners = dict(builder.conference_winners)
-    scorer.team_kenpoms = scrape_initial_kenpom(builder.year, scorer)
-    base_weights = scorer.get_weights(weightfile)
-    if os.path.exists("./my_bets.json"):
-        f = open("./my_bets.json", "r")
-        my_bets = json.loads(f.read())
-    else:
-        my_bets = {}
+    if mc_output_html:
+        write_tournament_html(mc_output_html, scorer, builder, results, all_results, simulations)
 
+#web page for -x: each team's seed and chance of winning each round
+def write_tournament_html(mc_output_html, scorer, builder, results, all_results, simulations):
+    f = open(mc_output_html, "w")
+    builder.output_meta(f, ("Men\'s " if builder.mens else "Women\'s ") + "Projections")
+    builder.output_link_row(f, "")
+    f.write('<body>\n')
+    f.write('<div class="table_container">\n')
+    f.write('  <table class="outcomes_table">\n')
+    f.write('    <colgroup><col class="teamcol"><col class="confcol"><col class="autocol"><col class="tourncol">')
+    f.write('<col class="srcol"><col class="sscol"><col class="eecol">')
+    f.write('<col class="ffcol"><col class="ncgcol"><col class="nccol"></colgroup>\n')
+    f.write('    <thead>\n')
+    f.write('      <tr class="header_row"><th>Team</th><th>Seed</th><th>1st Round</th>')
+    f.write('<th>2nd Round</th><th>Sweet 16</th><th>Elite 8</th><th>Final Four</th>')
+    f.write('<th>Champ game</th><th>Win champ</th>')
+    f.write('</tr>')
+    f.write('    </thead>\n')
+    f.write('    <tbody>\n')
+
+    for team in sorted(all_results, key=lambda x: all_results[x]['championship'], reverse=True):
+        if builder.mens:
+            f.write('    <tr><td><img class="tiny_logo" src="assets/' + team + '.webp"/><a href="team_pages/' + team + '.html">' + scorer.teams[team].team_out + '</a></td>')
+        else:
+            f.write('    <tr><td><img class="tiny_logo" src="assets/' + team + '.webp"/><a href="team_pagesw/' + team + '.html">' + scorer.teams[team].team_out + '</a></td>')
+        f.write('<td>' + str(results["teams"][team]["ncaa_seed"]) + '</td>')
+        for outcome_string in TOURNEY_ROUNDS:
+            outcome_percentage = round(all_results[team][outcome_string]*100/simulations, 2)
+            color_percentage = str(-outcome_percentage / 2 + 100)
+            f.write('<td class="pct_col" style="background-color: hsl(120, 50%, ' + color_percentage + '%)">' + str(outcome_percentage) + '%</td>')
+        f.write('</tr>\n')
+    f.close()
+
+#simulate the rest of the season many times, on every core, and tally what happens
+def run_season_sims(simulations, scorer, builder, weights, season_days, days_left):
+    tallies = {'made_tournament': dict(), 'team_seeds': dict(), 'final_fours': dict(),
+               'national_champion': dict(), 'successful_runs': 0,
+               'conference_winners': {conference: dict() for conference in builder.conference_winners},
+               'team_results': {team: list() for team in scorer.teams}}
+    #each entry in team_results[team] is one simulated season:
+    #{
+    #   wins: X
+    #   losses: X
+    #   conference_wins: X
+    #   conference_losses: X
+    #   conference_seed: X
+    #   ctourn_winner: T/F
+    #   ncaa_seed: X/-1
+    #   ncaa_round: -1/0/1/2/3/4/5/6/7
+    #}
+
+    #remember the real schedules, so every simulation can start from them
     for team in scorer.teams:
         scorer.teams[team].saved_games = set(scorer.teams[team].games)
         scorer.teams[team].saved_future_games = list([dict(x) for x in scorer.teams[team].future_games])
 
-        #each object in list:
-        #{
-        #   wins: X
-        #   losses: X
-        #   conference_wins: X
-        #   conference_losses: X
-        #   conference_seed: X
-        #   ctourn_winner: T/F
-        #   ncaa_seed: X/-1
-        #   ncaa_round: -1/0/1/2/3/4/5/6/7
-        #}
-        team_results[team] = list()
-    successful_runs = 0
-    simmed_kenpoms = dict()
-    if tournament_selected:
-        results = {"teams": dict()}
-        all_results = dict()
-        if builder.mens:
-            builder.regions = {
-                    0: {1: "Duke", 2: "Connecticut", 3: "Michigan-State", 4: "Kansas", 5: "Saint-Johns", 6: "Louisville", 7: "UCLA", 8: "Ohio-State", 9: "TCU", 10: "UCF", 11: "South-Florida", 12: "Northern-Iowa", 13: "California-Baptist", 14: "North-Dakota-State", 15: "Furman", 16: "Siena"},
-                    1: {1: "Arizona", 2: "Purdue", 3: "Gonzaga", 4: "Arkansas", 5: "Wisconsin", 6: "BYU", 7: "Miami-FL", 8: "Villanova", 9: "Utah-State", 10: "Missouri", 11: "Texas", 12: "High-Point", 13: "Hawaii", 14: "Kennesaw-State", 15: "Queens", 16: "Long-Island"},
-                    2: {1: "Michigan", 2: "Iowa-State", 3: "Virginia", 4: "Alabama", 5: "Texas-Tech", 6: "Tennessee", 7: "Kentucky", 8: "Georgia", 9: "Saint-Louis", 10: "Santa-Clara", 11: "Miami-OH", 12: "Akron", 13: "Hofstra", 14: "Wright-State", 15: "Tennessee-State", 16: "Howard"},
-                    3: {1: "Florida", 2: "Houston", 3: "Illinois", 4: "Nebraska", 5: "Vanderbilt", 6: "North-Carolina", 7: "Saint-Marys-College", 8: "Clemson", 9: "Iowa", 10: "Texas-AM", 11: "VCU", 12: "McNeese", 13: "Troy", 14: "Penn", 15: "Idaho", 16: "Prairie-View-AM"},
-            }
-        else:
-            builder.regions = {
-                0: {1: "Connecticut", 2: "Vanderbilt", 3: "Ohio-State", 4: "North-Carolina", 5: "Maryland", 6: "Notre-Dame", 7: "Illinois", 8: "Iowa-State", 9: "Syracuse", 10: "Colorado", 11: "Fairfield", 12: "Murray-State", 13: "Western-Illinois", 14: "Howard", 15: "High-Point", 16: "UTSA"},
-                1: {1: "UCLA", 2: "LSU", 3: "Duke", 4: "Minnesota", 5: "Ole-Miss", 6: "Baylor", 7: "Texas-Tech", 8: "Oklahoma-State", 9: "Princeton", 10: "Villanova", 11: "Nebraska", 12: "Gonzaga", 13: "Green-Bay", 14: "Charleston", 15: "Jacksonville", 16: "California-Baptist"},
-                2: {1: "Texas", 2: "Michigan", 3: "Louisville", 4: "West-Virginia", 5: "Kentucky", 6: "Alabama", 7: "North-Carolina-State", 8: "Oregon", 9: "Virginia-Tech", 10: "Tennessee", 11: "Rhode-Island", 12: "James-Madison", 13: "Miami-OH", 14: "Vermont", 15: "Holy-Cross", 16: "Missouri-State"},
-                3: {1: "South-Carolina", 2: "Iowa", 3: "TCU", 4: "Oklahoma", 5: "Michigan-State", 6: "Washington", 7: "Georgia", 8: "Clemson", 9: "USC", 10: "Virginia", 11: "South-Dakota-State", 12: "Colorado-State", 13: "Idaho", 14: "UC-San-Diego", 15: "Fairleigh-Dickinson", 16: "Southern"},
-            }
-        for region in builder.regions:
-            for seed in builder.regions[region]:
-                team = builder.regions[region][seed]
-                if "/" not in team:
-                    results["teams"][team] = dict()
-                    all_results[team] = {
-                        'first_round': 0,
-                        'second_round': 0,
-                        'sweet_sixteen': 0,
-                        'elite_eight': 0,
-                        'final_four': 0,
-                        'ncg': 0,
-                        'championship': 0
-                    }
-                else:
-                    for play_in_team in team.split("/"):
-                        results["teams"][play_in_team] = dict()
-                        all_results[play_in_team] = {
-                            'first_round': 0,
-                            'second_round': 0,
-                            'sweet_sixteen': 0,
-                            'elite_eight': 0,
-                            'final_four': 0,
-                            'ncg': 0,
-                            'championship': 0
-                        }
-        for i in range(simulations):
-            if not i % 10000:
-                print("Running sim", i)
-            for team in results["teams"]:
-                simmed_kenpoms[team] = {"rating": rng.normal(scorer.team_kenpoms[team]["rating"], 0.8)}
-            winners = simulate_tournament(builder, simmed_kenpoms, scorer, results)
-            #print_bracket(winners, builder.regions)
-            for team in results["teams"]:
-                team_result = results["teams"][team]
-                for tourney_round in [('first_round', 1), ('second_round', 2), ('sweet_sixteen', 3), ('elite_eight', 4), ('final_four', 5), ('ncg', 6), ('championship', 7)]:
-                    if team_result["ncaa_round"] >= tourney_round[1]:
-                        all_results[team][tourney_round[0]] += 1
-        
-        if mc_output_html:
-            f = open(mc_output_html, "w")
-            builder.output_meta(f, ("Men\'s " if builder.mens else "Women\'s ") + "Projections")
-            builder.output_link_row(f, "")
-            f.write('<body>\n')
-            f.write('<div class="table_container">\n')
-            f.write('  <table class="outcomes_table">\n')
-            f.write('    <colgroup><col class="teamcol"><col class="confcol"><col class="autocol"><col class="tourncol">')
-            f.write('<col class="srcol"><col class="sscol"><col class="eecol">')
-            f.write('<col class="ffcol"><col class="ncgcol"><col class="nccol"></colgroup>\n')
-            f.write('    <thead>\n')
-            f.write('      <tr class="header_row"><th>Team</th><th>Seed</th><th>1st Round</th>')
-            f.write('<th>2nd Round</th><th>Sweet 16</th><th>Elite 8</th><th>Final Four</th>')
-            f.write('<th>Champ game</th><th>Win champ</th>')
-            f.write('</tr>')
-            f.write('    </thead>\n')
-            f.write('    <tbody>\n')
-
-            for team in sorted(all_results, key=lambda x: all_results[x]['championship'], reverse=True):
-                if builder.mens:
-                    f.write('    <tr><td><img class="tiny_logo" src="assets/' + team + '.webp"/><a href="team_pages/' + team + '.html">' + scorer.teams[team].team_out + '</a></td>')
-                else:
-                    f.write('    <tr><td><img class="tiny_logo" src="assets/' + team + '.webp"/><a href="team_pagesw/' + team + '.html">' + scorer.teams[team].team_out + '</a></td>')
-                f.write('<td>' + str(results["teams"][team]["ncaa_seed"]) + '</td>')
-                for outcome_string in ['first_round', 'second_round', 'sweet_sixteen', 'elite_eight', 'final_four', 'ncg', 'championship']:
-                    outcome_percentage = round(all_results[team][outcome_string]*100/simulations, 2)
-                    color_percentage = str(-outcome_percentage / 2 + 100)
-                    f.write('<td class="pct_col" style="background-color: hsl(120, 50%, ' + color_percentage + '%)">' + str(outcome_percentage) + '%</td>')
-                f.write('</tr>\n')
-
-        return
-
     # split the simulations into small batches and run them on every core
     global SIM_CONTEXT
-    SIM_CONTEXT = (scorer, builder, base_weights, first_weekend_sites, conference_winners, season_days, days_left)
+    SIM_CONTEXT = (scorer, builder, weights, list(builder.first_weekend_sites), dict(builder.conference_winners),
+                   season_days, days_left)
     workers = int(os.environ.get("SIM_WORKERS", os.cpu_count()))
     batch_size = 100
     batches = [min(batch_size, simulations - start) for start in range(0, simulations, batch_size)]
@@ -2034,225 +1821,254 @@ def run_monte_carlo(simulations, scorer, builder, mens, weightfile, mc_outputfil
     with multiprocessing.get_context("fork").Pool(workers) as pool:
         for batch in pool.imap_unordered(run_sim_batch, batches):
             for results in batch:
-                for team in results['tournament']:
-                    add_or_increment_key(team[0], made_tournament)
-                    if team[0] in team_seeds:
-                        team_seeds[team[0]].append(team[1])
-                    else:
-                        team_seeds[team[0]] = [team[1]]
-                for team in results['final_four']:
-                    add_or_increment_key(team, final_fours)
-                for team in results['champion']:
-                    add_or_increment_key(team, national_champion)
-                for team in results['teams']:
-                    team_results[team].append(results['teams'][team])
-                for conference in results['conference']:
-                    add_or_increment_key(results['conference'][conference][0], final_conference_winners[conference])
-                successful_runs += 1
+                add_to_tallies(tallies, results)
             sims_done = min(simulations, sims_done + batch_size)
             print("" if builder.mens else "W - ", "Finished about ", sims_done, " of ", simulations, " sims", sep="")
-    
-    conference_results = dict()
-    for conference in final_conference_winners:
-        conference_results[conference] = dict()
+    return tallies
 
-    for team in scorer.teams: #do this so that the output has the correct current record
+#count one simulated season
+def add_to_tallies(tallies, results):
+    for team, seed in results['tournament']:
+        add_or_increment_key(team, tallies['made_tournament'])
+        tallies['team_seeds'].setdefault(team, list()).append(seed)
+    for team in results['final_four']:
+        add_or_increment_key(team, tallies['final_fours'])
+    for team in results['champion']:
+        add_or_increment_key(team, tallies['national_champion'])
+    for team in results['teams']:
+        tallies['team_results'][team].append(results['teams'][team])
+    for conference in results['conference']:
+        add_or_increment_key(results['conference'][conference][0], tallies['conference_winners'][conference])
+    tallies['successful_runs'] += 1
+
+#put every team back to its real schedule, so the pages show the current record
+#returns conference -> team -> average simulated conference record
+def restore_schedules(scorer, builder, team_results):
+    conference_results = {conference: dict() for conference in builder.conference_winners}
+    for team in scorer.teams:
         scorer.teams[team].games = set(scorer.teams[team].saved_games)
         scorer.teams[team].future_games = list(scorer.teams[team].saved_future_games)
         conference_results[builder.teams[team].conference][team] = {
             'conference_wins': sum(x['conference_wins'] for x in team_results[team])/len(team_results[team]),
             'conference_losses': sum(x['conference_losses'] for x in team_results[team])/len(team_results[team])
         }
+    return conference_results
 
-    ## OUTPUT RESULTS ##
-    result_percents = dict()
+#terminal summary of the simulations
+def print_results(tallies):
+    successful_runs = tallies['successful_runs']
+    conference_winners = tallies['conference_winners']
+    made_tournament = tallies['made_tournament']
+    team_seeds = tallies['team_seeds']
 
     print("Successful runs:", successful_runs)
     print("CONFERENCES")
-    if mc_outputfile:
-        try:
-            f = open(mc_outputfile, "w")
-        except PermissionError:
-            print("You dumb dumb!")
-            print("opening backup")
-            f = open("./data/montecarlooutput.csv", "w")
-        current_odds = get_current_odds(final_conference_winners)
-        f.write("successes:," + str(successful_runs) + "\n")
-        f.write("WIN CONFERENCE\n")
-    
-    for conference in final_conference_winners:
+    for conference in conference_winners:
         print()
         print(conference)
-        if mc_outputfile:
-            f.write(conference + "\n")
-            f.write("Team,Odds,FanDuel,FD+,DraftKings,DK+,Caesars,CS+,BetMGM,BM+,Bet365,BT+,best odds,Expected return,Already bet?\n")
-        for team in sorted(final_conference_winners[conference], key = lambda x: final_conference_winners[conference][x], reverse=True):
-            conf_pct = final_conference_winners[conference][team]/successful_runs
-            result_percents[team] = {'conference': conf_pct}
-            odds = str(int((100/conf_pct)-100))
-            print(team.ljust(20), final_conference_winners[conference][team], "+" + odds)
-            
-        if mc_outputfile:
-            for team in sorted(final_conference_winners[conference]):
-                odds = str(round((100/(final_conference_winners[conference][team]/successful_runs))-100, 2))
-                f.write(team + "," + odds + ",")
-                for book in ["FD", "DK", "CS", "BM", "BT"]:
-                    try:
-                        write_book_odds(f, current_odds['conference'][conference][team], book)
-                    except KeyError:    # odds not posted anywhere for this team
-                        f.write(",,")
-                try:
-                    best_odds = current_odds['conference'][conference][team]["best"]
-                    f.write(best_odds + ",")
-                    f.write(get_expected_return(odds, best_odds) + ",")
-                    if team in my_bets['conference']:
-                        if my_bets['conference'][team] > 0:
-                            f.write("Yes: +" + str(my_bets['conference'][team]))
-                        else:
-                            f.write("Yes: " + str(my_bets['conference'][team]))
-                
-                except KeyError:
-                    f.write(",")
+        for team in sorted(conference_winners[conference], key=lambda x: conference_winners[conference][x], reverse=True):
+            odds = str(int((100/(conference_winners[conference][team]/successful_runs))-100))
+            print(team.ljust(20), conference_winners[conference][team], "+" + odds)
 
-                f.write("\n")
-        if mc_outputfile:
-            f.write("\n")
-
-    if mc_outputfile:
-        f.write("MAKE TOURNAMENT\n")
-        f.write("Team,Chance\n")
     print()
     print("TOURNAMENT CHANCES")
     for team in sorted(made_tournament, key=lambda x: sum(team_seeds[x])/made_tournament[x]):
         print(team.ljust(20), str(made_tournament[team]).rjust(len(str(successful_runs))), str(round(sum(team_seeds[team])/made_tournament[team], 2)).rjust(5), \
                 str(min(team_seeds[team])).rjust(2), str(max(team_seeds[team])).rjust(2))
-        tourn_pct = made_tournament[team]/successful_runs
+
+    for heading, counts in (("FINAL FOURS", tallies['final_fours']), ("NATIONAL CHAMPIONS", tallies['national_champion'])):
+        print()
+        print(heading)
+        for team in sorted(counts, key=lambda x: counts[x], reverse=True):
+            print(team.ljust(20), counts[team], "+" + str(int((100/(counts[team]/successful_runs))-100)))
+
+#write our fair odds next to the books' odds, for every betting market
+def write_odds_csv(tallies, mc_outputfile, my_bets):
+    successful_runs = tallies['successful_runs']
+    conference_winners = tallies['conference_winners']
+    made_tournament = tallies['made_tournament']
+    team_seeds = tallies['team_seeds']
+
+    try:
+        f = open(mc_outputfile, "w")
+    except PermissionError:
+        print("You dumb dumb!")
+        print("opening backup")
+        f = open("./data/montecarlooutput.csv", "w")
+    current_odds = get_current_odds(conference_winners)
+
+    #one row per team that did it in a simulation
+    def write_market(counts, posted, bets):
+        write_odds_table(f,
+                [(team, get_fair_odds(counts[team], successful_runs)) for team in sorted(counts)],
+                posted, bets)
+
+    f.write("successes:," + str(successful_runs) + "\n")
+    f.write("WIN CONFERENCE\n")
+    for conference in conference_winners:
+        f.write(conference + "\n")
+        write_market(conference_winners[conference],
+                current_odds['conference'].get(conference, {}), my_bets.get('conference', {}))
+        f.write("\n")
+
+    f.write("MAKE TOURNAMENT\n")
+    f.write("Team,Chance\n")
+    for team in sorted(made_tournament, key=lambda x: sum(team_seeds[x])/made_tournament[x]):
+        f.write(team + "," + str(made_tournament[team]/successful_runs) + "\n")
+
+    f.write("\n")
+    f.write("MAKE TOURNAMENT - YES\n")
+    #the two tournament tables list teams with posted odds
+    write_odds_table(f,
+            [(team, get_fair_odds(made_tournament[team], successful_runs))
+                for team in sorted(current_odds['tournament_yes'])
+                if team in made_tournament],    #skip teams that never made it
+            current_odds['tournament_yes'], my_bets.get('tournament_yes', {}))
+
+    f.write("\n")
+    f.write("MAKE TOURNAMENT - NO\n")
+    miss_odds = list()
+    for team in sorted(current_odds['tournament_no']):
         try:
-            result_percents[team]['tournament'] = tourn_pct
-        except KeyError: # team didn't win conference
-            result_percents[team] = {'conference': 0, 'tournament': tourn_pct}
-        if mc_outputfile:
-            f.write(team + "," + str(tourn_pct) + "\n")
-    
-    if mc_outputfile:
-        f.write("\n")
-        f.write("MAKE TOURNAMENT - YES\n")
-        f.write("Team,Odds,FanDuel,FD+,DraftKings,DK+,Caesars,CS+,BetMGM,BM+,Bet365,BT+,best odds,Expected return,Already bet?\n")
-        for team in sorted(current_odds['tournament_yes']):
+            odds = str(round((100/(1 - (made_tournament[team]/successful_runs)))-100, 2))
+        except ZeroDivisionError: #team always made tournament
+            odds = "1000000"
+        except KeyError: #team never made tournament
+            odds = "0"
+        miss_odds.append((team, odds))
+    write_odds_table(f, miss_odds, current_odds['tournament_no'], my_bets.get('tournament_no', {}))
+
+    f.write("\n")
+    f.write("FINAL FOURS\n")
+    write_market(tallies['final_fours'], current_odds['final_four'], my_bets.get('final_four', {}))
+
+    f.write("\n")
+    f.write("NATIONAL CHAMPIONS\n")
+    write_market(tallies['national_champion'], current_odds['championship'], my_bets.get('championship', {}))
+    f.close()
+
+#each team's share of simulations reaching each outcome
+def get_result_percents(tallies):
+    successful_runs = tallies['successful_runs']
+    result_percents = dict()
+    for conference in tallies['conference_winners'].values():
+        for team in conference:
+            result_percents[team] = {'conference': conference[team]/successful_runs}
+    for team in tallies['made_tournament']:
+        percents = result_percents.setdefault(team, {'conference': 0})
+        percents['tournament'] = tallies['made_tournament'][team]/successful_runs
+        seasons = tallies['team_results'][team]
+        percents['auto_bid'] = len([x for x in seasons if x['ctourn_winner']])/successful_runs
+        for tourney_round, round_number in [('first_round', 1), ('second_round', 2), ('sweet_sixteen', 3), ('elite_eight', 4), ('ncg', 6)]:
+            percents[tourney_round] = len([x for x in seasons if x['ncaa_round'] >= round_number])/successful_runs
+    #only teams that got there are set, so the page shows the others as 0%
+    for outcome, counts in (('final_four', tallies['final_fours']), ('championship', tallies['national_champion'])):
+        for team in counts:
+            result_percents[team][outcome] = counts[team]/successful_runs
+    return result_percents
+
+#web page with every tournament team's chances
+def write_projections_html(tallies, scorer, builder, mens, mc_output_html):
+    made_tournament = tallies['made_tournament']
+    team_seeds = tallies['team_seeds']
+    result_percents = get_result_percents(tallies)
+
+    f = open(mc_output_html, "w")
+    builder.output_meta(f, ("Men\'s " if builder.mens else "Women\'s ") + "Projections")
+    builder.output_link_row(f, "")
+    f.write('<body>\n')
+    f.write('<div class="table_container">\n')
+    f.write('  <table class="outcomes_table">\n')
+    f.write('    <colgroup><col class="teamcol"><col class="confcol"><col class="autocol"><col class="tourncol">')
+    f.write('<col class="frcol"><col class="srcol"><col class="sscol"><col class="eecol">')
+    f.write('<col class="ffcol"><col class="ncgcol"><col class="nccol"></colgroup>\n')
+    f.write('    <thead>\n')
+    f.write('      <tr class="header_row"><th>Team</th>')
+    f.write('<th>Avg. seed</th><th>Win conf</th>')
+    f.write('<th>Auto bid</th><th>Tournament</th>')
+    f.write('<th>1st Round</th><th>2nd Round</th><th>Sweet 16</th><th>Elite 8</th><th>Final Four</th>')
+    f.write('<th>Champ game</th><th>Win champ</th>')
+    f.write('</tr>')
+    f.write('    </thead>\n')
+    f.write('    <tbody>\n')
+    for team in sorted(made_tournament, key=lambda x: sum(team_seeds[x])/made_tournament[x]):
+        if mens:
+            f.write('    <tr><td><img class="tiny_logo" src="assets/' + team + '.webp"/><a href="team_pages/' + team + '.html">' + scorer.teams[team].team_out + '</a></td>')
+        else:
+            f.write('    <tr><td><img class="tiny_logo" src="assets/' + team + '.webp"/><a href="team_pagesw/' + team + '.html">' + scorer.teams[team].team_out + '</a></td>')
+        f.write('<td>' + str(round(sum(team_seeds[team])/made_tournament[team], 2)) + '</td>')
+        for outcome_string in ['conference', 'auto_bid', 'tournament', 'first_round', 'second_round', 'sweet_sixteen', 'elite_eight', 'final_four', 'ncg', 'championship']:
             try:
-                odds = str(round((100/(made_tournament[team]/successful_runs))-100, 2))
-            except KeyError: #team never made tournament
-                continue
-            f.write(team + "," + odds + ",")
-            for book in ["FD", "DK", "CS", "BM","BT"]:
-                write_book_odds(f, current_odds['tournament_yes'][team], book)
-            write_odds_margin(f, team, odds, current_odds, 'tournament_yes', my_bets)
-        
-        f.write("\n")
-        f.write("MAKE TOURNAMENT - NO\n")
-        f.write("Team,Odds,FanDuel,FD+,DraftKings,DK+,Caesars,CS+,BetMGM,BM+,Bet365,BT+,best odds,Expected return,Already bet?\n")
-        for team in sorted(current_odds['tournament_no']):
-            try:
-                odds = str(round((100/(1 - (made_tournament[team]/successful_runs)))-100, 2))
-            except ZeroDivisionError: #team always made tournament
-                odds = "1000000"
-            except KeyError: #team never made tournament
-                odds = "0"
-            f.write(team + "," + odds + ",")
-            for book in ["FD", "DK", "CS", "BM","BT"]:
-                write_book_odds(f, current_odds['tournament_no'][team], book)
-            write_odds_margin(f, team, odds, current_odds, 'tournament_no', my_bets)
+                outcome_percentage = round(result_percents[team][outcome_string]*100, 2)
+            except KeyError:
+                outcome_percentage = 0
+            color_percentage = str(-outcome_percentage / 2 + 100)
+            f.write('<td class="pct_col" style="background-color: hsl(120, 50%, ' + color_percentage + '%)">' + str(outcome_percentage) + '%</td>')
+        f.write('</tr>\n')
+    f.write('    </tbody>')
+    f.write('  </table>\n')
+    f.write('</div>\n')
+    f.write('</body>\n')
+    f.close()
 
-    if mc_outputfile:
-        f.write("\n")
-        f.write("FINAL FOURS\n")
-        f.write("Team,Odds,FanDuel,FD+,DraftKings,DK+,Caesars,CS+,BetMGM,BM+,Bet365,BT+,best odds,Expected return,Already bet?\n")
-    print()
-    print("FINAL FOURS")
-    for team in sorted(final_fours, key=lambda x: final_fours[x], reverse=True):
-        ff_pct = final_fours[team]/successful_runs
-        odds = str(int((100/ff_pct)-100))
-        result_percents[team]['final_four'] = ff_pct
-        print(team.ljust(20), final_fours[team], "+" + odds)
-    if mc_outputfile:
-        for team in sorted(final_fours):
-            odds = str(round((100/(final_fours[team]/successful_runs))-100, 2))
-            f.write(team + "," + odds + ",")
-            for book in ["FD", "DK", "CS", "BM","BT"]:
-                try:
-                    write_book_odds(f, current_odds['final_four'][team], book)
-                except KeyError:    # odds not posted anywhere for this team
-                    f.write(",,")
-            write_odds_margin(f, team, odds, current_odds, 'final_four', my_bets)
+def run_monte_carlo(simulations, scorer, builder, mens, weightfile, mc_outputfile, mc_output_html, tournament_selected):
+    selection_sunday = date(2027, 3, 14)
+    season_start = date(2026, 11, 1)
+    season_days = (selection_sunday - season_start).days
+    today_date = date.today()
+    if season_start > today_date:
+        days_left = season_days
+    else:
+        days_left = (selection_sunday - today_date).days
+    scorer.team_kenpoms = scrape_initial_kenpom(builder.year, scorer)
 
-    print()
-    print("NATIONAL CHAMPIONS")
-    if mc_outputfile:
-        f.write("\n")
-        f.write("NATIONAL CHAMPIONS\n")
-        f.write("Team,Odds,FanDuel,FD+,DraftKings,DK+,Caesars,CS+,BetMGM,BM+,Bet365,BT+,best odds,Expected return,Already bet?\n")
-    for team in sorted(national_champion, key=lambda x: national_champion[x], reverse=True):
-        nc_pct = national_champion[team]/successful_runs
-        odds = str(int((100/nc_pct)-100))
-        result_percents[team]['championship'] = nc_pct
-        print(team.ljust(20), national_champion[team], "+" + str(int((100/(national_champion[team]/successful_runs))-100)))
-    if mc_outputfile:
-        for team in sorted(national_champion):
-            odds = str(round((100/(national_champion[team]/successful_runs))-100, 2))
-            f.write(team + "," + odds + ",")
-            for book in ["FD", "DK", "CS", "BM", "BT"]:
-                try:
-                    write_book_odds(f, current_odds['championship'][team], book)
-                except KeyError:    # odds not posted anywhere for this team
-                    f.write(",,")
-            write_odds_margin(f, team, odds, current_odds, 'championship', my_bets)
+    if tournament_selected:
+        run_tournament_sims(simulations, scorer, builder, mc_output_html)
+        return
 
-    for team in made_tournament:
-        result_percents[team]['auto_bid'] = len(list(filter(lambda x: x['ctourn_winner'], team_results[team])))/successful_runs
-        for tourney_round in [('first_round', 1), ('second_round', 2), ('sweet_sixteen', 3), ('elite_eight', 4), ('ncg', 6)]:
-            result_percents[team][tourney_round[0]] = len(list(filter(lambda x: x['ncaa_round'] >= tourney_round[1], team_results[team])))/successful_runs
+    weights = scorer.get_weights(weightfile)
+    my_bets = {}
+    if os.path.exists("./my_bets.json"):
+        with open("./my_bets.json", "r") as f:
+            my_bets = json.loads(f.read())
 
+    tallies = run_season_sims(simulations, scorer, builder, weights, season_days, days_left)
+    conference_results = restore_schedules(scorer, builder, tallies['team_results'])
+
+    print_results(tallies)
+    if mc_outputfile:
+        write_odds_csv(tallies, mc_outputfile, my_bets)
     if mc_output_html:
-        f = open(mc_output_html, "w")
-        builder.output_meta(f, ("Men\'s " if builder.mens else "Women\'s ") + "Projections")
-        builder.output_link_row(f, "")
-        f.write('<body>\n')
-        f.write('<div class="table_container">\n')
-        f.write('  <table class="outcomes_table">\n')
-        f.write('    <colgroup><col class="teamcol"><col class="confcol"><col class="autocol"><col class="tourncol">')
-        f.write('<col class="frcol"><col class="srcol"><col class="sscol"><col class="eecol">')
-        f.write('<col class="ffcol"><col class="ncgcol"><col class="nccol"></colgroup>\n')
-        f.write('    <thead>\n')
-        f.write('      <tr class="header_row"><th>Team</th>')
-        f.write('<th>Avg. seed</th><th>Win conf</th>')
-        f.write('<th>Auto bid</th><th>Tournament</th>')
-        f.write('<th>1st Round</th><th>2nd Round</th><th>Sweet 16</th><th>Elite 8</th><th>Final Four</th>')
-        f.write('<th>Champ game</th><th>Win champ</th>')
-        f.write('</tr>')
-        f.write('    </thead>\n')
-        f.write('    <tbody>\n')
-        for index, team in enumerate(sorted(made_tournament, key=lambda x: sum(team_seeds[x])/made_tournament[x])):
-            if mens:
-                f.write('    <tr><td><img class="tiny_logo" src="assets/' + team + '.webp"/><a href="team_pages/' + team + '.html">' + scorer.teams[team].team_out + '</a></td>')
-            else:
-                f.write('    <tr><td><img class="tiny_logo" src="assets/' + team + '.webp"/><a href="team_pagesw/' + team + '.html">' + scorer.teams[team].team_out + '</a></td>')
-            f.write('<td>' + str(round(sum(team_seeds[team])/made_tournament[team], 2)) + '</td>')
-            for outcome_string in ['conference', 'auto_bid', 'tournament', 'first_round', 'second_round', 'sweet_sixteen', 'elite_eight', 'final_four', 'ncg', 'championship']:
-                try:
-                    outcome_percentage = round(result_percents[team][outcome_string]*100, 2)
-                except KeyError:
-                    outcome_percentage = 0
-                color_percentage = str(-outcome_percentage / 2 + 100)
-                f.write('<td class="pct_col" style="background-color: hsl(120, 50%, ' + color_percentage + '%)">' + str(outcome_percentage) + '%</td>')
-            f.write('</tr>\n')
-        f.write('    </tbody>')
-        f.write('  </table>\n')
-        f.write('</div>\n')
-        f.write('</body>\n')
-
-    for team in team_results:
+        write_projections_html(tallies, scorer, builder, mens, mc_output_html)
+    for team in tallies['team_results']:
         output_team_html(mens, team, scorer.teams[team].team_out, scorer.teams[team].record,
-        scorer.teams[team].conference_record, team_results[team], conference_results, builder)
+                scorer.teams[team].conference_record, tallies['team_results'][team], conference_results, builder)
+
+#the odds, as we write them, that match something happening in count of runs simulations
+def get_fair_odds(count, runs):
+    return str(round((100/(count/runs))-100, 2))
+
+#write the header and one row per team for one betting market
+#param teams: list of (team, our fair odds), in the order to write them
+#param posted: dict of team -> the books' odds for this market
+#param bets: dict of team -> odds of a bet already made in this market
+def write_odds_table(f, teams, posted, bets):
+    books = [book for book in ODDS_COLUMNS if book != "best"]
+    f.write("Team,Odds,FanDuel,FD+,DraftKings,DK+,Caesars,CS+,BetMGM,BM+,Bet365,BT+,best odds,Expected return,Already bet?\n")
+    for team, odds in teams:
+        f.write(team + "," + odds + ",")
+        if team in posted:
+            for book in books:
+                write_book_odds(f, posted[team], book)
+            best_odds = posted[team]["best"]
+            f.write(best_odds + ",")
+            f.write(get_expected_return(odds, best_odds) + ",")
+            if team in bets:
+                sign = "+" if bets[team] > 0 else ""
+                f.write("Yes: " + sign + str(bets[team]))
+        else:   #odds not posted anywhere for this team
+            f.write(",," * len(books) + ",")
+        f.write("\n")
 
 def write_book_odds(f, current_odds, book):
     f.write(current_odds[book] + ",")
@@ -2262,17 +2078,6 @@ def write_book_odds(f, current_odds, book):
 def get_expected_return(team_odds, best_odds):
     value = (100 + float(best_odds))/(100 + float(team_odds)) - 1
     return str(round(value, 4)) if value > 0 else "0"
-
-def write_odds_margin(f, team, team_odds, current_odds, bet_type, my_bets):
-    try:
-        best_odds = current_odds[bet_type][team]['best']
-        f.write(best_odds + ",")
-        f.write(get_expected_return(team_odds, best_odds) + ",")
-        if team in my_bets[bet_type]:
-            f.write("Yes: +" + str(my_bets[bet_type][team]))
-    except KeyError:
-        pass
-    f.write("\n")
 
 def main():
     scraper = Scraper()

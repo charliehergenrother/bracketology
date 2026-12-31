@@ -9,6 +9,24 @@ NUMBER_TEAMS = {"2020": 68, "2021": 68, "2022": 68, "2023": 68, "2024": 68, "202
 TEAM_COORDINATES_FILE = "lib/team_locations.txt"
 MAX_REGION_GAP = 6      #largest allowed difference between regions' top four overall seeds, added up
 
+#running counts and waiting lists used while build_bracket places teams
+class BuildState:
+    def __init__(self, auto_max, at_large_max):
+        self.auto_max = auto_max
+        self.at_large_max = at_large_max
+        self.auto_count = 0
+        self.at_large_count = 0
+        self.auto_play_in_teams = list()
+        self.auto_play_in_seeds = list()
+        self.at_large_play_in_teams = list()
+        self.at_large_play_in_seeds = list()
+        #[team, seed line it failed on] for teams that have to move down
+        self.saved_teams = list()
+
+    #number of teams waiting to be placed in a play-in game on this seed line
+    def play_ins_held(self, seed_num):
+        return self.auto_play_in_seeds.count(seed_num) + self.at_large_play_in_seeds.count(seed_num)
+
 #class to build a bracket from resume ratings of college basketball teams
 class Builder:
 
@@ -783,12 +801,11 @@ class Builder:
                             return False, [team, seed_num], -1
                     
                     #oops, we messed up the bracket such that we can't fit the original teams back in. hopefully we can fix it.
-                    found_perm, second_save_team, region_num = self.try_reorganize(teams_to_fix[0], seed_num, reorg_seed, teams_to_fix, \
+                    found_perm, _, region_num = self.try_reorganize(teams_to_fix[0], seed_num, reorg_seed, teams_to_fix, \
                             sites)
                     if found_perm:
                         return False, [team, seed_num], -1
                     raise IndexError
-                    continue
                 return False, [team, seed_num], -1
             if self.verbose:
                 print('trying the next seed up', reorg_seed)
@@ -851,7 +868,7 @@ class Builder:
         self.teams[team].play_in = True
 
     #choose a regional site that a #1 seed will play at
-    def choose_regional(self, team, seed_num, region_num):
+    def choose_regional(self, team, region_num):
         for site_name in self.region_rankings[team]:
             if site_name not in self.region_name_to_num and \
                     (not self.first_weekend_sites or team not in self.ineligible_sites[site_name]):
@@ -896,7 +913,6 @@ class Builder:
                     print("no remaining sites work for", team)
                 #couldn't choose a site bc the only site left is one where a team is ineligible to play at
                 sorted_teams = sorted(self.teams, key=lambda x: self.teams[x].score, reverse=True)
-                remaining_site = self.first_weekend_sites[0]
                 check_team_index = team_index
                 #grab previously-placed team. thanks for making this difficult, BYU
                 while True:
@@ -945,188 +961,147 @@ class Builder:
             self.first_weekend_name_to_num[remaining_site].append([team_to_switch.region, team_to_switch.seed])
 
     #create a bracket based on the ordered team scores
-    def build_bracket(self):
+    #clear out any previous bracket and return every team, ordered by score
+    def reset_bracket(self):
         self.regions = [dict(), dict(), dict(), dict()]
         self.region_num_to_name = dict()
         self.region_name_to_num = dict()
-        region_order = list()
         self.first_weekend_num_to_name = [dict(), dict(), dict(), dict()]
         self.first_weekend_name_to_num = dict()
-        auto_count = 0
-        at_large_count = 0
         self.conferences = dict()
-        at_large_play_in_teams = list()
-        at_large_play_in_seeds = list()
-        auto_play_in_teams = list()
-        auto_play_in_seeds = list()
-        save_team = list()
-        saved_teams = list()
         self.seed_list = list()
         self.head_to_head = dict()
-        AUTO_MAX = AUTO_MAXES[self.year]
-        AT_LARGE_MAX = NUMBER_TEAMS[self.year] - AUTO_MAX
 
-        #traverse seed list, placing teams in bracket as you go
         sorted_teams = sorted(self.teams, key=lambda x: self.teams[x].score, reverse=True)
 
         #conferences with two or more of the last 12 at-large teams
         last_at_large = [self.teams[team].conference for team in sorted_teams if self.teams[team].at_large_bid][-12:]
         self.relaxed_conferences = {conf for conf in last_at_large if last_at_large.count(conf) >= 2}
-        team_index = 0
-        while team_index < len(sorted_teams):
-            team = sorted_teams[team_index]
-            team_conference = self.teams[team].conference
-            placing_saved_team = False
-            if not (self.teams[team].auto_bid or self.teams[team].at_large_bid):
-                team_index += 1
-                continue
-            
-            seed_count = 4
-            seed_num = 0
-            while seed_count == 4 and seed_num < 16:
-                play_in_count = 0
-                seed_count = 0
-                seed_num += 1
-                for region_num in [0, 1, 2, 3]:
-                    if seed_num in self.regions[region_num]:
-                        seed_count += 1
-                for seed in at_large_play_in_seeds:
-                    if seed == seed_num:
-                        play_in_count += 1
-                for seed in auto_play_in_seeds:
-                    if seed == seed_num:
-                        play_in_count += 1
-                if self.teams[team].at_large_bid and (not saved_teams or saved_teams[0][0] != team):
-                    seed_count += play_in_count // 2
-                elif self.teams[team].auto_bid and seed_num > 14 and (not saved_teams or saved_teams[0][0] != team):
-                    seed_count += play_in_count // 2
-                else:
-                    seed_count += (play_in_count + 1) // 2
-            #print(team, seed_num, at_large_count, auto_count)
-            #print(self.regions)
+        return sorted_teams
 
-            if seed_num > 1:
-                region_order = self.get_region_order(team, seed_num)
-                try:
-                    region_num = region_order[0]
-                except IndexError:
-                    print(team, seed_num)
-                    print(self.regions)
-                    print(self.first_weekend_num_to_name)
-                    raise IndexError
-            else:
-                region_num = team_index
+    #number of regions that already have a team on this seed line
+    def regions_filled(self, seed_num):
+        return sum(seed_num in region for region in self.regions)
 
-            #if we moved a team down a seed line, try to place it
-            if saved_teams and saved_teams[0][1] != seed_num:
-                if self.verbose:
-                    print("now that we're at", seed_num, "trying", saved_teams[0])
-                team = saved_teams[0][0]
-                saved_teams.pop(0)
-                placing_saved_team = True
-                if "/" not in team:
-                    team_index -= 1
-            else:
-                if team_conference not in self.conferences:
-                    self.conferences[team_conference] = list()
-                self.conferences[team_conference].append(team)
-                self.seed_list.append((team, self.teams[team].team_out))
-            if self.verbose:
-                print("placing", team, seed_num)
-            
-            #on the S-curve, a top-16 team's spot depends only on where it is on the seed list
-            if self.s_curve and len(self.seed_list) <= 16 and not placing_saved_team:
-                region_num = self.s_curve_region(len(self.seed_list))
-                self.place_team(region_num, seed_num, team)
-                if seed_num == 1:
-                    self.choose_regional(team, seed_num, region_num)
-                self.choose_first_weekend(team, region_num, seed_num, team_index)
-                if self.teams[team].auto_bid:
-                    auto_count += 1
-                if self.teams[team].at_large_bid:
-                    at_large_count += 1
-                team_index += 1
-                continue
+    #the highest seed line that is still open for this team
+    def next_seed_line(self, team, state):
+        #a new play-in team can join a half-filled play-in game. a team we moved down can't
+        moved = state.saved_teams and state.saved_teams[0][0] == team
+        seed_num = 0
+        filled = 4
+        while filled == 4 and seed_num < 16:
+            seed_num += 1
+            held = state.play_ins_held(seed_num)
+            can_join = not moved and (self.teams[team].at_large_bid or \
+                    (self.teams[team].auto_bid and seed_num > 14))
+            play_in_games = held//2 if can_join else (held + 1)//2
+            filled = self.regions_filled(seed_num) + play_in_games
+        return seed_num
 
-            #we had to move a play-in matchup down a seed
-            if "/" in team:
-                region_order = self.get_region_order(team.split("/")[0], seed_num)
-                save_team, region_num = self.find_team_spot(team, \
-                    self.get_region_num(seed_num, region_order[0], region_order), seed_num,\
-                    region_order)
-                if len(save_team):
-                    saved_teams.append(save_team)
-                else:
-                    self.place_team(region_num, seed_num, team)
-                continue
-            #save play-in teams to be placed all together
-            elif self.teams[team].at_large_bid and at_large_count >= AT_LARGE_MAX - 12 and (not placing_saved_team):
-                self.save_play_in_team(at_large_play_in_teams, at_large_play_in_seeds, team, seed_num)
-                if at_large_count == AT_LARGE_MAX - 1:
-                    #print("placing", at_large_play_in_teams, at_large_play_in_seeds)
-                    save_team = self.place_play_in(at_large_play_in_teams, at_large_play_in_seeds)
-                    if len(save_team):
-                        if self.verbose:
-                            print("problems with", save_team, self.regions)
-                        for failed_team in save_team:
-                            saved_teams.append(failed_team)
-                    at_large_play_in_teams = list()
-                    at_large_play_in_seeds = list()
-                at_large_count += 1
-                team_index += 1
-                continue
-            
-            elif self.teams[team].auto_bid and auto_count >= AUTO_MAX - 12:
-                self.save_play_in_team(auto_play_in_teams, auto_play_in_seeds, team, seed_num)
-                if auto_count == AUTO_MAX - 1:
-                    self.place_play_in(auto_play_in_teams, auto_play_in_seeds)
-                auto_count += 1
-                team_index += 1
-                continue
+    #the seed line passed in was worked out for the next team, which might join a half-filled
+    #play-in game. a team we moved down can't, so find the first line with room for it
+    def first_line_with_room(self, seed_num, state):
+        while seed_num < 16 and self.regions_filled(seed_num) + (state.play_ins_held(seed_num) + 1)//2 >= 4:
+            seed_num += 1
+        return seed_num
 
-            #get a region that is empty for the current seed
-            region_num = self.get_region_num(seed_num, region_num, region_order)
+    #a team's region preferences and the first region to try
+    def preferred_region(self, team, seed_num, team_index):
+        if seed_num == 1:
+            return list(), team_index
+        region_order = self.get_region_order(team, seed_num)
+        try:
+            return region_order, region_order[0]
+        except IndexError:
+            print(team, seed_num)
+            print(self.regions)
+            print(self.first_weekend_num_to_name)
+            raise IndexError
 
-            #follow the rules to place the team in the bracket
-            save_team, region_num = self.find_team_spot(team, region_num, seed_num, region_order)
+    #count a team against its bid type
+    def count_bid(self, team, state):
+        if self.teams[team].auto_bid:
+            state.auto_count += 1
+        if self.teams[team].at_large_bid:
+            state.at_large_count += 1
 
-            if not placing_saved_team:
-                if self.teams[team].auto_bid:
-                    auto_count += 1
-                if self.teams[team].at_large_bid:
-                    at_large_count += 1
-            #if the team can't be placed at the current seed, save it
-            if len(save_team) and save_team[0] == team:
-                for region in self.regions:
-                    if seed_num in region and region[seed_num] == team:
-                        del region[seed_num]
-                team_index += 1
-                saved_teams.append(save_team)
-                save_team = list()
-                continue
-            else:
-                self.place_team(region_num, seed_num, team)
+    #pick the sites that come with a spot on the top four seed lines
+    def choose_sites(self, team, region_num, seed_num, team_index):
+        #if we're placing the top seed, pick a regional site for it
+        if seed_num == 1:
+            self.choose_regional(team, region_num)
 
-            #if we're placing the top seed, pick a regional site for it
-            if seed_num == 1:
-                self.choose_regional(team, seed_num, region_num)
+        #if we're placing a top-4 seed, pick a first weekend site for it
+        if seed_num < 5:
+            self.choose_first_weekend(team, region_num, seed_num, team_index)
 
-            #if we're placing a top-4 seed, pick a first weekend site for it
-            if seed_num < 5:
-                self.choose_first_weekend(team, region_num, seed_num, team_index)
-            
-            if self.verbose:
-                print("Placed (" + str(seed_num) + ") " + team + \
-                        ": region (" + str(region_num) + ") " + self.region_num_to_name[region_num])
-                print()
+    #on the S-curve, a top-16 team's spot depends only on where it is on the seed list
+    def place_on_s_curve(self, team, seed_num, team_index):
+        region_num = self.s_curve_region(len(self.seed_list))
+        self.place_team(region_num, seed_num, team)
+        self.choose_sites(team, region_num, seed_num, team_index)
 
-            if not len(save_team) or team != save_team[0]:
-                team_index += 1
-            else:
-                if self.verbose:
-                    print("placed", save_team)
-                save_team = list()
+    #we had to move a play-in matchup down a seed
+    def place_moved_play_in(self, matchup, seed_num, state):
+        region_order = self.get_region_order(matchup.split("/")[0], seed_num)
+        save_team, region_num = self.find_team_spot(matchup, \
+                self.get_region_num(seed_num, region_order[0], region_order), seed_num, region_order)
+        if len(save_team):
+            state.saved_teams.append(save_team)
+        else:
+            self.place_team(region_num, seed_num, matchup)
 
+    #the last 12 at-large and last 12 automatic teams are saved up and placed all together,
+    #once we have all of them. returns False if this team isn't one of those
+    def hold_for_play_in(self, team, seed_num, state, placing_saved_team):
+        if self.teams[team].at_large_bid and state.at_large_count >= state.at_large_max - 12 \
+                and not placing_saved_team:
+            self.save_play_in_team(state.at_large_play_in_teams, state.at_large_play_in_seeds, team, seed_num)
+            if state.at_large_count == state.at_large_max - 1:
+                save_teams = self.place_play_in(state.at_large_play_in_teams, state.at_large_play_in_seeds)
+                if len(save_teams):
+                    if self.verbose:
+                        print("problems with", save_teams, self.regions)
+                    state.saved_teams.extend(save_teams)
+                state.at_large_play_in_teams = list()
+                state.at_large_play_in_seeds = list()
+            state.at_large_count += 1
+            return True
+
+        if self.teams[team].auto_bid and state.auto_count >= state.auto_max - 12:
+            self.save_play_in_team(state.auto_play_in_teams, state.auto_play_in_seeds, team, seed_num)
+            if state.auto_count == state.auto_max - 1:
+                self.place_play_in(state.auto_play_in_teams, state.auto_play_in_seeds)
+            state.auto_count += 1
+            return True
+
+        return False
+
+    #follow the rules to place a team on its seed line. returns None if it was placed,
+    #or the team and seed to try again later if it wasn't
+    def place_in_region(self, team, seed_num, team_index):
+        region_order, region_num = self.preferred_region(team, seed_num, team_index)
+
+        #get a region that is empty for the current seed
+        region_num = self.get_region_num(seed_num, region_num, region_order)
+        save_team, region_num = self.find_team_spot(team, region_num, seed_num, region_order)
+
+        if len(save_team) and save_team[0] == team:
+            for region in self.regions:
+                if seed_num in region and region[seed_num] == team:
+                    del region[seed_num]
+            return save_team
+
+        self.place_team(region_num, seed_num, team)
+        self.choose_sites(team, region_num, seed_num, team_index)
+        if self.verbose:
+            print("Placed (" + str(seed_num) + ") " + team + \
+                    ": region (" + str(region_num) + ") " + self.region_num_to_name[region_num])
+            print()
+        return None
+
+    #enforce the whole-bracket rules once every team is in, then print
+    def finish_bracket(self):
         #reshuffling the lower seeds can reorder seed lines 3 and 4, so put the S-curve back
         if self.s_curve:
             for seed_num in [2, 3, 4]:
@@ -1139,17 +1114,72 @@ class Builder:
         if self.mens:
             self.balance_regions()
 
+        #this raises KeyError if the bracket is incomplete, even when we aren't printing it
         try:
             max_len = self.get_max_len()
         except KeyError:
             print(self.regions)
             raise KeyError
         if not self.monte_carlo:
-            print()
-            for region_nums in [[0, 1], [3, 2]]:
-                for seed_num in [1, 16, 8, 9, 5, 12, 4, 13, 6, 11, 3, 14, 7, 10, 2, 15]:
-                    print(self.construct_line(max_len, region_nums[0], region_nums[1], seed_num))
-    
+            self.print_bracket_lines(max_len)
+
+    def print_bracket_lines(self, max_len):
+        print()
+        for region_nums in [[0, 1], [3, 2]]:
+            for seed_num in [1, 16, 8, 9, 5, 12, 4, 13, 6, 11, 3, 14, 7, 10, 2, 15]:
+                print(self.construct_line(max_len, region_nums[0], region_nums[1], seed_num))
+
+    def build_bracket(self):
+        #traverse seed list, placing teams in bracket as you go
+        sorted_teams = self.reset_bracket()
+        state = BuildState(AUTO_MAXES[self.year], NUMBER_TEAMS[self.year] - AUTO_MAXES[self.year])
+        team_index = 0
+        while team_index < len(sorted_teams):
+            team = sorted_teams[team_index]
+            if not (self.teams[team].auto_bid or self.teams[team].at_large_bid):
+                team_index += 1
+                continue
+
+            seed_num = self.next_seed_line(team, state)
+            moved_seed = self.first_line_with_room(seed_num, state)
+
+            #if we moved a team down a seed line and are now past that line, try to place it
+            placing_saved_team = bool(state.saved_teams) and \
+                    state.saved_teams[0][1] not in (seed_num, moved_seed)
+            if placing_saved_team:
+                seed_num = moved_seed
+                if self.verbose:
+                    print("now that we're at", seed_num, "trying", state.saved_teams[0])
+                team = state.saved_teams.pop(0)[0]
+                #we still have to come back to the team we were about to place
+                if "/" not in team:
+                    team_index -= 1
+            else:
+                self.conferences.setdefault(self.teams[team].conference, list()).append(team)
+                self.seed_list.append((team, self.teams[team].team_out))
+
+            if self.verbose:
+                print("placing", team, seed_num)
+
+            #only a play-in matchup we moved down has a "/" here
+            if "/" in team:
+                self.place_moved_play_in(team, seed_num, state)
+                continue
+
+            if self.s_curve and len(self.seed_list) <= 16 and not placing_saved_team:
+                self.place_on_s_curve(team, seed_num, team_index)
+                self.count_bid(team, state)
+            elif not self.hold_for_play_in(team, seed_num, state, placing_saved_team):
+                save_team = self.place_in_region(team, seed_num, team_index)
+                if not placing_saved_team:
+                    self.count_bid(team, state)
+                #if the team can't be placed at the current seed, save it
+                if save_team:
+                    state.saved_teams.append(save_team)
+            team_index += 1
+
+        self.finish_bracket()
+
     def projection_type(self):
         if self.future:
             return "Projected Selection Sunday Bracket"

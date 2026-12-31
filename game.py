@@ -4,15 +4,16 @@
 class Game:
 
     #fixed set of attributes: makes games smaller and quicker to create and read
-    __slots__ = ("opponent", "location", "team_score", "opp_score", "date", "conference_game")
+    __slots__ = ("opponent", "location", "team_score", "opp_score", "date", "conference_game", "simulated")
 
-    def __init__(self, opp, loc, scr, oscr, dt, cg):
+    def __init__(self, opp, loc, scr, oscr, dt, cg, simulated=False):
         self.opponent = opp
         self.location = loc
         self.team_score = scr
         self.opp_score = oscr
         self.date = dt
         self.conference_game = cg
+        self.simulated = simulated   #True for a result made up by a simulation
 
     def get_margin(self):
         return self.team_score - self.opp_score
